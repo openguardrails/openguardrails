@@ -1,17 +1,26 @@
 # OpenGuardrails
 
-**Open-source guardrails for any AI agent**
+**Open source guardrails for any AI agent.**
+
+**Write a policy once. Enforce it across your agents, tools, and workflows.**
 
 [Documentation](https://openguardrails.com/docs/) · [Quickstart](https://openguardrails.com/docs/quickstart/) · [API reference](https://openguardrails.com/docs/api/)
 
-Write a policy once. Enforce it across your agents, tools, and workflows.
+## One console for agent security
 
-An agent reads prompts, calls models, runs tools and talks to MCP servers. OpenGuardrails
-checks each of those steps against your policies and answers with what to do: let it
-through, redact it, or block it. Tool permission checks can also wait for a single-use
-manual approval. The policies do not say where they are
-enforced, so the same ones hold behind a gateway, inside a coding agent, and in the agent
-you wrote yourself.
+A support agent can issue refunds through a built-in tool or an MCP server. Set a
+$500 limit in [one policy](#a-policy) and apply it to both paths. When a refund
+exceeds the limit, the agent gets an explanation and can continue helping the customer.
+
+| Control | What you can do |
+| --- | --- |
+| [Gateway](#performance) | Route model requests through the fastest of seven gateways in our non-streaming benchmark. OpenGuardrails handled **50,382 requests/s** on four cores with a local mock upstream. |
+| [Guardrails](https://openguardrails.com/docs/policies/) | Redact secrets before they reach a model and check prompts, responses and tool results for unsafe content. |
+| [Permissions](https://openguardrails.com/docs/permissions/) | Allow, deny or require one-time approval for tool calls from any connected agent. Set separate rules for agent proposals and MCP execution. |
+| [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Limit resources and execution time for commands in local microVMs or Kubernetes with Kata (Enterprise). |
+| [Edge](https://openguardrails.com/docs/edge/) · In development | Control which AI apps and MCP servers can connect on enrolled devices and route selected traffic through the gateway. |
+
+## How policies work
 
 - **One policy model.** What to detect, where it applies, what to do about it.
 - **Every step of an agent.** `input`, `output`, `tool_call`, `tool_result`,
@@ -35,7 +44,7 @@ you wrote yourself.
   Regexes, 70+ secret formats, personal data and a catalog of destructive agent actions
   run in-process first; Ngila is asked only about what they flag. Point Ngila's base URL
   at another model to swap it.
-- **Apache-2.0**, self-hosted, every feature included.
+- **Apache-2.0**, self-hosted.
 
 > [OpenGuardrails 7.0.0](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0) · Docs: https://openguardrails.com/docs (for agents: https://openguardrails.com/llms.txt).
 
