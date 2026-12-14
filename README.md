@@ -12,6 +12,10 @@ A support agent can issue refunds through a built-in tool or an MCP server. Set 
 $500 limit in [one policy](#a-policy) and apply it to both paths. When a refund
 exceeds the limit, the agent gets an explanation and can continue helping the customer.
 
+![The no-big-refunds policy applies to both LLM and MCP tool calls alongside redaction and injection policies](docs/screenshots/guardrails.png)
+
+*All console screenshots use sample data.*
+
 | Control | What you can do |
 | --- | --- |
 | [Gateway](#performance) | Route model requests through the fastest of seven gateways in our non-streaming benchmark. OpenGuardrails handled **50,382 requests/s** on four cores with a local mock upstream. |
@@ -19,6 +23,39 @@ exceeds the limit, the agent gets an explanation and can continue helping the cu
 | [Permissions](https://openguardrails.com/docs/permissions/) | Allow, deny or require one-time approval for tool calls from any connected agent. Set separate rules for agent proposals and MCP execution. |
 | [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Limit resources and execution time for commands in local microVMs or Kubernetes with Kata (Enterprise). |
 | [Edge](https://openguardrails.com/docs/edge/) | Control which AI apps and MCP servers can connect on enrolled devices and route selected traffic through the gateway. |
+
+### Explore the console
+
+<details>
+<summary><strong>Permissions</strong> · Review a $420 refund and a package release</summary>
+
+A separate permission rule requires approval above $250. The $420 refund is within
+the $500 limit, but a reviewer must approve the call before it runs.
+
+![One-time approval and denial options for an MCP refund and a Claude Code package release](docs/screenshots/permissions-approvals.png)
+
+</details>
+
+<details>
+<summary><strong>Gateway</strong> · Compare traffic and cost across model providers</summary>
+
+![Model catalog showing models, request counts and costs by provider over 24 hours](docs/screenshots/model-catalog.png)
+
+</details>
+
+<details>
+<summary><strong>Sandboxes</strong> · Monitor local microVMs and Kubernetes workloads</summary>
+
+![Sandbox instances with their runtime, resource limits, activity and expiry times](docs/screenshots/sandboxes.png)
+
+</details>
+
+<details>
+<summary><strong>Edge</strong> · Review AI applications across enrolled devices</summary>
+
+![Edge application inventory showing versions, device counts and approval status](docs/screenshots/edge-control-applications.png)
+
+</details>
 
 ## How policies work
 
