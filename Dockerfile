@@ -3,7 +3,7 @@
 # OpenGuardrails gateway image: `ogr-http` (Console embedded) + the `ogr` CLI.
 #
 #   docker build -t openguardrails .
-#   docker run -p 8080:8080 -v ogr-data:/app/data openguardrails
+#   docker run -p 127.0.0.1:8080:8080 -v ogr-data:/app/data openguardrails
 #
 # Stages: ui (Console -> ui/dist) -> build (cargo, embeds ui/dist) -> runtime.
 # The `prebuilt` target packages binaries that CI already built (release-bin/<arch>/)

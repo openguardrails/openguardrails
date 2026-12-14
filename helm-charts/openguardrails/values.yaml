@@ -1,7 +1,6 @@
-# The image is published from the first release; until then build it yourself
-# (`docker build -t openguardrails .`), push it to your registry and set image.repository/tag.
+# Pin the image to the chart's appVersion by default.
 image:
-  repository: ghcr.io/openguardrails/openguardrails
+  repository: openguardrails/openguardrails
   tag: ""            # defaults to the chart appVersion
   pullPolicy: IfNotPresent
 imagePullSecrets: []

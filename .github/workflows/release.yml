@@ -3,8 +3,8 @@ name: release
 #   1. build the Console once (ui/dist),
 #   2. build ogr-http + ogr (Console embedded) for linux x86_64/arm64 and macOS arm64/x86_64,
 #   3. publish openguardrails-<target>.tar.gz + .sha256 + SHA256SUMS as a GitHub release,
-#   4. push ghcr.io/openguardrails/openguardrails:<version> (+ :latest for stable tags),
-#   5. publish the `openguardrails` npx launcher to npm when NPM_TOKEN is configured.
+#   4. publish tested images to Docker Hub and GHCR (latest on stable releases only),
+#   5. publish the `openguardrails` npx launcher to npm using trusted publishing or NPM_TOKEN.
 # Archive names carry no version so `releases/latest/download/<name>` works for
 # npx and scripts/install.sh.
 on:
@@ -12,25 +12,72 @@ on:
     tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
-      tag:
-        description: "Existing tag to (re)build, e.g. v0.1.0"
+      mode:
+        description: "Validate images, publish Docker RC only, or rerun an existing release"
+        type: choice
+        options: [verify, docker-rc, release]
+        default: verify
         required: true
+      tag:
+        description: "Existing tag for release mode only, e.g. v7.0.0"
+        required: false
 
 permissions:
   contents: read
 
 env:
-  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+  MODE: ${{ github.event_name == 'push' && 'release' || inputs.mode }}
   RUST_VERSION: "1.99"
   CARGO_TERM_COLOR: always
 
 jobs:
   ui:
     runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.plan.outputs.commit }}
+      version: ${{ steps.plan.outputs.version }}
+      stable: ${{ steps.plan.outputs.stable }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+      - name: Verify release identity before building
+        id: plan
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || exit 1
+          python3 - "$version" <<'PYTHON'
+          import json, pathlib, re, sys
+          for path in ["ui/package.json", "ui/package-lock.json", "npx/package.json", "docs/openapi/openapi.json"]:
+              data = json.loads(pathlib.Path(path).read_text())
+              if data.get("info", data)["version"] != sys.argv[1]:
+                  sys.exit(f"{path} does not match the workspace version")
+          chart = pathlib.Path("helm-charts/openguardrails/Chart.yaml").read_text()
+          if re.findall(r'^(?:version|appVersion): "?([^"\s]+)', chart, re.M) != [sys.argv[1]] * 2:
+              sys.exit("Helm chart does not match the workspace version")
+          PYTHON
+          stable=false
+          case "$MODE" in
+            verify) [[ -z "$TAG" ]] || exit 1 ;;
+            docker-rc)
+              [[ -z "$TAG" && "$GITHUB_REF" == refs/heads/main && "$version" =~ -rc\.[1-9][0-9]*$ ]] || {
+                echo "::error::Docker RC requires main, no tag input and an X.Y.Z-rc.N workspace version"
+                exit 1
+              }
+              ;;
+            release)
+              [[ "$TAG" == "v$version" ]] || { echo "::error::Tag $TAG differs from v$version"; exit 1; }
+              if [[ "$version" != *-* ]]; then stable=true; fi
+              ;;
+            *) exit 1 ;;
+          esac
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "version=$version"
+            echo "stable=$stable"
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -64,7 +111,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ needs.ui.outputs.commit }}
       - uses: actions/download-artifact@v4
         with:
           name: ui-dist
@@ -85,9 +132,35 @@ jobs:
         run: |
           target/release/ogr-http --version && target/release/ogr --version
           target/release/ogr-http --port 18080 --app-dir "$RUNNER_TEMP/data" &
-          for i in $(seq 1 40); do curl -fsS localhost:18080/health && break; sleep 0.5; done
-          curl -fsS localhost:18080/ | grep -q '<title>'
-          kill %1
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS 127.0.0.1:18080/health
+          curl -fsS 127.0.0.1:18080/ -o "$RUNNER_TEMP/console.html"
+          grep -q '<title>' "$RUNNER_TEMP/console.html"
+      - name: Test the native container, embedded Console and Docker health check
+        env:
+          VERSION: ${{ needs.ui.outputs.version }}
+        run: |
+          set -euo pipefail
+          arch=$(dpkg --print-architecture)
+          mkdir -p "release-bin/$arch"
+          cp target/release/{ogr-http,ogr} "release-bin/$arch/"
+          docker build --target prebuilt -t ogr-check .
+          test "$(docker run --rm --entrypoint ogr ogr-check --version)" = "ogr $VERSION"
+          test "$(docker run --rm ogr-check --version)" = "ogr-http $VERSION"
+          cid=$(docker run -d -p 127.0.0.1:18081:8080 ogr-check)
+          trap 'docker rm -fv "$cid" >/dev/null' EXIT
+          for _ in $(seq 1 60); do
+            if [[ $(docker inspect -f '{{.State.Health.Status}}' "$cid") == healthy ]]; then
+              curl -fsS 127.0.0.1:18081/health
+              curl -fsS 127.0.0.1:18081/ -o "$RUNNER_TEMP/index.html"
+              grep -q '<title>' "$RUNNER_TEMP/index.html"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs "$cid"
+          exit 1
       - run: make package TARGET=${{ matrix.target }} BIN_DIR=target/release DIST=dist
       - uses: actions/upload-artifact@v4
         with:
@@ -96,6 +169,7 @@ jobs:
           if-no-files-found: error
 
   build-macos:
+    if: github.event_name == 'push' || inputs.mode == 'release'
     needs: ui
     strategy:
       fail-fast: false
@@ -107,7 +181,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ needs.ui.outputs.commit }}
       - uses: actions/download-artifact@v4
         with:
           name: ui-dist
@@ -130,14 +204,14 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [build-linux, build-macos]
+    needs: [ui, build-linux, build-macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ needs.ui.outputs.commit }}
       - uses: actions/download-artifact@v4
         with:
           pattern: dist-*
@@ -163,7 +237,8 @@ jobs:
           fi
 
   docker:
-    needs: build-linux
+    if: github.event_name == 'push' || inputs.mode == 'docker-rc' || inputs.mode == 'release'
+    needs: [ui, build-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -171,7 +246,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ needs.ui.outputs.commit }}
       - uses: actions/download-artifact@v4
         with:
           pattern: dist-*-linux-gnu
@@ -183,13 +258,19 @@ jobs:
         run: |
           for pair in amd64:x86_64-unknown-linux-gnu arm64:aarch64-unknown-linux-gnu; do
             arch=${pair%%:*}; target=${pair#*:}
-            mkdir -p release-bin/$arch
-            tar -xzf dist/openguardrails-$target.tar.gz -C dist
-            cp dist/openguardrails-$target/ogr-http dist/openguardrails-$target/ogr release-bin/$arch/
+            mkdir -p "release-bin/$arch"
+            (cd dist && sha256sum -c "openguardrails-$target.tar.gz.sha256")
+            tar -xzf "dist/openguardrails-$target.tar.gz" -C dist
+            cp "dist/openguardrails-$target/ogr-http" "dist/openguardrails-$target/ogr" "release-bin/$arch/"
           done
           ls -l release-bin/*
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -198,11 +279,16 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/openguardrails/openguardrails
+          images: |
+            docker.io/openguardrails/openguardrails
+            ghcr.io/openguardrails/openguardrails
+          flavor: latest=false
           tags: |
-            type=semver,pattern={{version}},value=${{ env.TAG }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
-            type=raw,value=latest,enable=${{ !contains(env.TAG, '-') }}
+            type=raw,value=${{ needs.ui.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.ui.outputs.version }},enable=${{ needs.ui.outputs.stable }}
+            type=raw,value=latest,enable=${{ needs.ui.outputs.stable }}
+          labels: |
+            org.opencontainers.image.revision=${{ needs.ui.outputs.commit }}
       - uses: docker/build-push-action@v6
         with:
           context: .
@@ -215,27 +301,28 @@ jobs:
           cache-to: type=gha,mode=max
 
   npm:
-    needs: release
+    needs: [ui, release]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ needs.ui.outputs.commit }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm test
         working-directory: npx
-      - name: Publish (skipped without NPM_TOKEN)
+      - name: Publish the npm launcher
         working-directory: npx
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "NPM_TOKEN not set; skipping npm publish"; exit 0; fi
-          npm version --no-git-tag-version --allow-same-version "${TAG#v}"
+          set -euo pipefail
+          npm --version
+          test "$(node -p 'require("./package.json").version')" = "${TAG#v}"
           tag=latest; case "$TAG" in *-*) tag=next ;; esac
           npm publish --provenance --access public --tag "$tag"

@@ -2,8 +2,8 @@ apiVersion: v2
 name: openguardrails
 description: OpenGuardrails gateway (LLM + MCP gateway, guardrails, agent hooks) with the Console UI
 type: application
-version: 0.1.0
-appVersion: "0.1.0"
+version: 7.0.0
+appVersion: "7.0.0"
 home: https://openguardrails.com
 sources:
   - https://github.com/openguardrails/openguardrails

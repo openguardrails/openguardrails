@@ -4,7 +4,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/openguardrails/openguardrails/main/scripts/install.sh | sh
 #   curl -fsSL https://raw.githubusercontent.com/openguardrails/openguardrails/main/scripts/install.sh | sh -s -- --json
-#   sh install.sh --version v0.1.0 --dir /usr/local/bin
+#   sh install.sh --version v7.0.0 --dir /usr/local/bin
 #
 # Options:
 #   --version TAG   release tag (default: latest; env OGR_VERSION)

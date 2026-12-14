@@ -1327,7 +1327,7 @@ def main():
         "openapi": "3.1.0",
         "info": {
             "title": "OpenGuardrails Gateway API",
-            "version": "0.1.0",
+            "version": re.search(r'(?m)^version = "([^"]+)"', (ROOT / "Cargo.toml").read_text()).group(1),
             "description": (
                 "Management and inference API of the OpenGuardrails gateway (ogr-http). "
                 "Agents: prefer the `ogr` CLI (`ogr api list|describe|call`) or call these endpoints directly; "

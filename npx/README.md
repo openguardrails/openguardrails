@@ -20,7 +20,7 @@ progress goes to stderr, and once `/health` answers it prints one JSON line to s
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `OGR_VERSION` | `latest` | Release tag, e.g. `v0.1.0` |
+| `OGR_VERSION` | `latest` | Release tag, e.g. `v7.0.0` |
 | `OGR_DOWNLOAD_BASE_URL` | GitHub releases of `openguardrails/openguardrails` | Base URL (`https://` or `file://`) holding `openguardrails-<target>.tar.gz` and `SHA256SUMS` |
 | `OGR_HOME` | `~/.openguardrails` | Install root (`bin/`, `data/`) |
 | `OGR_OFFLINE` | unset | `1` = use installed binaries without checking for a newer release |

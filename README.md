@@ -37,7 +37,7 @@ you wrote yourself.
   at another model to swap it.
 - **Apache-2.0**, self-hosted, every feature included.
 
-> Status: pre-release. Docs: https://openguardrails.com/docs (for agents: https://openguardrails.com/llms.txt).
+> [OpenGuardrails 7.0.0](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0) · Docs: https://openguardrails.com/docs (for agents: https://openguardrails.com/llms.txt).
 
 ## A policy
 
@@ -104,17 +104,24 @@ say what you see, get back what to do. Everything below is a way to make that ca
 
 ## Quick start
 
+Run the gateway and console on [localhost:8080](http://127.0.0.1:8080/).
+Use a new data volume when migrating from an earlier product generation.
+Read the [migration guide](https://openguardrails.com/docs/migration/) before moving traffic.
+
 ```bash
-npx -y openguardrails                       # http://localhost:8080
-# or
-docker run -p 127.0.0.1:8080:8080 -v ogr-data:/app/data ghcr.io/openguardrails/openguardrails
+docker run -d --name openguardrails -p 127.0.0.1:8080:8080 \
+  -v ogr-data:/app/data openguardrails/openguardrails:7.0.0
+docker exec openguardrails ogr status
 ```
 
-These commands download a published release, so they work from the first
-release on. Until then, build from source:
+Alternatively, start the native gateway with `npx -y openguardrails@7.0.0`
+or download a [release archive](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0).
+The npm launcher installs the Rust gateway and CLI on Linux and macOS (x64 and arm64).
+
+To build the Docker image yourself, run these commands from a source checkout.
 
 ```bash
-docker build -t openguardrails https://github.com/openguardrails/openguardrails.git
+docker build -t openguardrails .
 docker run -p 127.0.0.1:8080:8080 -v ogr-data:/app/data openguardrails
 ```
 
@@ -306,7 +313,7 @@ Console: `make ui && cargo build -p ogr-http`, then open http://localhost:8080/.
 then `cd ui && OGR_PORT=8080 npm run dev`. See `ui/README.md`.
 
 Releases: `make dist` builds a local release archive in `target/dist/`. On `v*` tags, `.github/workflows/release.yml`
-publishes the archives, the ghcr image and the npm launcher (`npx/`). Other install paths are `scripts/install.sh` and
+publishes the archives, Docker Hub and GHCR images, and the npm launcher (`npx/`). Other install paths are `scripts/install.sh` and
 `helm-charts/openguardrails`.
 
 ## License
