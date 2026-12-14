@@ -21,6 +21,10 @@ on:
       tag:
         description: "Existing tag for release mode only, e.g. v7.0.0"
         required: false
+      macos_run:
+        description: "Optional release retry only. Reuse both macOS archives from the original tag push run ID."
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -131,7 +135,7 @@ jobs:
       - name: Smoke test
         run: |
           target/release/ogr-http --version && target/release/ogr --version
-          target/release/ogr-http --port 18080 --app-dir "$RUNNER_TEMP/data" &
+          target/release/ogr-http --host 127.0.0.1 --port 18080 --app-dir "$RUNNER_TEMP/data" &
           pid=$!
           trap 'kill "$pid"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS 127.0.0.1:18080/health
@@ -169,7 +173,7 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    if: github.event_name == 'push' || inputs.mode == 'release'
+    if: github.event_name == 'push' || (inputs.mode == 'release' && !inputs.macos_run)
     needs: ui
     strategy:
       fail-fast: false
@@ -205,9 +209,13 @@ jobs:
 
   release:
     needs: [ui, build-linux, build-macos]
+    if: >-
+      !cancelled() && needs.ui.result == 'success' && needs.build-linux.result == 'success' &&
+      (needs.build-macos.result == 'success' || (inputs.mode == 'release' && inputs.macos_run && needs.build-macos.result == 'skipped'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -217,6 +225,23 @@ jobs:
           pattern: dist-*
           path: dist
           merge-multiple: true
+      - name: Verify and reuse macOS archives from this exact tag push
+        if: inputs.macos_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN: ${{ inputs.macos_run }}
+          COMMIT: ${{ needs.ui.outputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$PREVIOUS_RUN" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS_RUN" | jq -e '
+            .event == "push" and .path == ".github/workflows/release.yml" and
+            .head_repository.full_name == env.GITHUB_REPOSITORY and
+            .head_branch == env.TAG and .head_sha == env.COMMIT' >/dev/null
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            gh run download "$PREVIOUS_RUN" --name "dist-$target" --dir "$RUNNER_TEMP/$target"
+            cp "$RUNNER_TEMP/$target/openguardrails-$target.tar.gz"{,.sha256} dist/
+          done
       - name: SHA256SUMS
         run: |
           cd dist
@@ -302,6 +327,7 @@ jobs:
 
   npm:
     needs: [ui, release]
+    if: "!cancelled() && needs.release.result == 'success'"
     runs-on: ubuntu-latest
     permissions:
       contents: read
