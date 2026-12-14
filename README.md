@@ -115,10 +115,10 @@ docker exec openguardrails ogr status
 ```
 
 For Linux and macOS (x64 and arm64), download a [release archive](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0)
-or use the launcher attached to the release. It verifies and installs the Rust gateway and CLI.
+or use the [npm launcher](https://www.npmjs.com/package/openguardrails/v/7.0.0). It verifies and installs the Rust gateway and CLI.
 
 ```bash
-OGR_VERSION=v7.0.0 npx -y https://github.com/openguardrails/openguardrails/releases/download/v7.0.0/openguardrails-7.0.0.tgz --host 127.0.0.1
+OGR_VERSION=v7.0.0 npx -y openguardrails@7.0.0 --host 127.0.0.1
 ```
 
 To build the Docker image yourself, run these commands from a source checkout.
