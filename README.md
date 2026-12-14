@@ -324,8 +324,6 @@ publishes the archives, Docker Hub and GHCR images, and the npm launcher (`npx/`
 Apache-2.0, every feature included: there are no paid editions or license keys.
 
 You may self-host OpenGuardrails, offer it to your customers, modify it and rebrand it (replace the logo
-and the name). The `ngila` detector asks the Ngila System One model through the [Ngila API](https://ngila.ai) or a
-private deployment of it; that model is what we sell. It is optional: the local detectors need no model,
-and any System-1 provider you configure works too.
+and the name).
 
 Portions derived from [Bifrost](https://github.com/maximhq/bifrost) (Apache-2.0).
