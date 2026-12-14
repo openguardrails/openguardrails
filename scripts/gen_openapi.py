@@ -689,7 +689,7 @@ GOVERNANCE_EXTRA.update({
     ("get", "/api/governance/users/{user_id}/projects"): op("Projects a user belongs to", PJ, params=[UID]),
 })
 CLUSTER_TAG = "Cluster"
-CLUSTER_DESC = ("Clustering (docs/design/clustering.md): this node's view of the mesh. Without clustering "
+CLUSTER_DESC = ("Clustering: this node's view of the mesh. Without clustering "
                 "configured the answers report `enabled: false`, `cluster_health: STANDALONE`.")
 _NODE = _obj({"node_id": S, "region": S, "address": S, "state": {"type": "string", "enum": ["joining", "alive", "suspect", "dead", "left"]},
               "version": S, "capabilities": {"type": "array", "items": S}, "last_seen": {"type": ["string", "null"]},
@@ -861,7 +861,7 @@ WARP_PROSE = [
 ]
 
 
-# ------------------------------------------------------------------ signals (docs/design/signals.md)
+# ------------------------------------------------------------------ signals
 SIG_TAG = "Signals"
 SIG_DESC = ("A signal is a named System-1 question about a request (predicate, choice, set or score). Routing rules read "
             "its answer as `signals.<name>` (choice: the chosen key, `<name>_p` its probability; predicate: a bool, "
@@ -996,7 +996,7 @@ EXTRA.update({
                                     "refused": _obj({"status": I, "message": S})})})),
 })
 
-# ------------------------------------------------------------------ projections and vLLM Semantic Router import (docs/design/vllm-sr-port.md)
+# ------------------------------------------------------------------ projections and vLLM Semantic Router import
 PROJ_TAG = "Projections"
 PROJ_DESC = ("A projection combines signal answers, CEL values and other projections into a weighted score with named "
              "bands (`threshold_bands`: the band the score falls in; `multi_emit`: every band it falls in), or picks the "
@@ -1161,7 +1161,7 @@ EXTRA.update({
         "Forget all stored responses", RS_TAG, resp=_obj({"deleted": I})),
 })
 
-# Router learning (vLLM Semantic Router's router learning, docs/design/vllm-sr-port.md P4).
+# Router learning (vLLM Semantic Router's router learning).
 LEARN_TAG = "Router Learning"
 LEARNING_BLOCK = {
     "type": "object",

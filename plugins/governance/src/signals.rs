@@ -1,4 +1,4 @@
-//! Signals (design note `docs/design/signals.md`): named System-1 questions
+//! Signals: named System-1 questions
 //! about a request whose answers routing rules read as `signals.<name>`.
 //!
 //! A signal is a governance document (kind `routing_signal`). Routing rules

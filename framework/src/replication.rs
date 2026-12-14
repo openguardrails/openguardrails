@@ -47,8 +47,7 @@ const fn t(table: &'static str, group: &'static str) -> Replicated {
 ///
 /// Not replicated (node-local by design): request, MCP, relay and agent logs;
 /// async jobs and webhook deliveries (each node works its own queue); edge
-/// devices and the edge CA; the skills repository (blobs). See
-/// `docs/design/clustering.md`.
+/// devices and the edge CA; the skills repository (blobs).
 pub const TABLES: &[Replicated] = &[
     Replicated {
         table: "config_kv",

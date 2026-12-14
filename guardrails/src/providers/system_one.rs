@@ -1,5 +1,5 @@
 //! `system-one` provider: guardrails answered by a System-1 (decision) model
-//! served by the gateway itself (design note `docs/design/system-one.md` §3).
+//! served by the gateway itself.
 //!
 //! The provider has no HTTP client: it builds one decision request and runs it
 //! through [`ogr_core::Engine::decision`] (via [`Decider`]), so `model` is any

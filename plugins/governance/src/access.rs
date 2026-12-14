@@ -1,5 +1,5 @@
 //! Who a request answers to (Bifrost Enterprise "what every request is
-//! charged against"; `docs/design/governance.md`).
+//! charged against").
 //!
 //! A virtual key has at most one owner: a user, team, business unit or
 //! customer. From the owner come

@@ -1,4 +1,4 @@
-//! Router learning storage (design note `docs/design/vllm-sr-port.md`, P4): the outcomes
+//! Router learning storage: the outcomes
 //! posted against request logs and the learned counts per (rule or router, route).
 //!
 //! Two tables in the config store's SQLite database, **not replicated**: request logs are

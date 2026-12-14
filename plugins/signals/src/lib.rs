@@ -1,5 +1,5 @@
-//! Signal building blocks ported from vLLM Semantic Router (vllm-sr, Apache-2.0), see
-//! `docs/design/vllm-sr-port.md`. Pure: no I/O, no engine. The governance signals stage, routing
+//! Signal building blocks ported from vLLM Semantic Router (vllm-sr, Apache-2.0).
+//! Pure: no I/O, no engine. The governance signals stage, routing
 //! rules, model routers and guardrail conditions use it.
 //!
 //! - [`presets`]: vllm-sr's canonical System One questions and calibrated thresholds.

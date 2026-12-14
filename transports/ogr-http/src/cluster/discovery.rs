@@ -4,7 +4,7 @@
 //! membership layer finds out who answers there.
 //!
 //! Extension point: a new method implements [`Source`] (Consul, etcd, mDNS
-//! and UDP broadcast are planned; see docs/design/clustering.md).
+//! and UDP broadcast are planned).
 
 use std::collections::BTreeSet;
 use std::net::IpAddr;

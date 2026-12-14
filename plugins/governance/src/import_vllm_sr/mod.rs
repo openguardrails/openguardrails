@@ -2,7 +2,7 @@
 //! (`config.yaml`, schema v0.5 at 42578dd5b, Apache-2.0) as OGR signals,
 //! projections and routing rules, with a loss report listing what did not
 //! import and why. OGR imports vLLM Semantic Router configs; it is not a
-//! drop-in replacement (design note `docs/design/vllm-sr-port.md` §10).
+//! drop-in replacement.
 //!
 //! | vLLM Semantic Router | OGR |
 //! | --- | --- |

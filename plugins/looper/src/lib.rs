@@ -9,8 +9,7 @@
 //! answer as a simulated stream.
 //! Copyright 2025 vLLM Semantic Router.
 //!
-//! The `ogr-looper` plugin: the answer side of model routing (design note
-//! `docs/design/vllm-sr-port.md`, P3a).
+//! The `ogr-looper` plugin: the answer side of model routing.
 //!
 //! - **Escalation.** An `escalate` model router routed the request to its
 //!   first candidate and left the rest in `ctx.values[ESCALATE_KEY]`. Once

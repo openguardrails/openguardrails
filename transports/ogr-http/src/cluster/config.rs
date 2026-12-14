@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// Discovery types this release supports. Bifrost's `consul`, `etcd`, `udp`
-/// and `mdns` are phase 2 (see docs/design/clustering.md).
+/// and `mdns` are planned for a later release.
 pub const DISCOVERY_TYPES: &[&str] = &["static", "dns", "kubernetes"];
 pub const PHASE2_DISCOVERY: &[&str] = &["consul", "etcd", "udp", "mdns"];
 

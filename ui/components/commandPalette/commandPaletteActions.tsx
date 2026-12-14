@@ -17,7 +17,7 @@ const THEMES = [
 	{ value: "system", labelKey: "theme.system", icon: Laptop },
 ] as const;
 
-// Names for a locale besides its native label, so "japanese" or "日语" finds 日本語.
+// Names for a locale besides its native label, so users can find Japanese in other languages.
 function localeKeywords(code: string, uiLocale: string): string[] {
 	const names = [code];
 	for (const display of ["en", uiLocale]) {

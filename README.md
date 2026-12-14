@@ -4,7 +4,7 @@
 
 **Write a policy once. Enforce it across your agents, tools, and workflows.**
 
-[Documentation](https://openguardrails.com/docs/) · [Quickstart](https://openguardrails.com/docs/quickstart/) · [API reference](https://openguardrails.com/docs/api/)
+[Documentation](https://openguardrails.com/docs/) · [Quickstart](https://openguardrails.com/docs/quickstart/) · [API reference](https://openguardrails.com/docs/api/) · [Roadmap](ROADMAP.md)
 
 ## One console for agent security
 
@@ -272,7 +272,7 @@ the gateway blocks the call. Set `approval_timeout_ms` to 0 to skip the wait.
 ```
 
 Use `mcp_tool_call` with patterns like `mcp:github.delete_*` for remote execution.
-See [permission behavior and upgrades](docs/design/guardrails.md#tool-permissions).
+See [the permissions guide](https://openguardrails.com/docs/permissions/).
 
 ## The gateways
 

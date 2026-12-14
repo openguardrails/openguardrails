@@ -1,5 +1,4 @@
-//! Selection among a model router's candidates and the answer side (design
-//! note `docs/design/vllm-sr-port.md`, P3a).
+//! Selection among a model router's candidates and the answer side.
 //!
 //! - `multi_factor` routers: [`Governance::select_multi_factor`] scores the
 //!   candidates on the request path from `ArcSwap` loads and atomics (the

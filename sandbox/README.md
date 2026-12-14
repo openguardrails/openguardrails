@@ -2,7 +2,7 @@
 
 `ogr sandbox run` gives one non-interactive command a fresh environment, captures its result and removes the environment. The Rust driver invokes **msb** locally or **kubectl** against an explicit cluster. Both binaries are external dependencies. The host owns registry and cluster credentials. The guest receives the requested command arguments and a private writable `/tmp`. Do not put secrets in arguments, which can appear in process listings and Kubernetes audit logs.
 
-The Gateway also supports persistent, single-owner instances through the **Sandboxes** menu. The CLI runs independently. Neither mode supplies identity proof for external requests, grants auto-allow, moves an existing agent into a VM or enforces policy on unrelated host processes. See the [runtime evaluation](../docs/design/sandbox-runtime-selection.md).
+The Gateway also supports persistent, single-owner instances through the **Sandboxes** menu. The CLI runs independently. Neither mode supplies identity proof for external requests, grants auto-allow, moves an existing agent into a VM or enforces policy on unrelated host processes.
 
 ## Gateway setup
 

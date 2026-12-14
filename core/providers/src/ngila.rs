@@ -17,7 +17,7 @@
 //! Defaults: base URL `https://api.ngila.ai`, model `ngila-judge`, key
 //! `env.NGILA_API_KEY`.
 //!
-//! Xiangxin (`xiangxin`, 象信) serves its System One model on the same
+//! Xiangxin (`xiangxin`) serves its System One model on the same
 //! contract at `https://api.xiangxinai.cn` (model `xiangxin`); it is the
 //! same provider with another [`Service`]. Users add it with their own key.
 
@@ -646,7 +646,7 @@ pub const XIANGXIN: Service = Service {
     base_url: XIANGXIN_BASE_URL,
     default_model: XIANGXIN_MODEL,
     model_name: "xiangxin",
-    model_description: "XiangXin AI's System One model (象信), on the Ngila System One contract",
+    model_description: "XiangXin AI's System One model, on the Ngila System One contract",
     parse_error: parse_xiangxin_error,
 };
 

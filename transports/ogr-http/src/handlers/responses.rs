@@ -19,8 +19,7 @@
 //! Provider-bound state in the stored output (encrypted reasoning, thinking
 //! signatures) travels with the history; the route that produced it is put
 //! in `ctx.values[PREVIOUS_ROUTE_KEY]`, which the governance plugin's hard
-//! lock reads to keep the request on that provider (`docs/design/signals.md`,
-//! "Hard lock on provider-bound reasoning").
+//! lock reads to keep the request on that provider.
 
 use std::time::Duration;
 

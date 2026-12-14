@@ -1,5 +1,4 @@
-//! Signals across the requests of a session (design note `docs/design/signals.md`,
-//! "Sessions and tool loops"), on the complexity router's machinery: the same
+//! Signals across the requests of a session, on the complexity router's machinery: the same
 //! human-turn / tool-loop detection ([`crate::extract`]), the same session key
 //! (per agent of a session) and the same bounded, expiring session store.
 //!

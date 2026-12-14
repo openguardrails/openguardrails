@@ -1,4 +1,4 @@
-//! Signals management API (design note `docs/design/signals.md`) under
+//! Signals management API under
 //! `/api/routing/signals`, and the routing rule test at
 //! `POST /api/routing/rules/test`.
 //!

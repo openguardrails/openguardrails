@@ -1,4 +1,4 @@
-//! Owners, groups and access profiles (docs/design/governance.md "Who pays").
+//! Owners, groups and access profiles.
 
 use super::*;
 use ogr_framework::configstore::VkProviderConfig;

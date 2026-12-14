@@ -1,4 +1,4 @@
-//! Router learning API (design note `docs/design/vllm-sr-port.md`, P4).
+//! Router learning API.
 //!
 //! - `POST /api/routing/outcomes`: the outcome of a request, against its log id:
 //!   `{log_id, outcome: "success" | "failure"}` or `{log_id, score: 0..1}`, with an

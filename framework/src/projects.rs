@@ -14,7 +14,7 @@
 //! by the counter it slices. Budgets owned by a project carry `project_id`.
 //!
 //! Enforcement lives in `plugins/governance/src/projects.rs`, the API in
-//! `transports/ogr-http/src/handlers/projects.rs`. See `docs/design/governance.md`.
+//! `transports/ogr-http/src/handlers/projects.rs`.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Mutex, OnceLock};

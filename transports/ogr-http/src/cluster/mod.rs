@@ -1,5 +1,5 @@
 //! Clustering: a peer-to-peer mesh of gateway
-//! nodes. See docs/design/clustering.md.
+//! nodes.
 //!
 //! * membership and failure detection: heartbeats on the cluster port
 //!   ([`membership`]), seeded by a static list, DNS or Kubernetes

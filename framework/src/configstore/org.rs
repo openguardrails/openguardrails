@@ -1,8 +1,6 @@
 //! Organization entities (Bifrost Enterprise governance): users, business
 //! units, roles, access profiles and their holders' copies, personal API keys
 //! and audit events. Stored as `governance_docs` like the rest of governance.
-//!
-//! See `docs/design/governance.md` for the model and the enforcement rules.
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};

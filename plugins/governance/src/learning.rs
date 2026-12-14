@@ -1,4 +1,4 @@
-//! Router learning (design note `docs/design/vllm-sr-port.md`, P4): outcomes of requests
+//! Router learning: outcomes of requests
 //! teach a routing rule or model router which of its candidates serves best, and Thompson
 //! sampling ([`ogr_signals::learning`]) picks among them.
 //!

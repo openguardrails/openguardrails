@@ -1,5 +1,4 @@
-//! Routing projections API under `/api/routing/projections` (design note
-//! `docs/design/vllm-sr-port.md`, P2).
+//! Routing projections API under `/api/routing/projections`.
 //!
 //! A projection combines signal answers, CEL values and other projections
 //! into a score with named bands, or a partition's winner. Routing rules

@@ -2,7 +2,7 @@
 
 OGR is a Rust rewrite of [Bifrost](https://github.com/maximhq/bifrost) (Apache-2.0) and a fork of its UI.
 Its routing brain re-implements [vLLM Semantic Router](https://github.com/vllm-project/semantic-router)
-(vllm-sr, Apache-2.0) in Rust: see `docs/design/vllm-sr-port.md`.
+(vllm-sr, Apache-2.0) in Rust.
 This directory records what OGR has taken from each upstream. `scripts/upstream.py` reads and writes it;
 `-u vllm-sr` selects vllm-sr, the default is Bifrost.
 
@@ -67,14 +67,14 @@ no `ui` or `contract` step. Skill draft: `upstream/sync-vllm-sr.SKILL.md` (the B
 - **The clone** (`references/vllm-sr`) is blobless and sparse (`src/semantic-router`, `config`, `docs`):
   the repository carries a website, training data and model assets. Add paths with
   `git sparse-checkout add`; never check out `website/` or models.
-- **Scope follows the port.** Packages are `na` "(not ported)" until their phase in
-  `docs/design/vllm-sr-port.md` lands; then flip them to `ours`. `pkg/systemoneprotocol`,
+- **Scope follows the port.** Packages are `na` "(not ported)" until the Rust port lands.
+  Then mark them as `ours`. `pkg/systemoneprotocol`,
   `pkg/systemonecodec`, `pkg/presets` and `config/schemas/systemone/` are `ours` from the start: they are
   the System One standard and question wording Ngila stays compatible with. Upstream lands ~800 commits a
   month; the scope keeps the ledger readable.
 - **Port behavior, not Go lines**, as for Bifrost: read the Rust code first; many upstream fixes are for
   Go, Envoy or their Python model runtime and do not apply. Put `Upstream-vllm-sr: <sha>` in the commit
-  message and the upstream test name in the Rust test. A ported file starts with the attribution line in
-  `docs/design/vllm-sr-port.md` §7.
+  message and the upstream test name in the Rust test. Start each ported file with the upstream
+  project, source path, commit, license and a summary of changes. Preserve copyright headers.
 - **Golden configs:** after `advance`, re-run the importer snapshots (`config/recipes/*` at the new base)
   once `ogr import vllm-sr` exists; a changed snapshot is a review item, not noise.

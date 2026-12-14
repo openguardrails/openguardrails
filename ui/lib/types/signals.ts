@@ -7,7 +7,7 @@
 /**
  * `set` picks any number of labels. The gateway asks each label as its own
  * yes/no question (in the same System-1 call) and selects every label whose
- * probability reaches the signal's threshold (docs/design/signals.md, "Set signals").
+ * probability reaches the signal's threshold.
  */
 export type SignalQuestionType = "choice" | "set" | "predicate" | "score";
 
@@ -181,7 +181,7 @@ export interface LoggedSignalLock {
 	reason: string;
 }
 
-// Server-side bounds (see docs/design/signals.md).
+// Server-side bounds.
 export const SIGNAL_NAME_PATTERN = /^[a-z][a-z0-9_]*$/;
 export const SIGNAL_NAME_MAX_LENGTH = 64;
 /** Letters, digits, `_`, `-`, `.` and inner spaces (vLLM Semantic Router's "computer science"). */

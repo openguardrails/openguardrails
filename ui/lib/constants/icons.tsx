@@ -1113,7 +1113,7 @@ export const ProviderIcons = {
 			/>
 		);
 	},
-	// Xiangxin (象信): the blue mark reads on light and dark themes alike.
+	// Xiangxin: the blue mark reads on light and dark themes alike.
 	xiangxin: ({ size = "md", className = "" }: IconProps) => {
 		const resolvedSize = resolveSize(size);
 		return (

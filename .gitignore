@@ -1,6 +1,8 @@
 /target
 /references
 /internal_docs/
+/docs/design/
+/PERMISSION_AND_SANDBOX_ARCHITECTURE.md
 /ui/node_modules
 /ui/dist
 .DS_Store

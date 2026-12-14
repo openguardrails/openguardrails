@@ -1,7 +1,6 @@
 //! Who is calling the management API, what they may do (RBAC) and which
 //! records they may see (data access control). Bifrost Enterprise
-//! `rbac`, `data-access-control` and `view-as-user`; see
-//! `docs/design/governance.md`.
+//! `rbac`, `data-access-control` and `view-as-user`.
 //!
 //! The auth middleware resolves a [`Caller`] for every request and stores it
 //! in the request extensions; handlers take it as an extractor and build an

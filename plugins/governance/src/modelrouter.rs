@@ -6,8 +6,7 @@
 //!
 //! Three classifiers choose among **candidates** instead (targets without a
 //! tier or key: `{provider, model, key_id, description, quality,
-//! fallbacks}`), after vLLM Semantic Router's selectors (design note
-//! `docs/design/vllm-sr-port.md`, P3a):
+//! fallbacks}`), after vLLM Semantic Router's selectors:
 //!
 //! - `targets`: the System-1 model picks one, from one choice question over
 //!   the candidates' descriptions (upstream's `systemone` selector). The

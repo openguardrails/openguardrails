@@ -7,6 +7,8 @@ ui/dist
 .claude
 references
 website
+internal_docs
+PERMISSION_AND_SANDBOX_ARCHITECTURE.md
 docs/*
 !docs/openapi
 deploy

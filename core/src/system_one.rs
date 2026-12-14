@@ -1,5 +1,5 @@
 //! Sharing one System-1 (decision) call between the plugins that ask about
-//! the same request (design note `docs/design/signals.md` §3).
+//! the same request.
 //!
 //! The governance plugin's signals stage runs first. Before it calls the
 //! System-1 model it asks a [`QuestionPlanner`] (the guardrails plugin) which

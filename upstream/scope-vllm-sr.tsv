@@ -3,7 +3,7 @@
 # class: noise = never ported; na = module OGR does not have; ours = look at it.
 # When a port phase lands, flip its packages to ours and drop "(not ported)" from the area.
 # 4th column (optional, ignored by the tool): the port decision (port / adapt / na / deferred) and why.
-# Areas are OGR areas; see docs/design/vllm-sr-port.md, "Mapping".
+# Areas are OGR areas.
 # pattern	class	area	note
 *_test.go	noise	tests
 */testdata/*	noise	tests
