@@ -75,6 +75,11 @@ Use `env.VAR_NAME` for secrets; never paste raw keys into files you commit.
 
 ### System-1 (decision) models
 
+Use `ngila/ngila-judge` for the examples below. Sign in with Google at
+https://console.ngila.ai/home, open https://console.ngila.ai/keys, select
+**Create key**, and copy the key into the gateway process environment as
+`NGILA_API_KEY`.
+
 A System-1 model answers typed questions about some input instead of
 generating text: `predicate` (probability, TypeSafe `noul`), `choice`, `score`,
 `span` (substrings of the input: JSON pointer + offsets), `box` (images). Wire
@@ -82,7 +87,7 @@ format: TypeSafe System One (`POST /v1/systemone`). Providers:
 
 | Model | Provider |
 |---|---|
-| `ngila-judge` (Ngila API, the default; get a key at https://ngila.ai) | `ngila` (key `env.NGILA_API_KEY`, base `https://api.ngila.ai`) |
+| `ngila-judge` (Ngila API, the default; get a key at https://console.ngila.ai/keys) | `ngila` (key `env.NGILA_API_KEY`, base `https://api.ngila.ai`) |
 | any self-hosted System-1 model | `vllm` / `sgl` / `ollama` with `network_config.base_url` |
 | TypeSafe Jev, Baseten, OpenRouter, Perplexity, OpenAI decision models | `typesafe`, `baseten`, `openrouter`, `perplexity`, `openai` |
 | any chat LLM | its provider, through **decision emulation** (`--emulate` / header `x-ogr-compat: convert_decision_to_responses`) |

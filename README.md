@@ -128,6 +128,13 @@ docker build -t openguardrails .
 docker run -p 127.0.0.1:8080:8080 -v ogr-data:/app/data openguardrails
 ```
 
+### Set up the Ngila judge
+
+Open the [Ngila Console](https://console.ngila.ai/home) and sign in with Google to create an account.
+Go to [API Keys](https://console.ngila.ai/keys), select **Create key**, and copy the key when it is shown.
+Set `NGILA_API_KEY` in the gateway process environment. Follow the [Ngila judge setup guide](https://openguardrails.com/docs/decision-models/)
+to configure `ngila/ngila-judge` and try a typed question.
+
 Write a policy:
 
 ```bash
