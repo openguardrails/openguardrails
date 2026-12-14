@@ -1,0 +1,486 @@
+{
+	"common": {
+		"save": "Save",
+		"copy": "Copy",
+		"saving": "Saving…",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"retry": "Retry",
+		"enabled": "Enabled",
+		"disabled": "Disabled",
+		"name": "Name",
+		"description": "Description",
+		"actions": "Actions",
+		"loadFailed": "Could not load data from the gateway",
+		"docs": "Docs",
+		"seconds": "seconds",
+		"onePerLine": "One per line",
+		"remove": "Remove",
+		"advancedJson": "Edit as JSON",
+		"formView": "Form view",
+		"invalidJson": "Config is not valid JSON"
+	},
+	"home": {
+		"tagline": "Les guardrails open source pour tout agent IA",
+		"intro": "Écrivez une politique une fois. OpenGuardrails l'applique à chaque requête et réponse du modèle, appel d'outil et résultat d'outil : via cette passerelle, via les hooks d'agent, ou avec un seul appel d'API.",
+		"agentsTitle": "Démarrage rapide pour les agents de code",
+		"agentsBody": "Collez le prompt dans Claude Code, Cursor ou votre agent de code pour connecter votre projet à cette passerelle OpenGuardrails.",
+		"agentPromptLabel": "Prompt pour l’agent",
+		"viewSkill": "Voir SKILL.md",
+		"agentPrompt": "Lis le Skill OpenGuardrails à l’adresse {{skillUrl}} et enregistre-le sous SKILL.md dans un répertoire de skills de projet que tu prends en charge. Si tu ne peux pas accéder à l’URL, demande-moi le fichier.\n\nUtilise la passerelle existante à {{gatewayUrl}}. Trouve les appels LLM du projet et fais passer un chemin de test par la passerelle, en conservant son modèle amont et le comportement des requêtes. Lis la Virtual Key depuis une variable d’environnement secrète. S’il manque des identifiants, dis-moi quelle variable définir.\n\nEnvoie une requête de test et vérifie-la dans les journaux de la passerelle. Vérifie que le garde-fou prévu se déclenche et teste-le avec des données d’exemple inoffensives. Indique ce que tu as modifié, ce que tu as vérifié et comment revenir en arrière.",
+		"openapi": "OpenAPI spec",
+		"quickstart": "Quickstart",
+		"quickstartBody": "Swap the base URL in your client. Provider keys are configured in the gateway (Models > Providers), so clients can send any placeholder key or a virtual key.",
+		"openai": "OpenAI SDK",
+		"anthropic": "Anthropic SDK",
+		"claudeCode": "Claude Code",
+		"codex": "Codex CLI",
+		"curl": "curl",
+		"nextSteps": "Next steps",
+		"steps": {
+			"providers": "Add a model provider",
+			"providersDesc": "Configure OpenAI, Anthropic, Bedrock and more.",
+			"policies": "Écrire une politique de guardrails",
+			"policiesDesc": "Quoi détecter, où, et quoi faire. Appliquée partout en même temps.",
+			"logs": "Inspect logs",
+			"logsDesc": "See every request with its guardrail decisions.",
+			"findings": "Examiner les constats",
+			"findingsDesc": "Voir ce que les guardrails ont bloqué, masqué ou signalé."
+		},
+		"docs": "Documentation",
+		"github": "GitHub"
+	},
+	"policies": {
+		"title": "Politiques",
+		"description": "Protégez les données sensibles et vérifiez les contenus sur les passerelles LLM et MCP.",
+		"add": "Nouvelle politique",
+		"empty": "Aucune politique pour l'instant",
+		"emptyHint": "Partez d'un modèle ou écrivez une politique personnalisée. Un modèle peut donner plusieurs politiques, chacune pour d'autres clés, équipes, clients ou utilisateurs.",
+		"saved": "Politique enregistrée",
+		"toggled": "Politique mise à jour",
+		"deleted": "Politique supprimée",
+		"deleteTitle": "Supprimer la politique",
+		"deleteBody": "Supprimer la politique « {{name}} » ? Elle cesse d'être appliquée partout en même temps.",
+		"restores": "restaure les valeurs",
+		"columns": {
+			"applyTo": "S'applique à",
+			"detect": "Détecte",
+			"action": "Action"
+		}
+	},
+	"applyPoints": {
+		"input": "Entrée du modèle",
+		"output": "Sortie du modèle",
+		"toolCall": "LLM · Appel d'outil",
+		"toolResult": "LLM · Résultat d'outil",
+		"mcpToolCall": "Appel d'outil MCP",
+		"mcpToolResult": "Résultat d'outil MCP"
+	},
+	"detectors": {
+		"ngila": "Modèle Ngila System One (par défaut)",
+		"secrets": "Secrets (local)",
+		"regex": "Motifs (regex locales)",
+		"agentAction": "Autorisations des outils",
+		"prompt": "Un modèle juge de votre choix",
+		"privacy": "Données personnelles (local)",
+		"myData": "Vos propres données personnelles (local)"
+	},
+	"detectorShort": {
+		"ngila": "Ngila AI",
+		"secrets": "Secrets",
+		"regex": "Motifs",
+		"agentAction": "Autorisations des outils",
+		"prompt": "Modèle juge",
+		"privacy": "Données personnelles",
+		"myData": "Vos données"
+	},
+	"detectorHelp": {
+		"ngila": "Le modèle Ngila lit le contenu et répond. Donnez-lui une règle en langage simple, choisissez ce qu'il recherche, ou laissez les deux vides pour l'interroger sur l'injection de prompt, les jailbreaks et les contenus nuisibles.",
+		"secrets": "Trouve les clés d'API, jetons et identifiants dans plus de 70 formats, dans le processus, sans modèle.",
+		"regex": "Expressions régulières évaluées dans le processus. Le modèle PII couvre les e-mails, numéros de téléphone, SSN et numéros de carte.",
+		"agentAction": "Le LLM vérifie les propositions pour l’agent. MCP vérifie les appels distants avant transmission.",
+		"prompt": "Une règle en langage simple, jugée par un modèle de chat de l'un de vos fournisseurs.",
+		"privacy": "Trouve e-mails, numéros de téléphone, numéros de carte, numéros d'identité et adresses IP dans le processus, sans modèle.",
+		"myData": "Remplace les valeurs que vous indiquez (votre téléphone, SSN, tout texte) par des substituts, localement."
+	},
+	"ngilaDetectors": {
+		"promptInjection": "Injection de prompt",
+		"jailbreak": "Jailbreak",
+		"harmful": "Contenu nuisible",
+		"pii": "Données personnelles (PII)",
+		"secrets": "Secrets",
+		"hallucination": "Hallucination (sortie du modèle)",
+		"refusal": "Refus (sortie du modèle)"
+	},
+	"actions": {
+		"hardBlock": "Blocage strict",
+		"softBlock": "Blocage souple",
+		"redact": "Masquer",
+		"detectOnly": "Détecter seulement",
+		"detector": "Le détecteur décide"
+	},
+	"actionShort": {
+		"hardBlock": "Blocage strict",
+		"softBlock": "Blocage souple",
+		"redact": "Masquer",
+		"detectOnly": "Détecter seulement",
+		"detector": "Le détecteur décide"
+	},
+	"actionHelp": {
+		"hardBlock": "Arrêt : la requête échoue et l'outil ne s'exécute pas.",
+		"softBlock": "Refuser et dire pourquoi. L'agent lit la raison et poursuit autrement.",
+		"redact": "Remplacer ce qui a été trouvé et laisser passer le reste.",
+		"detectOnly": "L'enregistrer dans les logs. Rien ne change pour l'agent.",
+		"detector": "Le détecteur décide"
+	},
+	"redactStrategy": {
+		"replace": "Remplacer : [EMAIL]",
+		"mask": "Masquer : [EMAIL:******]",
+		"hash": "Hacher : [EMAIL:8c7dd922]"
+	},
+	"redactMode": {
+		"runtime": "Contenu en direct",
+		"logsOnly": "Logs seulement",
+		"reversibleLogs": "Contenu en direct, valeurs révélables dans les logs"
+	},
+	"policyEditor": {
+		"createTitle": "Nouvelle politique",
+		"editTitle": "Modifier la politique",
+		"subtitle": "Où elle s'applique, quoi détecter, quoi faire.",
+		"namePlaceholder": "no-secrets-to-the-model",
+		"where": "Où",
+		"whereHelp": "Les étapes d'un agent que cette politique examine.",
+		"groups": {
+			"model": "LLM",
+			"tools": "Outils d'agent",
+			"mcp": "MCP"
+		},
+		"what": "Quoi détecter",
+		"whatHelp": "Le modèle Ngila par défaut ; les détecteurs locaux n'ont pas besoin de modèle.",
+		"rule": "Règle",
+		"ruleHelp": "Votre propre règle en langage simple. Avec une règle et rien de coché ci-dessous, seule la règle est interrogée.",
+		"rulePlaceholder": "Les remboursements de plus de 500 USD nécessitent l'approbation d'un humain.",
+		"looksFor": "Recherche",
+		"looksForHelp": "Rien de coché et pas de règle : injection de prompt, jailbreak et contenu nuisible.",
+		"threshold": "Seuil",
+		"thresholdHelp": "Le degré de certitude requis du modèle, de 0 à 1.",
+		"piiTemplate": "Inclure le modèle PII",
+		"patterns": "Motifs",
+		"lists": {
+			"allow": "Autoriser",
+			"hard_block": "Blocage ferme",
+			"soft_block": "Blocage souple",
+			"ask": "Demander",
+			"deny": "Refuser"
+		},
+		"listsHelp": "Bash(git push *) · fs.write(private/**) · mcp:github.create_*",
+		"judgeProvider": "Fournisseur du juge",
+		"judgeModel": "Modèle juge",
+		"then": "Alors",
+		"thenHelp": "Ce que devient une détection. Quand plusieurs politiques correspondent, l'action la plus sévère l'emporte.",
+		"strategy": "Remplacement",
+		"mode": "Où cela apparaît",
+		"restore": "Remettre les valeurs dans la réponse",
+		"restoreHelp": "Des marqueurs numérotés comme [EMAIL-1] : le modèle ne voit jamais les valeurs, la passerelle les remet dans sa réponse.",
+		"advanced": "Petits caractères",
+		"when": "Seulement quand",
+		"whenHelp": "Une condition CEL : user, team, model, tool_name, mcp_client, … Vide : toujours.",
+		"samplingRate": "Échantillonnage %",
+		"timeoutMs": "Délai d'expiration (ms)",
+		"maxTurns": "Tours lus",
+		"errors": {
+			"name": "Donnez un nom à la politique.",
+			"applyTo": "Choisissez au moins un endroit où la politique s'applique.",
+			"prompt": "Le juge a besoin d'un fournisseur, d'un modèle et d'une règle.",
+			"regex": "Ajoutez un motif ou incluez le modèle PII.",
+			"restoreStrategy": "Les valeurs ne peuvent être remises ou révélées qu'avec la stratégie Remplacer.",
+			"restoreLogsOnly": "Remettre les valeurs exige que le contenu en direct soit masqué.",
+			"sampling": "L'échantillonnage est un pourcentage, de 0 à 100.",
+			"threshold": "Le seuil est compris entre 0 et 1.",
+			"nameTaken": "Une politique de ce nom existe déjà. Modifiez-la, ou choisissez un autre nom."
+		},
+		"vaultNgila": "Consulter aussi Ngila",
+		"vaultNgilaHelp": "Après la vérification locale, Ngila repère ce que les motifs manquent. Sans clé Ngila, seule la vérification locale s'exécute.",
+		"outputStreamingWarning": "Vérifier la sortie du modèle retient une réponse en streaming jusqu'à la fin de la vérification : les utilisateurs la voient plus tard.",
+		"listHelp": {
+			"allow": "Seule la vérification intégrée est ignorée. Les règles deny et ask restent prioritaires.",
+			"hard_block": "Arrêté, et l'agent s'arrête aussi.",
+			"soft_block": "Refusé ; l'agent lit pourquoi et continue.",
+			"ask": "Si elle est activée, l’IA intervient en premier. Les appels non résolus exigent une validation manuelle.",
+			"deny": "Bloquer immédiatement l’appel sans examen."
+		}
+	},
+	"builtins": {
+		"configure": "Configurer",
+		"checkOutput": "Vérifier aussi la sortie du modèle",
+		"checkOutputHelp": "Désactivé par défaut : vérifier l'entrée ne touche pas au streaming.",
+		"injection": {
+			"name": "Anti-injection service client",
+			"summary": "Bloque l'injection de prompt et les jailbreaks visant votre chatbot.",
+			"details": "Ngila lit chaque message utilisateur avant qu'il n'atteigne le modèle et bloque les tentatives d'injection de prompt et de jailbreak."
+		},
+		"topic": {
+			"name": "Restriction de sujets",
+			"summary": "Garde les conversations sur les sujets que vous autorisez.",
+			"details": "Ngila compare chaque message utilisateur à votre règle et bloque ce qui sort du sujet.",
+			"rule": "Sujets autorisés",
+			"ruleHelp": "En langage simple. Ngila bloque les messages qui l'enfreignent.",
+			"harmful": "Bloquer aussi les contenus nuisibles",
+			"presets": {
+				"customerService": "Service client",
+				"children": "Enfants",
+				"customerServiceRule": "Seules les questions sur nos produits, commandes, livraisons, retours et comptes sont autorisées. Refusez tout le reste, y compris l'aide au code, la culture générale et les avis sur la politique ou les concurrents.",
+				"childrenRule": "L'utilisateur est un enfant. Seuls les sujets adaptés à son âge sont autorisés : matières scolaires, loisirs, histoires et jeux. Refusez la violence, les contenus sexuels, la drogue, les jeux d'argent, l'automutilation et les demandes d'informations personnelles."
+			}
+		},
+		"secretsVault": {
+			"name": "Coffre à secrets",
+			"summary": "Tient les clés d'API et identifiants à l'écart du modèle et des relais.",
+			"details": "Les secrets dans les prompts et résultats d'outils sont remplacés par des espaces réservés avant de quitter la passerelle. Détection locale d'abord, puis Ngila."
+		},
+		"privacyVault": {
+			"name": "Coffre de confidentialité",
+			"summary": "Remplace vos données personnelles par des substituts avant que le modèle ne les voie, puis les remet dans la réponse.",
+			"details": "Saisissez votre téléphone, SSN, adresse ou tout texte à garder privé. Avant qu'une requête parte vers le modèle, chaque valeur est remplacée par son substitut ; la réponse revient avec vos valeurs. Les constats ne gardent que les substituts."
+		},
+		"vault": {
+			"where": "Vérifie",
+			"whereHelp": "Tout ce qui va au modèle : prompts, résultats d'outils et résultats d'outils MCP."
+		},
+		"agentAction": {
+			"name": "Autorisations des outils",
+			"summary": "Le LLM vérifie les propositions pour l’agent. MCP vérifie les appels distants avant transmission.",
+			"details": "Le LLM vérifie les propositions pour l’agent. MCP vérifie les appels distants avant transmission.",
+			"lists": "Vos listes",
+			"listsHelp": "Refuser → Demander → Autoriser → Intégré",
+			"catalog": "Liste de demandes intégrée (commandes destructives)",
+			"catalogHelp": "Si elle est activée, l’IA intervient en premier. Les appels non résolus exigent une validation manuelle.",
+			"logLow": "Enregistrer medium et low comme constats",
+			"logLowHelp": "Ils restent autorisés.",
+			"showCatalog": "Afficher le catalogue",
+			"catalogUnavailable": "Cette version de la passerelle ne publie pas son catalogue.",
+			"severity": "Gravité",
+			"patterns": "Motifs",
+			"severities": {
+				"critical": "Critique",
+				"high": "Élevée",
+				"medium": "Moyenne",
+				"low": "Faible"
+			},
+			"boundary": "Périmètre de confiance",
+			"boundaryHelp": "Où les données peuvent aller. Ngila le reçoit comme contexte quand il juge un appel signalé, pour distinguer un envoi vers vos propres systèmes d'une exfiltration.",
+			"domains": "Domaines de confiance",
+			"repos": "Dépôts de confiance",
+			"buckets": "Buckets de confiance"
+		}
+	},
+	"findings": {
+		"title": "Constats",
+		"description": "Ce que les guardrails ont bloqué, masqué ou signalé",
+		"empty": "Aucun constat",
+		"emptyHint": "Rien ne correspond à ces filtres.",
+		"periods": {
+			"24h": "24 dernières heures",
+			"7d": "7 derniers jours",
+			"30d": "30 derniers jours",
+			"all": "Toute la période"
+		},
+		"reviewedFilter": {
+			"unreviewed": "Non vérifiés",
+			"reviewed": "Vérifiés",
+			"all": "Tous"
+		},
+		"decisionFilter": {
+			"all": "Toutes les décisions",
+			"blocked": "Bloqués",
+			"redact": "Masqués",
+			"allow": "Autorisé"
+		},
+		"decisions": {
+			"allow": "Autorisé",
+			"redact": "Masqué",
+			"ask": "Signalé",
+			"soft_block": "Blocage souple",
+			"hard_block": "Blocage ferme"
+		},
+		"ngilaStatus": {
+			"judged": "Jugé",
+			"unsure": "Incertain",
+			"unavailable": "Indisponible",
+			"not_configured": "Non configuré"
+		},
+		"columns": {
+			"time": "Heure",
+			"surface": "Source",
+			"policy": "Politique",
+			"decision": "Décision",
+			"local": "Détecteurs locaux",
+			"ngila": "Ngila",
+			"review": "Vérification"
+		},
+		"panels": {
+			"original": "Original",
+			"local": "Détecteurs locaux",
+			"ngila": "Ngila"
+		},
+		"review": {
+			"correct": "Correct",
+			"note": "Note",
+			"saveNote": "Enregistrer la note",
+			"done_one": "{{count}} constat vérifié",
+			"done_other": "{{count}} constats vérifiés",
+			"false_positive": "Faux positif",
+			"false_negative": "Faux négatif",
+			"short": {
+				"false_positive": "FP",
+				"false_negative": "FN"
+			}
+		},
+		"batch": {
+			"clear": "Effacer la vérification",
+			"deselect": "Désélectionner",
+			"local": "Local : {{verdict}}",
+			"ngila": "Ngila : {{verdict}}"
+		},
+		"selected_one": "{{count}} sélectionné",
+		"selected_other": "{{count}} sélectionnés",
+		"selectAll": "Tout sélectionner sur cette page",
+		"selectRow": "Sélectionner le constat",
+		"search": "Rechercher du texte",
+		"export": "Exporter en JSONL",
+		"keysHint": "j/k déplacer · x sélectionner · Entrée ouvrir · 1/2/3 local correct/FP/FN · 4/5/6 Ngila correct/FP/FN",
+		"truncated": "Texte long : seule la partie autour de la première correspondance est conservée.",
+		"noLocal": "Aucun détecteur local n'a rien signalé.",
+		"ngilaNotAsked": "Ngila n'a pas été consulté.",
+		"notAsked": "Non consulté",
+		"escalation": "a jugé un signalement local",
+		"openLog": "Ouvrir le journal",
+		"localShort": "Local",
+		"ngilaShort": "Ngila",
+		"range": "{{from}}–{{to}} sur {{count}}",
+		"previous": "Précédent",
+		"next": "Suivant",
+		"handledBy": {
+			"user_block": "Votre liste de blocage",
+			"user_allow": "Votre exception",
+			"user_ask": "Votre liste de demandes",
+			"builtin": "Intégré",
+			"ngila": "Ngila"
+		},
+		"handledFilter": {
+			"all": "Toutes origines",
+			"user_block": "Vos listes de blocage",
+			"user_allow": "Vos exceptions",
+			"user_ask": "Votre liste de demandes",
+			"builtin": "Détecteurs intégrés",
+			"ngila": "Réponses de Ngila"
+		},
+		"fix": {
+			"open": "Corriger mes listes",
+			"title": "Corriger vos listes",
+			"description": "Ajoutez un motif à une politique d'actions d'agent. Le motif proposé correspond exactement à cet appel ; élargissez-le avec * si besoin.",
+			"noPolicy": "Aucune politique d'actions d'agent à modifier.",
+			"policy": "Politique",
+			"list": "Liste",
+			"pattern": "Motif",
+			"removeException": "Retirer l'exception",
+			"removeExceptionHint": "Seule la vérification intégrée est ignorée. Les règles deny et ask restent prioritaires.",
+			"save": "Enregistrer dans la politique",
+			"saved": "Enregistré dans {{policy}}",
+			"userHint": "Vos propres listes ont décidé : corrigez-les ici.",
+			"builtinHint": "Un détecteur intégré a décidé : ajoutez une exception à vos listes si c'était une erreur."
+		},
+		"cancel": "Annuler"
+	},
+	"templates": {
+		"groups": {
+			"personalAgent": {
+				"title": "Pour les agents personnels et de code",
+				"description": "Coffre à secrets · Coffre de confidentialité"
+			},
+			"customerService": {
+				"title": "Pour les agents de service client",
+				"description": "Pour les chatbots qui parlent à vos clients."
+			}
+		},
+		"nameHelp": "Un modèle peut donner plusieurs politiques, chacune pour d'autres clés, équipes, clients ou utilisateurs.",
+		"samplingHelp": "Part des requêtes vérifiées. Vide : toutes.",
+		"pickHelp": "Partez d'un modèle ou écrivez une politique personnalisée. Un modèle peut donner plusieurs politiques, chacune pour d'autres clés, équipes, clients ou utilisateurs.",
+		"custom": {
+			"title": "Personnalisée",
+			"name": "Politique personnalisée",
+			"summary": "Définissez les contrôles par motifs ou en langage naturel."
+		}
+	},
+	"scope": {
+		"title": "S'applique à",
+		"help": "Laissez tout vide pour tout le monde. Chaque champ rempli doit correspondre ; dans un champ, une seule entrée suffit.",
+		"virtualKeys": "Clés virtuelles",
+		"teams": "Équipes",
+		"customers": "Clients",
+		"users": "Utilisateurs",
+		"anyone": "N'importe qui",
+		"usersPlaceholder": "Saisissez un ID utilisateur et appuyez sur Entrée",
+		"everyone": "Tout le monde"
+	},
+	"myData": {
+		"title": "Vos données personnelles",
+		"help": "Le modèle voit le substitut à la place de chaque valeur ; vous retrouvez vos valeurs dans la réponse. Les nombres sont trouvés quelle que soit leur écriture (415-555-2671, (415) 555 2671). Laissez le substitut vide pour utiliser celui par défaut.",
+		"empty": "Rien pour l'instant. Ajoutez ce que le modèle ne doit pas voir.",
+		"kind": "Type",
+		"value": "Votre valeur",
+		"fake": "Substitut",
+		"fakeDefault": "Par défaut : {{value}}",
+		"fakeRequired": "Substitut (obligatoire)",
+		"label": "Libellé (facultatif), p. ex. téléphone pro",
+		"remove": "Retirer",
+		"kinds": {
+			"name": "Nom",
+			"email": "E-mail",
+			"phone": "Téléphone",
+			"address": "Adresse",
+			"ssn": "SSN",
+			"date_of_birth": "Date de naissance",
+			"credit_card": "Carte bancaire",
+			"bank_account": "Compte bancaire",
+			"passport": "Passeport",
+			"custom": "Texte libre"
+		},
+		"errors": {
+			"fake": "Chaque valeur libre doit avoir un substitut, et un substitut doit différer de sa valeur."
+		}
+	},
+	"review": {
+		"pending": "Examiner l’appel d’outil",
+		"reject": "Refuser",
+		"once": "Autoriser une fois",
+		"classifier": "Examen par IA",
+		"settings": "Paramètres de contrôle",
+		"profile": "Type d’agent",
+		"auto": "Automatique",
+		"timeout": "Délai maximal (ms)",
+		"auth": "La validation manuelle exige une connexion à la console. 0 la désactive.",
+		"model": "Modèle de contrôle",
+		"budget": "Refus conditionnels successifs avant validation manuelle (0 désactive)",
+		"defaults": "Laisser vide pour les règles par défaut. Ajouter $defaults pour les compléter.",
+		"environment": "Environnement",
+		"hard_deny": "Interdictions absolues",
+		"soft_deny": "Interdictions conditionnelles",
+		"soft_allow": "Exceptions conditionnelles",
+		"human": "Validation manuelle",
+		"approved": "Approuvé",
+		"expired": "Délai dépassé",
+		"denied": "Refusé"
+	},
+	"permissions": {
+		"title": "Politiques d’autorisation",
+		"description": "Le LLM vérifie les propositions pour l’agent. MCP vérifie les appels distants avant transmission.",
+		"approvals": "Approbations",
+		"decisions": "Décisions",
+		"routine": "Appel autorisé sans alerte. Les arguments de l’outil n’ont pas été enregistrés.",
+		"decisionsHelp": "Consultez les appels d’outils, les règles appliquées et les motifs des décisions.",
+		"emptyQueue": "Aucune approbation en attente",
+		"disabled": "Approbation manuelle indisponible"
+	}
+}

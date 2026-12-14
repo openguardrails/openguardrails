@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "$HOME/.ogr/hooks/ogr-hook.sh claude-code", "timeout": 30 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "$HOME/.ogr/hooks/ogr-hook.sh claude-code", "timeout": 30 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "$HOME/.ogr/hooks/ogr-hook.sh claude-code", "timeout": 30 } ] }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>OpenGuardrails Edge Diagnostics</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#161618;--line:#26262a;--text:#ececef;--muted:#9a9aa3;--ok:#22c55e;--warn:#f59e0b;--fail:#ef4444;--sel:#1f1f23}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Ubuntu,sans-serif}
+.app{display:grid;grid-template-columns:240px 1fr;height:100%}
+nav{padding:20px 12px;border-right:1px solid var(--line)}
+.brand{padding:2px 10px 20px;display:flex;align-items:center;gap:8px}.brand .logo svg{height:24px;width:auto;display:block}.brand small{color:var(--muted);font:12px ui-monospace,monospace}
+nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--text);text-decoration:none;cursor:pointer;margin-bottom:2px}
+nav a.sel{background:var(--sel);border:1px solid var(--line)}nav a:hover{background:var(--sel)}
+main{display:flex;flex-direction:column;min-width:0;padding:16px 20px 20px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+h1{font-size:18px;font-weight:600;margin:0}
+.badge{padding:3px 10px;border-radius:6px;font-size:13px;font-weight:600;color:#04130a;background:var(--ok)}.badge.bad{background:var(--fail);color:#fff}
+.actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}button:hover{border-color:#3a3a40}
+.panel{flex:1;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.lead{color:var(--muted);margin:0 0 12px}
+.check{display:flex;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}.check:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:var(--ok)}.dot.warn{background:var(--warn)}.dot.fail{background:var(--fail)}
+.check .t{font-weight:600}.check .d{color:var(--muted);margin-top:3px;word-break:break-word}.check .r{margin-top:8px;color:var(--text);display:none}.check.open .r{display:block}
+.chev{margin-left:auto;color:var(--muted)}
+dl{display:grid;grid-template-columns:220px 1fr;gap:8px 16px;margin:16px 0 0}dt{color:var(--muted)}dd{margin:0;word-break:break-all;font-family:ui-monospace,monospace;font-size:13px}
+pre{margin:0;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
+#toast{position:fixed;bottom:18px;right:18px;background:#26262a;border:1px solid #3a3a40;padding:10px 14px;border-radius:8px;display:none}
+</style></head><body>
+<div class="app">
+<nav>
+  <div class="brand"><span class="logo">{{LOGO}}</span><small id="ver"></small></div>
+  <a data-s="overview" class="sel">Overview</a>
+  <a data-s="certificate">Certificate</a>
+  <a data-s="capture">Traffic capture</a>
+  <a data-s="gateway">Gateway</a>
+  <a data-s="account">Account</a>
+  <a data-s="configuration">Configuration</a>
+  <a data-s="service">Background service</a>
+  <a data-s="mcp">MCP</a>
+  <a data-s="machine">Machine</a>
+  <a data-s="logs">Logs</a>
+</nav>
+<main>
+  <header>
+    <h1 id="title">Overview</h1><span id="badge" class="badge">…</span>
+    <div class="actions">
+      <button onclick="send('refresh')">Refresh</button>
+      <button id="approve" style="display:none" onclick="send('approve-cert')">Approve certificate</button>
+      <button onclick="send('trust')">Refresh certificate status</button>
+      <button onclick="send('support')">Download logs</button>
+      <button onclick="copyReport(false)">Copy report</button>
+      <button onclick="copyReport(true)">Copy full report</button>
+    </div>
+  </header>
+  <div class="panel" id="panel"><p class="lead">Collecting…</p></div>
+</main>
+</div>
+<div id="toast"></div>
+<script>
+// Scoped: the webview defines globals of its own (window.ipc is read-only).
+(()=>{
+let report=null, section="overview", logs=null;
+const titles={overview:"Overview",certificate:"Certificate",capture:"Traffic capture",gateway:"Gateway",account:"Account",configuration:"Configuration",service:"Background service",mcp:"MCP",machine:"Machine",logs:"Logs"};
+function send(m){window.ipc.postMessage(m)}
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",4000)}
+function render(r){report=r;document.getElementById("approve").style.display=(r.machine&&r.machine.os==="macos"&&r.certificate&&r.certificate.present&&!r.certificate.trusted)?"":"none";document.getElementById("ver").textContent="v"+(r.version||"");const b=document.getElementById("badge");b.textContent=r.healthy?"Healthy":"Needs attention";b.className="badge"+(r.healthy?"":" bad");draw()}
+function renderLogs(l){logs=l;if(section==="logs")draw()}
+function dl(o){if(!o)return"";return"<dl>"+Object.entries(o).map(([k,v])=>`<dt>${esc(k.replace(/_/g," "))}</dt><dd>${esc(typeof v==="object"&&v!==null?JSON.stringify(v):v===null?"—":v)}</dd>`).join("")+"</dl>"}
+function draw(){
+  document.getElementById("title").textContent=titles[section];
+  const p=document.getElementById("panel");
+  if(section==="logs"){p.innerHTML=logs?`<pre>${esc(logs.join("\n"))}</pre>`:`<p class="lead">Loading…</p>`;return}
+  if(!report){p.innerHTML=`<p class="lead">Collecting…</p>`;return}
+  const when=new Date((report.collected_at||0)*1000).toLocaleString();
+  const host=report.machine?report.machine.hostname:"";
+  const checks=(report.checks||[]).filter(c=>section==="overview"||c.section===section);
+  let h=section==="overview"?`<p class="lead">${esc(host)} · OpenGuardrails Edge ${esc(report.version)} collected ${esc(when)}. Select a problem to see what to do about it.</p>`:"";
+  h+=checks.map(c=>`<div class="check" onclick="this.classList.toggle('open')"><span class="dot ${c.status==="ok"?"":c.status}"></span><div><div class="t">${esc(c.title)}</div><div class="d">${esc(c.detail)}</div>${c.remedy?`<div class="r">→ ${esc(c.remedy)}</div>`:""}</div><span class="chev">›</span></div>`).join("");
+  if(section!=="overview")h+=dl(report[section]);
+  p.innerHTML=h;
+}
+function copyReport(full){if(!report)return;let t;if(full)t=JSON.stringify(report,null,2);else t=(report.checks||[]).map(c=>`${c.status==="ok"?"✓":c.status==="warn"?"!":"✗"} ${c.title}\n    ${c.detail}${c.remedy?"\n    → "+c.remedy:""}`).join("\n");send("copy:"+t)}
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>{document.querySelectorAll("nav a").forEach(x=>x.classList.remove("sel"));a.classList.add("sel");section=a.dataset.s;if(section==="logs")send("logs");draw()});
+Object.assign(window,{render,renderLogs,toast,send,copyReport});
+send("refresh");setInterval(()=>send("refresh"),30000);
+})();
+</script></body></html>

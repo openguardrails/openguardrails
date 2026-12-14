@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/maximhq/bifrost",
+  "base": {
+    "commit": "d979e72f205e5ae445002af5cd60d37ee09d22da",
+    "tag": "transports/v2.7.0",
+    "note": "every commit up to here is decided in ledger.tsv"
+  },
+  "target": null,
+  "ui_import": "877eedf2b1d31d7eb15c6c27a7f9f53163495371"
+}

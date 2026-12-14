@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+members = [
+    "core",
+    "core/schemas",
+    "core/providers",
+    "core/mcp",
+    "core/a2a",
+    "framework",
+    "framework/modelcatalog",
+    "plugins/governance",
+    "plugins/signals",
+    "plugins/logging",
+    "transports/ogr-http",
+    "cli",
+    "sandbox",
+    "guardrails",
+    "plugins/guardrails",
+    "plugins/relays",
+    "plugins/webhooks",
+    "plugins/semanticcache",
+    "plugins/mocker",
+    "plugins/jsonparser",
+    "plugins/compat",
+    "plugins/looper",
+    "plugins/edge",
+    "edge/proto",
+    "edge",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/openguardrails/openguardrails"
+homepage = "https://openguardrails.com"
+
+[workspace.dependencies]
+ogr-sandbox = { path = "sandbox" }
+ogr-schemas = { path = "core/schemas" }
+ogr-core = { path = "core" }
+ogr-providers = { path = "core/providers" }
+ogr-mcp = { path = "core/mcp" }
+ogr-a2a = { path = "core/a2a" }
+ogr-framework = { path = "framework" }
+ogr-modelcatalog = { path = "framework/modelcatalog" }
+ogr-governance = { path = "plugins/governance" }
+ogr-signals = { path = "plugins/signals" }
+ogr-logging = { path = "plugins/logging" }
+ogr-guardrails = { path = "guardrails" }
+ogr-guardrails-gateway = { path = "plugins/guardrails" }
+ogr-relays = { path = "plugins/relays" }
+ogr-webhooks = { path = "plugins/webhooks" }
+ogr-semanticcache = { path = "plugins/semanticcache" }
+ogr-mocker = { path = "plugins/mocker" }
+ogr-jsonparser = { path = "plugins/jsonparser" }
+ogr-compat = { path = "plugins/compat" }
+ogr-looper = { path = "plugins/looper" }
+ogr-edge-control = { path = "plugins/edge" }
+ogr-edge-proto = { path = "edge/proto" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

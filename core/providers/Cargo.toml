@@ -1,0 +1,29 @@
+[package]
+name = "ogr-providers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-stream = "0.3.6"
+async-trait = "0.1.92"
+base64 = "0.22.1"
+bytes = "1.12.1"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+futures = "0.3.34"
+hex = "0.4.3"
+ogr-core.workspace = true
+ogr-schemas.workspace = true
+rand = "0.10.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "stream"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+tokio = { version = "1.54.1", features = ["time", "sync", "rt"] }
+tracing = "0.1.44"
+uuid = { version = "1.29.2", features = ["v4"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "net"] }

@@ -1,0 +1,507 @@
+{
+	"actions": {
+		"close": "Close",
+		"copy": "Copy",
+		"create": "Create",
+		"delete": "Delete",
+		"edit": "Edit",
+		"menu": "Actions for {{name}}",
+		"remove": "Remove",
+		"removeNamed": "Remove {{name}}",
+		"save": "Save"
+	},
+	"pager": {
+		"range": "{{from}}–{{to}} of {{total}}",
+		"previous": "Previous page",
+		"next": "Next page"
+	},
+	"pickers": {
+		"select": "Select…",
+		"selectUser": "Select a user",
+		"selectBusinessUnit": "Select a business unit"
+	},
+	"source": {
+		"syncedHint": "Synced from the identity provider: it changes there, not here.",
+		"role": "Role",
+		"mapping": "Mapping",
+		"claims": "Claims",
+		"scim": "SCIM",
+		"scim_group": "SCIM group",
+		"oidc": "SSO"
+	},
+	"kinds": {
+		"user": "User",
+		"team": "Team",
+		"business_unit": "Business unit",
+		"customer": "Customer"
+	},
+	"users": {
+		"title": "Users",
+		"description": "People who sign in to OpenGuardrails, their roles, teams, business units and access profiles.",
+		"search": "Search by name or email",
+		"filterRole": "Filter by role",
+		"allRoles": "All roles",
+		"add": "Add user",
+		"addDescription": "Invite someone by email. With a password they can sign in directly; otherwise they sign in through SSO.",
+		"empty": "No users yet.",
+		"noRole": "No role",
+		"active": "Active",
+		"inactive": "Inactive",
+		"created": "User created",
+		"saved": "User saved",
+		"deleted": "User deleted",
+		"deleteTitle": "Delete user?",
+		"deleteDescription": "{{name}} loses access, and their virtual keys, API keys and access profile copies are deleted.",
+		"roleChanged": "Role changed",
+		"roleHint": "The role decides what this user can do and which records they can see. Access profiles the role grants are applied automatically.",
+		"noTeams": "No teams",
+		"noBusinessUnits": "No business units",
+		"noCustomers": "No customers through their teams or business units",
+		"noProfiles": "No access profiles",
+		"addTeam": "Add to a team",
+		"addBusinessUnit": "Add to a business unit",
+		"assignProfile": "Assign an access profile",
+		"profileAssigned": "Access profile assigned",
+		"profileRemoved": "Access profile removed",
+		"syncedHint": "Memberships synced from the identity provider are kept on the next sign-in.",
+		"via": "via {{names}}",
+		"viewDetails": "View user",
+		"columns": {
+			"user": "User",
+			"role": "Role",
+			"teams": "Teams",
+			"businessUnits": "Business units",
+			"accessProfiles": "Access profiles",
+			"status": "Status"
+		},
+		"fields": {
+			"email": "Email",
+			"name": "Name",
+			"password": "Password",
+			"passwordHint": "At least 8 characters. Leave empty for SSO-only users.",
+			"newPassword": "New password",
+			"noPassword": "No password (SSO only)",
+			"role": "Role",
+			"teams": "Teams",
+			"businessUnits": "Business units",
+			"active": "Active",
+			"source": "Source",
+			"lastLogin": "Last sign-in",
+			"created": "Created"
+		},
+		"sections": {
+			"details": "Details",
+			"role": "Role",
+			"customers": "Customers"
+		},
+		"tabs": {
+			"profile": "Profile",
+			"memberships": "Memberships",
+			"accessProfiles": "Access profiles",
+			"limits": "Limits"
+		}
+	},
+	"limits": {
+		"personal": "Personal access profiles",
+		"groups": "Teams, business units and customers",
+		"noGroups": "Not in any team or business unit",
+		"own": "Own budget",
+		"tokenLimit": "Token limit",
+		"requestLimit": "Request limit",
+		"calendarAligned": "Align resets to calendar boundaries"
+	},
+	"teams": {
+		"members": "Members",
+		"noMembers": "No members",
+		"addMember": "Add a member",
+		"customers": "Customers",
+		"noCustomers": "Not linked to a customer",
+		"addCustomer": "Link a customer"
+	},
+	"businessUnits": {
+		"title": "Business units",
+		"description": "Group people across teams, link business units to customers, and give each its own budget or access profile.",
+		"search": "Search business units",
+		"add": "Add business unit",
+		"empty": "No business units yet.",
+		"sheetDescription": "A business unit's budget and rate limit apply to everyone in it.",
+		"noCustomers": "Not linked to a customer",
+		"addCustomer": "Link a customer",
+		"noUsers": "No users",
+		"addUser": "Add a user",
+		"created": "Business unit created",
+		"saved": "Business unit saved",
+		"deleted": "Business unit deleted",
+		"deleteTitle": "Delete business unit?",
+		"deleteDescription": "{{name}} is deleted. Its members stay, and its virtual keys lose their owner.",
+		"columns": {
+			"name": "Name",
+			"customers": "Customers",
+			"users": "Users",
+			"virtualKeys": "Virtual keys",
+			"limits": "Limits"
+		},
+		"sections": {
+			"details": "Details",
+			"limits": "Budgets and rate limit"
+		}
+	},
+	"accessProfiles": {
+		"title": "Access profiles",
+		"description": "Reusable bundles of providers, models, budgets, rate limits, MCP servers and relays, applied to users, teams, business units and customers.",
+		"search": "Search access profiles",
+		"add": "Create access profile",
+		"empty": "No access profiles yet.",
+		"sheetDescription": "Each user who holds this profile gets their own copy with its own counters; a team, business unit or customer shares one.",
+		"active": "Active",
+		"inactive": "Inactive",
+		"activate": "Activate",
+		"deactivate": "Deactivate",
+		"clone": "Clone",
+		"cloned": "Access profile cloned",
+		"propagate": "Propagate changes",
+		"created": "Access profile created",
+		"saved": "Access profile saved",
+		"deleted": "Access profile deleted",
+		"deleteTitle": "Delete access profile?",
+		"deleteDescription": "{{name}} is deleted. A profile still held by users or entities cannot be deleted.",
+		"allProviders": "All providers",
+		"allModels": "All models",
+		"allowedModels": "Allowed models",
+		"blockedModels": "Blocked models",
+		"providerBudgets": "Provider budgets",
+		"addProvider": "Add provider",
+		"selectProvider": "Select a provider",
+		"noProviders": "No providers: the profile grants no model access.",
+		"noMcp": "No MCP servers",
+		"addMcp": "Grant an MCP server",
+		"noRelays": "No relays",
+		"addRelay": "Grant a relay",
+		"noRoles": "No roles grant this profile",
+		"addRole": "Grant to a role",
+		"applyExisting": "Also give it to people who already hold the role",
+		"rolesHint": "Everyone with one of these roles holds this profile.",
+		"roleAttached": "Role attached",
+		"roleDetached": "Role detached",
+		"noVersions": "No versions",
+		"noEntities": "No teams, business units or customers hold this profile.",
+		"holdersHint": "Assign a profile to a user from their page, or to an entity from its sheet.",
+		"userCount_one": "{{count}} user holds this profile",
+		"userCount_other": "{{count}} users hold this profile",
+		"entitySection": "Access profile",
+		"entityGovernedHint": "This profile governs the entity's spend and access; its own budgets and rate limit do not apply.",
+		"legacyHint": "This entity has its own budgets or rate limit. Migrate them into an access profile to attach one.",
+		"noneAttached": "No access profile attached",
+		"attach": "Attach an access profile",
+		"attached": "Access profile attached",
+		"detach": "Detach",
+		"detached": "Access profile detached",
+		"detachTitle": "Detach access profile?",
+		"detachDescription": "{{name}} stops being governed by the profile. Its virtual keys are kept.",
+		"migrate": "Migrate limits",
+		"migrated": "Limits migrated into an access profile",
+		"migrateTitle": "Migrate to an access profile",
+		"migrateDescription": "Creates an access profile from this entity's budgets and rate limit, carries current spend across and attaches it.",
+		"preview": "Preview",
+		"fields": {
+			"name": "Name",
+			"description": "Description",
+			"rotation": "Rotate keys every",
+			"rotationHint": "For example 30d or 12h. Leave empty to never rotate."
+		},
+		"columns": {
+			"name": "Name",
+			"status": "Status",
+			"providers": "Providers",
+			"users": "Users",
+			"entities": "Entities",
+			"roles": "Roles",
+			"version": "Version"
+		},
+		"sections": {
+			"details": "Details",
+			"providers": "Providers and models",
+			"limits": "Budgets and rate limit",
+			"mcp": "MCP servers",
+			"relays": "Relays"
+		},
+		"tabs": {
+			"settings": "Settings",
+			"roles": "Roles",
+			"holders": "Holders",
+			"versions": "Versions"
+		}
+	},
+	"propagate": {
+		"title": "Propagate {{name}}",
+		"description": "Copy the chosen parts of the profile to every holder. Run a dry run first to see who changes.",
+		"resetUsage": "Reset usage counters",
+		"dryRun": "Dry run",
+		"apply": "Apply",
+		"preview": "{{users}} users and {{entities}} entities would change.",
+		"done": "Updated {{users}} users and {{entities}} entities.",
+		"fields": {
+			"provider_configs": "Providers and models",
+			"budgets": "Budgets",
+			"rate_limit": "Rate limit",
+			"mcp_configs": "MCP servers",
+			"virtual_mcps": "Virtual MCPs",
+			"relay_grants": "Relays"
+		}
+	},
+	"rbac": {
+		"title": "Roles & permissions",
+		"description": "What each role may do, and which records it sees.",
+		"add": "Create role",
+		"system": "System role",
+		"duplicate": "Duplicate",
+		"duplicated": "Role duplicated",
+		"created": "Role created",
+		"saved": "Role saved",
+		"deleted": "Role deleted",
+		"deleteTitle": "Delete role?",
+		"deleteDescription": "{{name}} is deleted. A role still held by users cannot be deleted.",
+		"userCount_one": "{{count}} user",
+		"userCount_other": "{{count}} users",
+		"allFor": "All operations on {{name}}",
+		"scopeFor": "Data scope for {{name}}",
+		"inherit": "Role default",
+		"dacHint": "Which records people with this role see; per-resource overrides are in the table.",
+		"fields": {
+			"name": "Name",
+			"description": "Description",
+			"dac": "Data access",
+			"accessProfiles": "Access profiles granted"
+		},
+		"columns": {
+			"resource": "Resource",
+			"scope": "Data scope"
+		},
+		"scopes": {
+			"own-data": "Own data",
+			"team-data": "Team data",
+			"business-unit-data": "Business unit data",
+			"customer-data": "Customer data",
+			"all-data": "All data"
+		}
+	},
+	"orgChart": {
+		"title": "Org chart",
+		"description": "Customers, their business units and teams, and the people in each.",
+		"organization": "Organization",
+		"unassigned": "Not in a team or business unit"
+	},
+	"viewAs": {
+		"action": "View as",
+		"title": "View as a user",
+		"description": "Opens a new tab that shows the dashboard as the chosen user sees it. The tab is read-only, and the start is recorded in the audit log.",
+		"start": "Open view",
+		"banner": "Viewing as {{name}}. This tab is read-only.",
+		"exit": "Exit view"
+	},
+	"audit": {
+		"title": "Audit logs",
+		"description": "Changes to users, roles, access profiles and identity settings, and every view-as session.",
+		"filterAction": "Filter by action, e.g. user.role_changed",
+		"empty": "No audit events.",
+		"columns": {
+			"time": "Time",
+			"action": "Action",
+			"actor": "Actor",
+			"resource": "Resource"
+		}
+	},
+	"apiKeys": {
+		"title": "Personal API keys",
+		"description": "An API key acts as its user, with that user's role and data scope. Send it as a bearer token to the management API and the ogr CLI.",
+		"name": "Name",
+		"expires": "Expires",
+		"never": "Never",
+		"actsAs": "Acts as",
+		"create": "Create key",
+		"created": "API key created",
+		"once": "Copy the key now: it is not shown again.",
+		"prefix": "Key",
+		"user": "User",
+		"empty": "No API keys.",
+		"deleted": "API key deleted",
+		"deleteTitle": "Delete API key?",
+		"deleteDescription": "Anything using this key stops working."
+	},
+	"identity": {
+		"title": "User provisioning",
+		"description": "Sign in with your identity provider, map its groups and attributes to roles, teams, business units and access profiles, and provision users over SCIM.",
+		"enableSso": "Enable SSO",
+		"enableScim": "Enable SCIM",
+		"callbackUrl": "Callback URL",
+		"issuer": "Issuer: {{issuer}}",
+		"verify": "Test connection",
+		"verified": "The identity provider answered",
+		"saved": "Identity settings saved",
+		"mappingsHint": "When a user's attribute (or SCIM group) has the value, they get the target. Use * to match any value.",
+		"addRule": "Add rule",
+		"scimBaseUrl": "SCIM base URL",
+		"tokenSet": "Token {{prefix}}…",
+		"noToken": "No token",
+		"createToken": "Create token",
+		"rotateToken": "Rotate token",
+		"tokenOnce": "Copy the token now: it is not shown again. The previous token stops working.",
+		"keepMissing": "Keep memberships when an attribute is missing",
+		"reconcileHint": "Apply the current mapping rules to every synced user. Preview first.",
+		"preview": "Preview",
+		"reconcile": "Reconcile",
+		"reconciled": "Users reconciled",
+		"previewSummary": "{{considered}} users checked, {{changing}} would change, {{skipped}} skipped.",
+		"sections": {
+			"provider": "Identity provider",
+			"claims": "Claims",
+			"mappings": "Mapping rules",
+			"scim": "SCIM provisioning",
+			"reconcile": "Reconcile",
+			"signIn": "Sign-in",
+			"claimMapping": "Group and role claims"
+		},
+		"fields": {
+			"provider": "Provider",
+			"clientId": "Client ID",
+			"clientSecret": "Client secret",
+			"audience": "Audience",
+			"issuerUrl": "Issuer URL",
+			"tenantId": "Tenant ID",
+			"cloud": "Cloud",
+			"serverUrl": "Server URL",
+			"realm": "Realm",
+			"domain": "Domain",
+			"scopes": "Scopes",
+			"userIdField": "User ID claim",
+			"teamIdsField": "Groups claim",
+			"rolesField": "Roles claim",
+			"roleResolutionStrategy": "When several roles match",
+			"minSessionDuration": "Minimum session length",
+			"claimsSyncMode": "Source of memberships",
+			"defaultRole": "Default role"
+		},
+		"providers": {
+			"okta": "Okta",
+			"entra": "Microsoft Entra ID",
+			"keycloak": "Keycloak",
+			"zitadel": "Zitadel",
+			"google": "Google Workspace",
+			"auth0": "Auth0",
+			"generic": "Other OIDC provider"
+		},
+		"strategy": {
+			"highest": "Most permissions wins",
+			"order": "First matching rule wins"
+		},
+		"syncMode": {
+			"both": "Sign-in claims and SCIM",
+			"scim": "SCIM only"
+		},
+		"mappings": {
+			"role": "Roles",
+			"team": "Teams",
+			"businessUnit": "Business units",
+			"accessProfile": "Access profiles"
+		},
+		"rule": {
+			"attribute": "Attribute",
+			"value": "Value",
+			"target": {
+				"role": "Role name",
+				"team": "Team name",
+				"businessUnit": "Business unit name",
+				"accessProfile": "Access profile name"
+			}
+		},
+		"defaultRoleNone": "None — only users an admin added can sign in",
+		"defaultRoleHint": "Users already in OpenGuardrails sign in with their own role. Someone signing in for the first time gets the default role, or is refused when there is none."
+	},
+	"managedKey": {
+		"aProfile": "an access profile",
+		"userManaged": "This key is managed by {{name}}: its providers, budgets and limits come from the profile.",
+		"ownerGoverned": "This key's owner is governed by an access profile, which sets its providers, budgets and limits.",
+		"viewProfiles": "Access profiles",
+		"lockedHint": "Managed by {{name}}: only the name and description can be edited here."
+	},
+	"projects": {
+		"title": "Projects",
+		"description": "Scope requests to a piece of work: what it may use, who it admits and whose budget pays. A request opts in with the x-ogr-project-name header.",
+		"search": "Search projects",
+		"add": "Add project",
+		"empty": "No projects yet.",
+		"sheetDescription": "Requests that name this project get its access and are charged to its budgets.",
+		"created": "Project created",
+		"saved": "Project saved",
+		"deleted": "Project deleted",
+		"deleteTitle": "Delete project?",
+		"deleteDescription": "Delete {{name}} with its members, budgets and spend? Logs keep the project name.",
+		"permitsNothing": "This project allows no provider, so it refuses every request.",
+		"emptyRoster": "No members yet: nobody can use this project until you add someone.",
+		"noProviders": "No providers: the caller's own access applies.",
+		"pickProvider": "Provider",
+		"modelsPlaceholder": "* for all models, or a comma-separated list (regex: allowed)",
+		"addProvider": "Add provider",
+		"useDescription": "Send the project header with a virtual key whose owner is a member.",
+		"copied": "Copied",
+		"noMembers": "No members",
+		"addMember": "Add a member",
+		"columns": {
+			"name": "Name",
+			"status": "Status",
+			"access": "Access",
+			"accounting": "Accounting",
+			"members": "Members",
+			"budget": "Budget"
+		},
+		"status": {
+			"active": "Active",
+			"disabled": "Disabled",
+			"expired": "Expired"
+		},
+		"accessRule": {
+			"intersect": "Restrict (intersect)",
+			"union": "Extend (union)"
+		},
+		"accessRuleHelp": {
+			"intersect": "Callers may only use what both they and the project allow.",
+			"union": "Callers may use their own access plus the project's providers and models."
+		},
+		"accounting": {
+			"both": "Caller and project",
+			"project_only": "Project only",
+			"principal_only": "Caller only"
+		},
+		"membership": {
+			"explicit": "Members only",
+			"open": "Open to every caller"
+		},
+		"split": {
+			"none": "No split",
+			"equal": "Equal split per member"
+		},
+		"contentLogging": {
+			"inherit": "Inherit",
+			"off": "Don't log content",
+			"on": "Log content"
+		},
+		"fields": {
+			"description": "Description",
+			"active": "Enabled",
+			"expiresAt": "Expires on",
+			"membership": "Membership",
+			"accessRule": "Access rule",
+			"providers": "Providers",
+			"models": "Models",
+			"accounting": "Who pays",
+			"split": "Member split",
+			"contentLogging": "Content logging"
+		},
+		"sections": {
+			"details": "Details",
+			"access": "Access",
+			"spend": "Spend",
+			"use": "Use project"
+		}
+	}
+}

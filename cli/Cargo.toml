@@ -1,0 +1,20 @@
+[package]
+name = "ogr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ogr-sandbox.workspace = true
+anyhow = "1.0.104"
+clap = { version = "4.6.7", features = ["derive", "env"] }
+futures = "0.3.34"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "stream"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "process", "io-std", "io-util"] }
+toml = "1.2.1"
+
+[dev-dependencies]
+ogr-guardrails.workspace = true

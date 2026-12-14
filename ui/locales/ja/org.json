@@ -1,0 +1,507 @@
+{
+	"actions": {
+		"close": "閉じる",
+		"copy": "コピー",
+		"create": "作成",
+		"delete": "削除",
+		"edit": "編集",
+		"menu": "{{name}} の操作",
+		"remove": "削除",
+		"removeNamed": "{{name}} を削除",
+		"save": "保存"
+	},
+	"pager": {
+		"range": "{{total}} 件中 {{from}}–{{to}} 件",
+		"previous": "前のページ",
+		"next": "次のページ"
+	},
+	"pickers": {
+		"select": "選択…",
+		"selectUser": "ユーザーを選択",
+		"selectBusinessUnit": "事業部を選択"
+	},
+	"source": {
+		"syncedHint": "ID プロバイダーから同期されています。変更はこちらではなく ID プロバイダー側で行ってください。",
+		"role": "ロール",
+		"mapping": "マッピング",
+		"claims": "クレーム",
+		"scim": "SCIM",
+		"scim_group": "SCIM グループ",
+		"oidc": "SSO"
+	},
+	"kinds": {
+		"user": "ユーザー",
+		"team": "チーム",
+		"business_unit": "事業部",
+		"customer": "顧客"
+	},
+	"users": {
+		"title": "ユーザー",
+		"description": "OpenGuardrails にサインインするユーザーと、そのロール、チーム、事業部、アクセスプロファイル。",
+		"search": "名前またはメールで検索",
+		"filterRole": "ロールで絞り込み",
+		"allRoles": "すべてのロール",
+		"add": "ユーザーを追加",
+		"addDescription": "メールアドレスで招待します。パスワードを設定すると直接サインインでき、設定しない場合は SSO でサインインします。",
+		"empty": "ユーザーはまだいません。",
+		"noRole": "ロールなし",
+		"active": "有効",
+		"inactive": "無効",
+		"created": "ユーザーを作成しました",
+		"saved": "ユーザーを保存しました",
+		"deleted": "ユーザーを削除しました",
+		"deleteTitle": "ユーザーを削除しますか？",
+		"deleteDescription": "{{name}} はアクセスできなくなり、その仮想キー、API キー、アクセスプロファイルのコピーは削除されます。",
+		"roleChanged": "ロールを変更しました",
+		"roleHint": "ロールは、このユーザーができることと参照できるレコードを決めます。ロールが付与するアクセスプロファイルは自動的に適用されます。",
+		"noTeams": "チームなし",
+		"noBusinessUnits": "事業部なし",
+		"noCustomers": "チームや事業部を通じた顧客はありません",
+		"noProfiles": "アクセスプロファイルなし",
+		"addTeam": "チームに追加",
+		"addBusinessUnit": "事業部に追加",
+		"assignProfile": "アクセスプロファイルを割り当て",
+		"profileAssigned": "アクセスプロファイルを割り当てました",
+		"profileRemoved": "アクセスプロファイルを削除しました",
+		"syncedHint": "ID プロバイダーから同期されたメンバーシップは次回のサインイン時も維持されます。",
+		"via": "{{names}} 経由",
+		"viewDetails": "ユーザーを表示",
+		"columns": {
+			"user": "ユーザー",
+			"role": "ロール",
+			"teams": "チーム",
+			"businessUnits": "事業部",
+			"accessProfiles": "アクセスプロファイル",
+			"status": "ステータス"
+		},
+		"fields": {
+			"email": "メール",
+			"name": "名前",
+			"password": "パスワード",
+			"passwordHint": "8 文字以上。SSO のみのユーザーは空欄にしてください。",
+			"newPassword": "新しいパスワード",
+			"noPassword": "パスワードなし（SSO のみ）",
+			"role": "ロール",
+			"teams": "チーム",
+			"businessUnits": "事業部",
+			"active": "有効",
+			"source": "ソース",
+			"lastLogin": "最終サインイン",
+			"created": "作成日時"
+		},
+		"sections": {
+			"details": "詳細",
+			"role": "ロール",
+			"customers": "顧客"
+		},
+		"tabs": {
+			"profile": "プロフィール",
+			"memberships": "メンバーシップ",
+			"accessProfiles": "アクセスプロファイル",
+			"limits": "上限"
+		}
+	},
+	"limits": {
+		"personal": "個人のアクセスプロファイル",
+		"groups": "チーム、事業部、顧客",
+		"noGroups": "どのチームや事業部にも所属していません",
+		"own": "独自の予算",
+		"tokenLimit": "トークン上限",
+		"requestLimit": "リクエスト上限",
+		"calendarAligned": "カレンダーの区切りでリセット"
+	},
+	"teams": {
+		"members": "メンバー",
+		"noMembers": "メンバーなし",
+		"addMember": "メンバーを追加",
+		"customers": "顧客",
+		"noCustomers": "顧客に紐付いていません",
+		"addCustomer": "顧客を紐付け"
+	},
+	"businessUnits": {
+		"title": "事業部",
+		"description": "チームをまたいでメンバーをまとめ、事業部を顧客に紐付け、それぞれに予算やアクセスプロファイルを設定します。",
+		"search": "事業部を検索",
+		"add": "事業部を追加",
+		"empty": "事業部はまだありません。",
+		"sheetDescription": "事業部の予算とレート制限は、所属する全員に適用されます。",
+		"noCustomers": "顧客に紐付いていません",
+		"addCustomer": "顧客を紐付け",
+		"noUsers": "ユーザーなし",
+		"addUser": "ユーザーを追加",
+		"created": "事業部を作成しました",
+		"saved": "事業部を保存しました",
+		"deleted": "事業部を削除しました",
+		"deleteTitle": "事業部を削除しますか？",
+		"deleteDescription": "{{name}} を削除します。メンバーは残り、仮想キーは所有者がいなくなります。",
+		"columns": {
+			"name": "名前",
+			"customers": "顧客",
+			"users": "ユーザー",
+			"virtualKeys": "仮想キー",
+			"limits": "上限"
+		},
+		"sections": {
+			"details": "詳細",
+			"limits": "予算とレート制限"
+		}
+	},
+	"accessProfiles": {
+		"title": "アクセスプロファイル",
+		"description": "プロバイダー、モデル、予算、レート制限、MCP サーバー、リレーをまとめた再利用可能なセット。ユーザー、チーム、事業部、顧客に適用できます。",
+		"search": "アクセスプロファイルを検索",
+		"add": "アクセスプロファイルを作成",
+		"empty": "アクセスプロファイルはまだありません。",
+		"sheetDescription": "このプロファイルを持つユーザーはそれぞれ独自のカウンター付きのコピーを持ちます。チーム、事業部、顧客は 1 つを共有します。",
+		"active": "有効",
+		"inactive": "無効",
+		"activate": "有効にする",
+		"deactivate": "無効にする",
+		"clone": "複製",
+		"cloned": "アクセスプロファイルを複製しました",
+		"propagate": "変更を反映",
+		"created": "アクセスプロファイルを作成しました",
+		"saved": "アクセスプロファイルを保存しました",
+		"deleted": "アクセスプロファイルを削除しました",
+		"deleteTitle": "アクセスプロファイルを削除しますか？",
+		"deleteDescription": "{{name}} を削除します。ユーザーやエンティティが保持しているプロファイルは削除できません。",
+		"allProviders": "すべてのプロバイダー",
+		"allModels": "すべてのモデル",
+		"allowedModels": "許可するモデル",
+		"blockedModels": "ブロックするモデル",
+		"providerBudgets": "プロバイダー予算",
+		"addProvider": "プロバイダーを追加",
+		"selectProvider": "プロバイダーを選択",
+		"noProviders": "プロバイダーがありません。このプロファイルはモデルへのアクセスを許可しません。",
+		"noMcp": "MCP サーバーなし",
+		"addMcp": "MCP サーバーを許可",
+		"noRelays": "リレーなし",
+		"addRelay": "リレーを許可",
+		"noRoles": "このプロファイルを付与するロールはありません",
+		"addRole": "ロールに付与",
+		"applyExisting": "すでにそのロールを持つユーザーにも付与する",
+		"rolesHint": "これらのロールのいずれかを持つ全員がこのプロファイルを保持します。",
+		"roleAttached": "ロールを紐付けました",
+		"roleDetached": "ロールの紐付けを解除しました",
+		"noVersions": "バージョンなし",
+		"noEntities": "このプロファイルを保持するチーム、事業部、顧客はありません。",
+		"holdersHint": "ユーザーにはユーザーページから、エンティティにはその詳細シートからプロファイルを割り当てます。",
+		"userCount_one": "{{count}} 人のユーザーがこのプロファイルを保持",
+		"userCount_other": "{{count}} 人のユーザーがこのプロファイルを保持",
+		"entitySection": "アクセスプロファイル",
+		"entityGovernedHint": "このプロファイルがエンティティの支出とアクセスを管理します。エンティティ独自の予算とレート制限は適用されません。",
+		"legacyHint": "このエンティティには独自の予算またはレート制限があります。プロファイルを紐付けるには、まずアクセスプロファイルへ移行してください。",
+		"noneAttached": "アクセスプロファイルは紐付いていません",
+		"attach": "アクセスプロファイルを紐付け",
+		"attached": "アクセスプロファイルを紐付けました",
+		"detach": "解除",
+		"detached": "アクセスプロファイルを解除しました",
+		"detachTitle": "アクセスプロファイルを解除しますか？",
+		"detachDescription": "{{name}} はこのプロファイルの管理対象外になります。仮想キーは維持されます。",
+		"migrate": "上限を移行",
+		"migrated": "上限をアクセスプロファイルに移行しました",
+		"migrateTitle": "アクセスプロファイルへ移行",
+		"migrateDescription": "このエンティティの予算とレート制限からアクセスプロファイルを作成し、現在の支出を引き継いで紐付けます。",
+		"preview": "プレビュー",
+		"fields": {
+			"name": "名前",
+			"description": "説明",
+			"rotation": "キーのローテーション間隔",
+			"rotationHint": "例: 30d、12h。空欄の場合はローテーションしません。"
+		},
+		"columns": {
+			"name": "名前",
+			"status": "ステータス",
+			"providers": "プロバイダー",
+			"users": "ユーザー",
+			"entities": "エンティティ",
+			"roles": "ロール",
+			"version": "バージョン"
+		},
+		"sections": {
+			"details": "詳細",
+			"providers": "プロバイダーとモデル",
+			"limits": "予算とレート制限",
+			"mcp": "MCP サーバー",
+			"relays": "リレー"
+		},
+		"tabs": {
+			"settings": "設定",
+			"roles": "ロール",
+			"holders": "保持者",
+			"versions": "バージョン"
+		}
+	},
+	"propagate": {
+		"title": "{{name}} を反映",
+		"description": "プロファイルの選択した部分をすべての保持者にコピーします。まずドライランで変更対象を確認してください。",
+		"resetUsage": "使用量カウンターをリセット",
+		"dryRun": "ドライラン",
+		"apply": "適用",
+		"preview": "{{users}} 人のユーザーと {{entities}} 件のエンティティが変更されます。",
+		"done": "{{users}} 人のユーザーと {{entities}} 件のエンティティを更新しました。",
+		"fields": {
+			"provider_configs": "プロバイダーとモデル",
+			"budgets": "予算",
+			"rate_limit": "レート制限",
+			"mcp_configs": "MCP サーバー",
+			"virtual_mcps": "仮想 MCP",
+			"relay_grants": "リレー"
+		}
+	},
+	"rbac": {
+		"title": "ロールと権限",
+		"description": "各ロールができることと、参照できるレコード。",
+		"add": "ロールを作成",
+		"system": "システムロール",
+		"duplicate": "複製",
+		"duplicated": "ロールを複製しました",
+		"created": "ロールを作成しました",
+		"saved": "ロールを保存しました",
+		"deleted": "ロールを削除しました",
+		"deleteTitle": "ロールを削除しますか？",
+		"deleteDescription": "{{name}} を削除します。ユーザーが保持しているロールは削除できません。",
+		"userCount_one": "{{count}} 人のユーザー",
+		"userCount_other": "{{count}} 人のユーザー",
+		"allFor": "{{name}} のすべての操作",
+		"scopeFor": "{{name}} のデータ範囲",
+		"inherit": "ロールの既定",
+		"dacHint": "このロールを持つユーザーが参照できるレコード。リソースごとの上書きは表で設定します。",
+		"fields": {
+			"name": "名前",
+			"description": "説明",
+			"dac": "データアクセス",
+			"accessProfiles": "付与するアクセスプロファイル"
+		},
+		"columns": {
+			"resource": "リソース",
+			"scope": "データ範囲"
+		},
+		"scopes": {
+			"own-data": "自分のデータ",
+			"team-data": "チームのデータ",
+			"business-unit-data": "事業部のデータ",
+			"customer-data": "顧客のデータ",
+			"all-data": "すべてのデータ"
+		}
+	},
+	"orgChart": {
+		"title": "組織図",
+		"description": "顧客、その事業部とチーム、それぞれに所属するメンバー。",
+		"organization": "組織",
+		"unassigned": "チームにも事業部にも所属していない"
+	},
+	"viewAs": {
+		"action": "代理表示",
+		"title": "ユーザーとして表示",
+		"description": "選択したユーザーから見えるダッシュボードを新しいタブで開きます。タブは読み取り専用で、開始は監査ログに記録されます。",
+		"start": "表示を開く",
+		"banner": "{{name}} として表示中です。このタブは読み取り専用です。",
+		"exit": "表示を終了"
+	},
+	"audit": {
+		"title": "監査ログ",
+		"description": "ユーザー、ロール、アクセスプロファイル、ID 設定の変更と、すべての代理表示セッション。",
+		"filterAction": "アクションで絞り込み（例: user.role_changed）",
+		"empty": "監査イベントはありません。",
+		"columns": {
+			"time": "日時",
+			"action": "アクション",
+			"actor": "実行者",
+			"resource": "リソース"
+		}
+	},
+	"apiKeys": {
+		"title": "個人用 API キー",
+		"description": "API キーはそのユーザーとして、ユーザーのロールとデータ範囲で動作します。管理 API と ogr CLI にベアラートークンとして送信します。",
+		"name": "名前",
+		"expires": "有効期限",
+		"never": "なし",
+		"actsAs": "実行ユーザー",
+		"create": "キーを作成",
+		"created": "API キーを作成しました",
+		"once": "今すぐキーをコピーしてください。再表示されません。",
+		"prefix": "キー",
+		"user": "ユーザー",
+		"empty": "API キーはありません。",
+		"deleted": "API キーを削除しました",
+		"deleteTitle": "API キーを削除しますか？",
+		"deleteDescription": "このキーを使っているものはすべて動作しなくなります。"
+	},
+	"identity": {
+		"title": "ユーザープロビジョニング",
+		"description": "ID プロバイダーでサインインし、そのグループと属性をロール、チーム、事業部、アクセスプロファイルにマッピングし、SCIM でユーザーをプロビジョニングします。",
+		"enableSso": "SSO を有効にする",
+		"enableScim": "SCIM を有効にする",
+		"callbackUrl": "コールバック URL",
+		"issuer": "発行者: {{issuer}}",
+		"verify": "接続をテスト",
+		"verified": "ID プロバイダーが応答しました",
+		"saved": "ID 設定を保存しました",
+		"mappingsHint": "ユーザーの属性（または SCIM グループ）がその値を持つ場合に対象を付与します。* は任意の値に一致します。",
+		"addRule": "ルールを追加",
+		"scimBaseUrl": "SCIM ベース URL",
+		"tokenSet": "トークン {{prefix}}…",
+		"noToken": "トークンなし",
+		"createToken": "トークンを作成",
+		"rotateToken": "トークンをローテーション",
+		"tokenOnce": "今すぐトークンをコピーしてください。再表示されません。以前のトークンは無効になります。",
+		"keepMissing": "属性がない場合はメンバーシップを維持",
+		"reconcileHint": "現在のマッピングルールを同期済みのすべてのユーザーに適用します。まずプレビューしてください。",
+		"preview": "プレビュー",
+		"reconcile": "照合",
+		"reconciled": "ユーザーを照合しました",
+		"previewSummary": "{{considered}} 人を確認、{{changing}} 人が変更、{{skipped}} 人をスキップ。",
+		"sections": {
+			"provider": "ID プロバイダー",
+			"claims": "クレーム",
+			"mappings": "マッピングルール",
+			"scim": "SCIM プロビジョニング",
+			"reconcile": "照合",
+			"signIn": "サインイン",
+			"claimMapping": "グループとロールのクレーム"
+		},
+		"fields": {
+			"provider": "プロバイダー",
+			"clientId": "クライアント ID",
+			"clientSecret": "クライアントシークレット",
+			"audience": "オーディエンス",
+			"issuerUrl": "発行者 URL",
+			"tenantId": "テナント ID",
+			"cloud": "クラウド",
+			"serverUrl": "サーバー URL",
+			"realm": "レルム",
+			"domain": "ドメイン",
+			"scopes": "スコープ",
+			"userIdField": "ユーザー ID クレーム",
+			"teamIdsField": "グループクレーム",
+			"rolesField": "ロールクレーム",
+			"roleResolutionStrategy": "複数のロールが一致した場合",
+			"minSessionDuration": "最短セッション時間",
+			"claimsSyncMode": "メンバーシップのソース",
+			"defaultRole": "デフォルトロール"
+		},
+		"providers": {
+			"okta": "Okta",
+			"entra": "Microsoft Entra ID",
+			"keycloak": "Keycloak",
+			"zitadel": "Zitadel",
+			"google": "Google Workspace",
+			"auth0": "Auth0",
+			"generic": "その他の OIDC プロバイダー"
+		},
+		"strategy": {
+			"highest": "権限が最も多いロールを優先",
+			"order": "最初に一致したルールを優先"
+		},
+		"syncMode": {
+			"both": "サインイン時のクレームと SCIM",
+			"scim": "SCIM のみ"
+		},
+		"mappings": {
+			"role": "ロール",
+			"team": "チーム",
+			"businessUnit": "事業部",
+			"accessProfile": "アクセスプロファイル"
+		},
+		"rule": {
+			"attribute": "属性",
+			"value": "値",
+			"target": {
+				"role": "ロール名",
+				"team": "チーム名",
+				"businessUnit": "事業部名",
+				"accessProfile": "アクセスプロファイル名"
+			}
+		},
+		"defaultRoleNone": "なし — 管理者が追加したユーザーのみサインインできます",
+		"defaultRoleHint": "OpenGuardrails に既に存在するユーザーは自分のロールでサインインします。初めてサインインするユーザーにはデフォルトロールが付与され、未設定の場合は拒否されます。"
+	},
+	"managedKey": {
+		"aProfile": "アクセスプロファイル",
+		"userManaged": "このキーは {{name}} によって管理されています。プロバイダー、予算、上限はプロファイルから適用されます。",
+		"ownerGoverned": "このキーの所有者はアクセスプロファイルで管理されており、プロバイダー、予算、上限はそのプロファイルが設定します。",
+		"viewProfiles": "アクセスプロファイル",
+		"lockedHint": "{{name}} によって管理されています。ここでは名前と説明のみ編集できます。"
+	},
+	"projects": {
+		"title": "プロジェクト",
+		"description": "リクエストを作業単位にひも付けます。使えるもの、参加できる人、どの予算から支払うかを決めます。リクエストは x-ogr-project-name ヘッダーで参加します。",
+		"search": "プロジェクトを検索",
+		"add": "プロジェクトを追加",
+		"empty": "プロジェクトはまだありません。",
+		"sheetDescription": "このプロジェクトを指定したリクエストは、そのアクセス権を受け、その予算に課金されます。",
+		"created": "プロジェクトを作成しました",
+		"saved": "プロジェクトを保存しました",
+		"deleted": "プロジェクトを削除しました",
+		"deleteTitle": "プロジェクトを削除しますか？",
+		"deleteDescription": "{{name}} をメンバー、予算、支出とともに削除しますか？ログにはプロジェクト名が残ります。",
+		"permitsNothing": "このプロジェクトはどのプロバイダーも許可していないため、すべてのリクエストを拒否します。",
+		"emptyRoster": "メンバーがいません。誰かを追加するまで、このプロジェクトは使えません。",
+		"noProviders": "プロバイダーなし: 呼び出し元自身のアクセス権が適用されます。",
+		"pickProvider": "プロバイダー",
+		"modelsPlaceholder": "すべてのモデルは *、またはカンマ区切りのリスト (regex: 可)",
+		"addProvider": "プロバイダーを追加",
+		"useDescription": "所有者がメンバーである仮想キーで、プロジェクトヘッダーを送信してください。",
+		"copied": "コピーしました",
+		"noMembers": "メンバーなし",
+		"addMember": "メンバーを追加",
+		"columns": {
+			"name": "名前",
+			"status": "状態",
+			"access": "アクセス",
+			"accounting": "課金",
+			"members": "メンバー",
+			"budget": "予算"
+		},
+		"status": {
+			"active": "有効",
+			"disabled": "無効",
+			"expired": "期限切れ"
+		},
+		"accessRule": {
+			"intersect": "制限 (積集合)",
+			"union": "拡張 (和集合)"
+		},
+		"accessRuleHelp": {
+			"intersect": "呼び出し元は、自身とプロジェクトの両方が許可するものだけを使えます。",
+			"union": "呼び出し元は、自身のアクセス権に加えてプロジェクトのプロバイダーとモデルを使えます。"
+		},
+		"accounting": {
+			"both": "呼び出し元とプロジェクト",
+			"project_only": "プロジェクトのみ",
+			"principal_only": "呼び出し元のみ"
+		},
+		"membership": {
+			"explicit": "メンバーのみ",
+			"open": "すべての呼び出し元に公開"
+		},
+		"split": {
+			"none": "分割なし",
+			"equal": "メンバーごとに均等分割"
+		},
+		"contentLogging": {
+			"inherit": "継承",
+			"off": "内容を記録しない",
+			"on": "内容を記録する"
+		},
+		"fields": {
+			"description": "説明",
+			"active": "有効",
+			"expiresAt": "有効期限",
+			"membership": "メンバーシップ",
+			"accessRule": "アクセスルール",
+			"providers": "プロバイダー",
+			"models": "モデル",
+			"accounting": "支払い元",
+			"split": "メンバー分割",
+			"contentLogging": "内容の記録"
+		},
+		"sections": {
+			"details": "詳細",
+			"access": "アクセス",
+			"spend": "支出",
+			"use": "プロジェクトを使う"
+		}
+	}
+}

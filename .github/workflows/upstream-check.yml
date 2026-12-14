@@ -1,0 +1,63 @@
+name: upstream-check
+on:
+  schedule:
+    - cron: "0 15 * * 1" # Mondays
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue when Bifrost has a newer release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          out=$(python3 scripts/upstream.py check) || code=$?
+          echo "$out"
+          [ "$code" = 0 ] && exit 0
+          # Anything but "behind" is a broken check: fail the job.
+          grep -q '^BEHIND$' <<<"$out" || exit "$code"
+          tag=$(sed -n 's#^newest upstream release: transports/##p' <<<"$out")
+          title="Upstream sync: Bifrost $tag"
+          if [ "$(gh issue list --state all --limit 500 --json title --jq "any(.[]; .title == \"$title\")")" = true ]; then
+            echo "already reported"; exit 0
+          fi
+          python3 scripts/upstream.py fetch
+          python3 scripts/upstream.py triage "transports/$tag"
+          {
+            echo "Release notes: https://github.com/maximhq/bifrost/releases/tag/transports/$tag"
+            echo; echo "Procedure: upstream/README.md. Commits not decided yet:"; echo
+            # Issue bodies are capped at 65536 characters; a full #NNNN would link to our own issues.
+            python3 scripts/upstream.py list | sed -E 's/\(#([0-9]+)\)/(PR \1)/' | head -c 50000
+          } > body.md
+          gh issue create --title "$title" --body-file body.md
+  check-vllm-sr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue when vLLM Semantic Router has a newer release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          out=$(python3 scripts/upstream.py -u vllm-sr check) || code=$?
+          echo "$out"
+          [ "$code" = 0 ] && exit 0
+          grep -q '^BEHIND$' <<<"$out" || exit "$code"
+          tag=$(sed -n 's#^newest upstream release: ##p' <<<"$out")
+          title="Upstream sync: vLLM Semantic Router $tag"
+          if [ "$(gh issue list --state all --limit 500 --json title --jq "any(.[]; .title == \"$title\")")" = true ]; then
+            echo "already reported"; exit 0
+          fi
+          python3 scripts/upstream.py -u vllm-sr fetch
+          python3 scripts/upstream.py -u vllm-sr triage "$tag"
+          {
+            echo "Release notes: https://github.com/vllm-project/semantic-router/releases/tag/$tag"
+            echo; echo "Procedure: upstream/README.md (vLLM Semantic Router). Commits not decided yet:"; echo
+            python3 scripts/upstream.py -u vllm-sr list | sed -E 's/\(#([0-9]+)\)/(PR \1)/' | head -c 50000
+          } > body.md
+          gh issue create --title "$title" --body-file body.md

@@ -1,0 +1,28 @@
+[package]
+name = "ogr-governance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.104"
+arc-swap = "1.9.5"
+async-trait = "0.1.92"
+base64 = "0.22.1"
+chrono = "0.4.45"
+futures = "0.3.34"
+ogr-core.workspace = true
+ogr-signals.workspace = true
+ogr-framework.workspace = true
+ogr-modelcatalog.workspace = true
+cel = "0.15.0"
+ogr-schemas.workspace = true
+rand = "0.10.3"
+serde_json = "1.0.154"
+serde_yaml = "0.9.34"
+tokio = { version = "1.54.1", features = ["sync", "time", "rt"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

@@ -1,0 +1,24 @@
+[package]
+name = "ogr-guardrails"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OpenGuardrails: the guardrails engine. Policies, detectors, redaction and one evaluate call; no gateway inside"
+
+[dependencies]
+arc-swap = "1.9.5"
+async-trait = "0.1.92"
+cel = "0.15.0"
+futures = "0.3.34"
+hex = "0.4.3"
+ogr-signals.workspace = true
+ogr-schemas.workspace = true
+regex = "1.13.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.1"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["sync", "time", "rt", "macros"] }
+tracing = "0.1.44"
+uuid = { version = "1.29.2", features = ["v4"] }

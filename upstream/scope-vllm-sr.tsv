@@ -1,0 +1,155 @@
+# vLLM Semantic Router path -> what it is for OGR. Same format and rules as scope.tsv:
+# first match wins; fnmatch globs (* crosses /).
+# class: noise = never ported; na = module OGR does not have; ours = look at it.
+# When a port phase lands, flip its packages to ours and drop "(not ported)" from the area.
+# 4th column (optional, ignored by the tool): the port decision (port / adapt / na / deferred) and why.
+# Areas are OGR areas; see docs/design/vllm-sr-port.md, "Mapping".
+# pattern	class	area	note
+*_test.go	noise	tests
+*/testdata/*	noise	tests
+src/semantic-router/internal/*	noise	tests
+e2e/*	noise	tests
+bench/*	noise	tests
+perf/*	noise	tests
+*/go.mod	noise	release
+*/go.sum	noise	release
+*/OWNER	noise	release
+*/OWNERS	noise	release
+.github/*	noise	ci
+.agents/*	noise	ci
+.claude-plugin/*	noise	ci
+.mergify.yml	noise	ci
+.prowlabels.yaml	noise	ci
+.pre-commit-config.yaml	noise	ci
+.gitignore	noise	ci
+.gitattributes	noise	ci
+.editorconfig	noise	ci
+.dockerignore	noise	ci
+*/.dockerignore	noise	ci
+AGENTS.md	noise	ci
+*/AGENTS.md	noise	ci
+Makefile	noise	ci
+tools/*	noise	ci
+install.sh	noise	release
+netlify.toml	noise	docs
+website/*	noise	docs
+docs/*	noise	docs
+paper/*	noise	docs
+*.md	noise	docs
+CODE_OF_CONDUCT.md	noise	docs
+dashboard/*	na	dashboard (OGR has its own console; read for features only)
+deploy/*	na	deploy (OGR ships its own helm chart)
+src/training/*	na	training (Ngila models are trained elsewhere)
+src/model-runtime/*	na	model runtime (Python sidecar; OGR calls models through providers)
+src/kv_connector/*	na	vLLM KV transfer
+src/fleet-sim/*	na	fleet simulator
+src/agent-harness/*	na	harness plugins (OGR has integrations/)
+src/claude-code/*	na	harness plugins (OGR has integrations/)
+src/vllm-sr/*	na	python CLI (OGR has cli/)
+candle-binding/*	na	in-process models (OGR calls models through providers)
+onnx-binding/*	na	in-process models (OGR calls models through providers)
+src/semantic-router/cmd/*	na	router process wiring
+config/recipes/*	ours	import	read by `ogr import vllm-sr` (P2); recipes and probes vendored as goldens in plugins/governance/tests/vllm_sr
+config/fragments/*	ours	import	config fragments a recipe can hold; `ogr import vllm-sr` reads the v0.5 schema (P2)
+config/schemas/systemone/*	ours	system-one	the System One spec Ngila also follows: every change matters
+config/schemas/*	ours	import	the v0.5 config schema `ogr import vllm-sr` reads (P2); schema validation of imports deferred
+config/config.yaml	ours	import	the reference config: every field it shows is imported or reported by `ogr import vllm-sr` (P2)
+config/*	na	sample config
+src/semantic-router/pkg/systemoneprotocol/*	ours	system-one	adapt: System One request/answer semantics Ngila shares; OGR has core/schemas/decision.rs + providers/typesafe.rs
+src/semantic-router/pkg/systemonecodec/*	ours	system-one	adapt: systemone/0.2 + vllm-sr/5.0 wire codecs (batch, set/span/track); fixes inform providers/typesafe.rs
+src/semantic-router/pkg/presets/*	ours	signals	port: canonical question wording, stages, calibrated thresholds -> OGR signal and guardrail presets (P1)
+src/semantic-router/pkg/classification/*	ours	signals	port: heuristic signals, scan windows, conversation features -> plugins/signals (P1); projections -> plugins/signals/src/projections.rs (P2)
+src/semantic-router/pkg/projectiontrace/*	ours	signals	adapt: projection trace in the decision trace (log_metadata.ogr_decision.projection_trace) (P2)
+src/semantic-router/pkg/match/judge.go	ours	signals	adapt: same_request judge of plugins/semanticcache (one System-1 predicate per candidate, P3b)
+src/semantic-router/pkg/match/*	na	signals (not ported)	adapt: recall + one System-1 question over candidates; onto Engine::embedding + Engine::decision (P4)
+src/semantic-router/pkg/routinginput/*	ours	signals	port: which user text counts as routing text, cut blocks; extends governance/src/extract.rs (P1)
+src/semantic-router/pkg/tokencount/*	na	signals (not ported)	adapt: OGR counts with its tokenizer/estimator; port the ASCII fast path only if needed (P1)
+src/semantic-router/pkg/masking/*	na	guardrails (not ported)	adapt: placeholder masking onto guardrails redact (P3)
+src/semantic-router/pkg/maskingregistry/*	na	guardrails (not ported)	deferred: cross-session stable placeholders need a keyed store (later)
+src/semantic-router/pkg/decision/*	ours	routing	adapt: tree + tier + priority + on_unknown compiled to CEL rules (import_vllm_sr); engine tests ported as CEL tables (tests_decisions.rs); fail_request rejects when reached (P2)
+src/semantic-router/pkg/dsl/*	na	routing (not ported)	na: second config language; their CLI compiles DSL to YAML, OGR imports YAML
+src/semantic-router/pkg/selection/session_aware*.go	ours	routing	port: switch margin + stay bias + idle reset -> plugins/governance/src/signals_session.rs switch_verdict (P3b); progress-evidence switch gate (cooldown, oscillation) and release gates deferred
+src/semantic-router/pkg/selection/multi_factor.go	ours	routing	port: weighted objective, SLO filter, quality floor, on_no_candidates, confidence -> plugins/signals/src/selection.rs; factors from user-set quality, catalog cost, adaptive-routing latency, router in-flight load -> plugins/governance/src/answers.rs (P3a)
+src/semantic-router/pkg/selection/multi_factor_objective.go	ours	routing	port: normalizeWeights/normalizeDirect/normalizeInverted -> plugins/signals/src/selection.rs (P3a)
+src/semantic-router/pkg/selection/multi_factor_test.go	ours	routing	port: deterministic cases as named table tests in plugins/signals/src/selection.rs (P3a)
+src/semantic-router/pkg/selection/decision_model*.go	ours	routing	adapt: one System-1 choice over candidate descriptions -> `targets` model router asked as its own signal (plugins/governance/src/modelrouter.rs targets_signal, P3a)
+src/semantic-router/pkg/selection/*	na	routing (not ported)	adapt: static/random = weighted targets; systemone = signal router; multi_factor and session protection ported into modelrouter (P2-P4)
+src/semantic-router/pkg/selectiontrace/*	na	routing (not ported)	adapt: multi_factor trace fields into the routing trail (P3)
+src/semantic-router/pkg/looper/escalate.go	ours	looper	port: order listed/cost, accept answer_check gte / refusal false, on_error -> plugins/signals/src/escalate.rs; executor -> plugins/looper (ogr-looper, P3a)
+src/semantic-router/pkg/looper/escalate_response.go	ours	looper	adapt: streamed escalation answered as a simulated stream -> plugins/looper buffers_stream + StreamDecision::Replace (P3a)
+src/semantic-router/pkg/looper/escalate*_test.go	ours	looper	port: sort/order/accept cases in plugins/signals/src/escalate.rs; end to end in plugins/looper/src/tests.rs (P3a)
+src/semantic-router/pkg/looper/*	na	looper (not ported)	port: escalate with a System-1 answer check (P3); fusion/remom/ratings/workflows deferred
+src/semantic-router/pkg/latency/*	na	routing (not ported)	adapt: adaptive_routing already keeps per key+model latency EWMAs; multi_factor reads them via Engine::model_latency_ms (done, P3a)
+src/semantic-router/pkg/modelpricing/*	na	catalog (not ported)	na: framework/modelcatalog prices requests already
+src/semantic-router/pkg/catalog/*	na	catalog (not ported)	adapt: generated benchmark/quality indices; import a quality index into the datasheet for multi_factor (P3)
+src/semantic-router/pkg/publicmodels/*	na	catalog (not ported)	na: /v1/models listing exists (Engine::list_models)
+src/semantic-router/pkg/modelinventory/*	na	catalog (not ported)	na: inventory of the router's own models; OGR has no local models
+src/semantic-router/pkg/sessiontelemetry/*	na	session (not ported)	adapt: session snapshot (turns, switches, cached tokens) onto governance affinity + feat/signals-session (P3)
+src/semantic-router/pkg/sessiontools/*	na	session (not ported)	na: not wired upstream (manager.go says gated)
+src/semantic-router/pkg/routerruntime/learning_*.go	ours	learning	adapt: outcome record (log id, route, value, reason, source) -> framework/src/learningstore.rs; experience snapshots not ported (P4)
+src/semantic-router/pkg/routerruntime/*	na	core (not ported)	na: router runtime wiring (vector stores, services); OGR has its own
+src/semantic-router/pkg/routerreplay/*	ours	logs	adapt: decision trace in request logs (log_metadata.ogr_decision) (P2); shadow traffic and replay storage deferred
+src/semantic-router/pkg/shadowdataset/*	na	logs (not ported)	deferred: dataset export from shadow observations (training is Ngila's side)
+src/semantic-router/pkg/trainingcontract/*	na	training (not ported)	na: training control plane for their own models
+src/semantic-router/pkg/ratelimit/*	na	governance (not ported)	na: governance rate limits (Bifrost) incl. cluster-shared usage
+src/semantic-router/pkg/spendbudget/*	ours	governance	port: ledger reserve/settle/release and the in-flight refusal -> plugins/governance/src/reservation.rs over governance budgets (P4)
+src/semantic-router/pkg/fallback/*	na	core (not ported)	na: Bifrost fallbacks + adaptive routing cover it
+src/semantic-router/pkg/inflight/*	na	core (not ported)	na: adaptive routing load penalty covers it
+src/semantic-router/pkg/admission/*	na	core (not ported)	na: bounds the router's own model inference; OGR runs none
+src/semantic-router/pkg/upstream/*	na	core (not ported)	na: Envoy cluster emulation; OGR is the proxy
+src/semantic-router/pkg/gateway/*	na	core (not ported)	na: native gateway front end; OGR is the proxy
+src/semantic-router/pkg/routing/*	na	core (not ported)	na: ext_proc phase/effect contract; OGR has its own plugin hooks
+src/semantic-router/pkg/extproc/context_window_admission*.go	ours	routing	port: band verdict + fall-through to the next target that fits -> plugins/governance/src/admission.rs (P3b); window from the model catalog
+src/semantic-router/pkg/extproc/router_learning_protection*.go	na	routing (not ported)	deferred: session protection gates beyond the P3b switch margin
+src/semantic-router/pkg/extproc/router_learning_release*.go	na	learning (not ported)	deferred: release gates; OGR uses observe -> enforce per subject
+src/semantic-router/pkg/extproc/router_learning*.go	ours	learning	port: Beta posterior (quality seed), Thompson sampling, cost penalty, base bonus, winner margin, observe/enforce -> plugins/signals/src/learning.rs; outcomes, state, cluster sharing -> plugins/governance/src/learning.rs (P4)
+src/semantic-router/pkg/extproc/*	na	core (not ported)	na: Envoy ext_proc server; the request pipeline is read for behavior only (Higress ext_proc is a separate OGR design)
+src/semantic-router/pkg/protocolcodec/*	na	protocol (not ported)	na: Bifrost core translation covers chat/responses/anthropic (+gemini, bedrock); capability goldens may be borrowed as tests
+src/semantic-router/pkg/llmprotocol/*	na	protocol (not ported)	na: protocol IR; OGR's IR is Bifrost's ChatRequest
+src/semantic-router/pkg/openai/*	na	protocol (not ported)	na: OpenAI client helpers
+src/semantic-router/pkg/headers/*	na	protocol (not ported)	adapt: x-ogr-* equivalents for selected rule/model/trace; harness session headers already read in affinity.rs (P2)
+src/semantic-router/pkg/responseapi/*	ours	responses	adapt: stored Responses objects and local previous_response_id -> transports/ogr-http/src/handlers/responses.rs; types come from core/providers/src/responses.rs (P3b)
+src/semantic-router/pkg/responsestore/*	ours	responses	adapt: memory + redis backends -> framework/src/responsestore.rs on the config store (SQLite), TTL, chain walk (P3b)
+src/semantic-router/pkg/cache/polarity*.go	ours	cache	port: plugins/semanticcache/src/polarity.rs (P3b)
+src/semantic-router/pkg/cache/testdata/paws-polarity/*	ours	cache	port: PAWS-derived lexical rows in polarity.rs tests (P3b)
+src/semantic-router/pkg/cache/*	na	cache (not ported)	adapt: plugins/semanticcache exists; port polarity guard and same_request judge (P3)
+src/semantic-router/pkg/memory/*	na	memory (not ported)	deferred: long-term user memory; decide after RAG
+src/semantic-router/pkg/vectorstore/*	na	memory (not ported)	na: framework/vectorstore exists
+src/semantic-router/pkg/milvus/*	na	memory (not ported)	na: no milvus backend planned
+src/semantic-router/pkg/postgres/*	na	memory (not ported)	na: shared pool for stores OGR does not port
+src/semantic-router/pkg/websearch/*	na	memory (not ported)	na: unused upstream (evaluation only)
+src/semantic-router/pkg/contextcompression/*	na	compression (not ported)	deferred: tool-output compression for agents
+src/semantic-router/pkg/promptcompression/*	na	compression (not ported)	deferred: extractive prompt compression
+src/semantic-router/pkg/embedding/*	na	signals (not ported)	na: Engine::embedding through providers
+src/semantic-router/pkg/modelservice/*	na	system-one (not ported)	na: supervises their Python runtime; OGR calls System-1 models through providers
+src/semantic-router/pkg/modelruntime/*	na	system-one (not ported)	na: their model runtime serving code
+src/semantic-router/pkg/modeldownload/*	na	system-one (not ported)	na: OGR downloads no models
+src/semantic-router/pkg/kvtransfer/*	na	serving (not ported)	na: vLLM KV-cache handoff
+src/semantic-router/pkg/retention/*	na	serving (not ported)	na: backend KV retention directives
+src/semantic-router/pkg/nlgen/*	na	config (not ported)	na: natural language to DSL generator
+src/semantic-router/pkg/config/*learning*.go	ours	learning	adapt: learning config and validation -> ogr_signals::learning::Config (rule/router `learning` block) (P4)
+src/semantic-router/pkg/config/*	ours	import	adapt: read by ogr import vllm-sr (schema v0.5); route plugin configs -> rule actions; OGR config stays config.json (P2)
+src/semantic-router/pkg/configschema/*	na	import (not ported)	adapt: their JSON schema validates imports (P2)
+src/semantic-router/pkg/configsnapshot/*	na	config (not ported)	na: OGR hot reload via configstore + cluster replication
+src/semantic-router/pkg/apis/*	na	k8s (not ported)	na: IntelligentPool/IntelligentRoute CRDs
+src/semantic-router/pkg/k8s/*	na	k8s (not ported)	na: CRD reconciler
+src/semantic-router/pkg/apiserver/*	na	api (not ported)	adapt: read for endpoint ideas (routing preview, outcomes); OGR has its own management API
+src/semantic-router/pkg/apiregistry/*	na	api (not ported)	na: their API route registry
+src/semantic-router/pkg/openapischema/*	na	api (not ported)	na: their OpenAPI generator
+src/semantic-router/pkg/authz/*	na	governance (not ported)	na: virtual keys + RBAC cover it
+src/semantic-router/pkg/clientauth/*	na	governance (not ported)	na: virtual keys cover it
+src/semantic-router/pkg/principal/*	na	governance (not ported)	na: OAuth passthrough covers delegated credentials
+src/semantic-router/pkg/observability/*	ours	logs	adapt: ogr_routing_rule_decisions_total{routing_rule_name,outcome} (P2); signal metrics deferred
+src/semantic-router/pkg/startupstatus/*	na	core (not ported)	na: process startup status
+src/semantic-router/pkg/services/*	na	core (not ported)	na: router service wiring
+src/semantic-router/pkg/pluginruntime/*	ours	routing	adapt: header_mutation and request_params route plugins -> rule actions (plugins/governance/src/actions.rs, P2); the preview/probe runtime is not ported
+src/semantic-router/pkg/extension/*	na	core (not ported)	na: typed plugin registry; OGR plugins are Rust traits
+src/semantic-router/pkg/tools/*	na	session (not ported)	na: tool fingerprints for sessiontools
+src/semantic-router/pkg/codexreview/*	na	logs (not ported)	na: Codex review envelopes in replay records
+src/semantic-router/pkg/systemone/*	na	system-one (not ported)	na: their public System One listener; OGR serves /v1/decisions and /typesafe/v1/systemone
+src/semantic-router/pkg/consts/*	na	core (not ported)	na: constants
+src/semantic-router/pkg/logo/*	na	core (not ported)	na: banner
+src/semantic-router/pkg/utils/*	na	core (not ported)	na: helpers
+src/semantic-router/pkg/*	ours	other	new package: triage it and add a row
+src/semantic-router/*	na	other	module files
+*	na	other	anything else

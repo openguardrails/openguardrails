@@ -1,0 +1,117 @@
+import { SheetNavigationButtons } from "@/components/sheetNavigationButtons";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { useSheetNavigation } from "@/hooks/useSheetNavigation";
+import { useGetLogByIdQuery } from "@/lib/store/apis/logsApi";
+import type { LogEntry } from "@/lib/types/logs";
+import { Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { LogDetailView } from "./logDetailView";
+
+interface LogDetailSheetProps {
+	log: LogEntry | null;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	handleDelete?: (log: LogEntry) => void;
+	onNavigate?: (direction: "prev" | "next") => void;
+	hasPrev?: boolean;
+	hasNext?: boolean;
+	canReveal?: boolean;
+	onViewSession?: (sessionId: string, logId: string) => void;
+	onFilterByParentRequestId?: (parentRequestId: string) => void;
+	onFilterBySessionId?: (sessionId: string) => void;
+	onOpenLog?: (logId: string) => void;
+}
+
+export function LogDetailSheet({
+	log,
+	open,
+	onOpenChange,
+	handleDelete,
+	onNavigate,
+	hasPrev = false,
+	hasNext = false,
+	canReveal = false,
+	onViewSession,
+	onFilterByParentRequestId,
+	onFilterBySessionId,
+	onOpenLog,
+}: LogDetailSheetProps) {
+	const { t } = useTranslation("observability");
+	const [pollingInterval, setPollingInterval] = useState(0);
+	const {
+		data: fullLog,
+		isLoading,
+		isError,
+	} = useGetLogByIdQuery(log ? { id: log.id, timestamp: log.timestamp } : "", {
+		skip: !open || !log?.id,
+		pollingInterval,
+	});
+
+	const shouldPoll = isError || fullLog?.status === "processing";
+
+	const isFullDataReady = log != null && (isError || (fullLog?.id === log.id && !isLoading));
+
+	useEffect(() => {
+		setPollingInterval(shouldPoll ? 2000 : 0);
+	}, [shouldPoll]);
+
+	// Keyboard navigation: arrow up/down to navigate between logs
+	const { prev: prevKeys, next: nextKeys } = useSheetNavigation({
+		enabled: open,
+		hasPrev,
+		hasNext,
+		onNavigate: (direction) => onNavigate?.(direction),
+	});
+
+	if (!log) return null;
+
+	// Show a loader only on the initial fetch, not during background polling refetches.
+	const displayLog: LogEntry = isFullDataReady && fullLog ? fullLog : log;
+
+	return (
+		<Sheet open={open} onOpenChange={onOpenChange}>
+			<SheetContent className="border-secondary flex w-full flex-col gap-2 overflow-x-hidden border p-0 sm:max-w-[60%] 2xl:max-w-[40%]">
+				{!isFullDataReady ? (
+					<div className="flex h-full items-center justify-center">
+						<SheetTitle className="sr-only">{t("logs.detail.loadingDetails")}</SheetTitle>
+						<Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
+					</div>
+				) : (
+					<LogDetailView
+						log={displayLog}
+						handleDelete={handleDelete}
+						canReveal={canReveal}
+						onClose={() => onOpenChange(false)}
+						onFilterByParentRequestId={onFilterByParentRequestId}
+						onFilterBySessionId={onFilterBySessionId}
+						onOpenLog={onOpenLog}
+						headerAction={
+							<>
+								{displayLog.parent_request_id && onViewSession ? (
+									<Button
+										variant="outline"
+										size="sm"
+										data-testid="session-button-view"
+										onClick={() => onViewSession(displayLog.parent_request_id as string, displayLog.id)}
+									>
+										{t("logs.detail.viewSession")}
+									</Button>
+								) : null}
+								<SheetNavigationButtons
+									hasPrev={hasPrev}
+									hasNext={hasNext}
+									onNavigate={(dir) => onNavigate?.(dir)}
+									prevKeys={prevKeys}
+									nextKeys={nextKeys}
+									entityLabel={t("logs.detail.entityLog")}
+								/>
+							</>
+						}
+					/>
+				)}
+			</SheetContent>
+		</Sheet>
+	);
+}

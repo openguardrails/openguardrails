@@ -1,0 +1,18 @@
+[package]
+name = "ogr-compat"
+description = "LiteLLM-style request compatibility (Bifrost plugins/compat)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.104"
+async-trait = "0.1.92"
+ogr-core.workspace = true
+ogr-schemas.workspace = true
+serde_json = "1.0.154"
+tracing = "0.1.44"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

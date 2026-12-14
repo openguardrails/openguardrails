@@ -1,0 +1,627 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "streamdown/styles.css";
+
+@source "../app/**/*.tsx";
+@source "../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Local Geist fonts ───────────────────────────────────────────────────
+ * Variable woff2 files self-hosted from public/static/fonts/.
+ * Self-hosted variable woff2 files, replaces @fontsource-variable/geist.
+ */
+@font-face {
+	font-family: Geist;
+	src:
+		url("/static/fonts/Geist-Variable.woff2") format("woff2-variations"),
+		url("/static/fonts/Geist-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Geist;
+	src:
+		url("/static/fonts/Geist-Italic-Variable.woff2") format("woff2-variations"),
+		url("/static/fonts/Geist-Italic-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist Mono";
+	src:
+		url("/static/fonts/GeistMono-Variable.woff2") format("woff2-variations"),
+		url("/static/fonts/GeistMono-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Geist Mono";
+	src:
+		url("/static/fonts/GeistMono-Italic-Variable.woff2") format("woff2-variations"),
+		url("/static/fonts/GeistMono-Italic-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--font-geist-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+	--font-geist-mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Menlo", "Monaco", "Liberation Mono", monospace;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-success: var(--chart-success);
+	--color-chart-error: var(--chart-error);
+	--color-chart-warning: var(--chart-warning);
+	--color-chart-info: var(--chart-info);
+	--color-chart-neutral: var(--chart-neutral);
+	--color-chart-success-ink: var(--chart-success-ink);
+	--color-chart-error-ink: var(--chart-error-ink);
+	--color-chart-warning-ink: var(--chart-warning-ink);
+	--color-chart-info-ink: var(--chart-info-ink);
+	--color-chart-seq-1: var(--chart-seq-1);
+	--color-chart-seq-2: var(--chart-seq-2);
+	--color-chart-seq-3: var(--chart-seq-3);
+	--color-chart-seq-4: var(--chart-seq-4);
+	--color-chart-seq-5: var(--chart-seq-5);
+	--color-chart-token-input: var(--chart-token-input);
+	--color-chart-token-output: var(--chart-token-output);
+	--color-chart-token-cached: var(--chart-token-cached);
+	--color-chart-ord-1: var(--chart-ord-1);
+	--color-chart-ord-2: var(--chart-ord-2);
+	--color-chart-ord-3: var(--chart-ord-3);
+	--color-chart-ord-4: var(--chart-ord-4);
+	--color-chart-cat-1: var(--chart-cat-1);
+	--color-chart-cat-2: var(--chart-cat-2);
+	--color-chart-cat-3: var(--chart-cat-3);
+	--color-chart-cat-4: var(--chart-cat-4);
+	--color-chart-cat-5: var(--chart-cat-5);
+	--color-chart-cat-6: var(--chart-cat-6);
+	--color-chart-cat-other: var(--chart-cat-other);
+	--color-chart-track: var(--chart-track);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	/* Height of the app topbar, and the viewport height left underneath it for
+	   page content. Anything rendered inside the content card must size against
+	   --app-content-viewport rather than 100dvh, or it overflows the card by
+	   exactly the topbar's height and gives the whole shell a second scrollbar.
+	   Full-viewport surfaces that sit outside the card — dialogs, portalled
+	   popovers, the sidebar, the auth-only MinimalShell — keep using 100dvh. */
+	--app-topbar-height: 3.25rem;
+	/* Pages size themselves as
+	   `calc(var(--app-content-viewport) - var(--app-bottom-padding))` — a
+	   leftover from when the card carried my-2. It now has only mb-2, so add
+	   that 0.5rem back here to keep their subtraction landing exactly on the
+	   card's inner height. */
+	--app-content-viewport: calc(100dvh - var(--app-topbar-height) + 0.5rem);
+	/* Gap left below a full-height page so it doesn't sit flush against the
+	   bottom of the content card. Change it here, not per page — every
+	   full-height page subtracts this from --app-content-viewport. */
+	--app-bottom-padding: 20px;
+
+	--height-base: calc(var(--app-content-viewport) - 130px);
+
+	/* Font size overrides - format: [size, { line-height: value }] */
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.825rem;
+	--text-sm--line-height: 1.25rem;
+	--text-base: 0.95rem;
+	--text-base--line-height: 1.5rem;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.75rem;
+	--text-2xl: 1.5rem;
+	--text-2xl--line-height: 2rem;
+	--text-3xl: 1.875rem;
+	--text-3xl--line-height: 2.25rem;
+	--text-4xl: 2.25rem;
+	--text-4xl--line-height: 2.5rem;
+	--text-5xl: 3rem;
+	--text-5xl--line-height: 1;
+	--text-6xl: 3.75rem;
+	--text-6xl--line-height: 1;
+	--text-7xl: 4.5rem;
+	--text-7xl--line-height: 1;
+	--text-8xl: 6rem;
+	--text-8xl--line-height: 1;
+	--text-9xl: 8rem;
+	--text-9xl--line-height: 1;
+}
+
+:root {
+	color-scheme: light;
+	--radius: 0.5rem;
+	--color-cream-100: oklch(0.98 0 0);
+	--background: #f4f4f5;
+	--foreground: oklch(0.141 0.005 285.823);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.141 0.005 285.823);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.141 0.005 285.823);
+	--primary: oklch(0.5516 0.2471 266); /* OpenGuardrails blue #2e5bff */
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.967 0.001 286.375);
+	--secondary-foreground: oklch(0.21 0.006 285.885);
+	--muted: oklch(0.967 0.001 286.375);
+	--muted-foreground: oklch(0.52 0.016 285.938);
+	--accent: oklch(0.967 0.001 286.375);
+	--accent-foreground: oklch(0.21 0.006 285.885);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.92 0.004 286.32);
+	--input: oklch(0.92 0.004 286.32);
+	--ring: oklch(0.705 0.015 286.067);
+	/* Chart color system. Semantic: status only. Sequential: one hue, stepped
+	   lightness, for ordered series (seq = teal, ord = indigo percentiles).
+	   Categorical: six hues assigned by rank, then grey for "Other". Hues 0-70
+	   are reserved for status, so no category can look like an error. Info is
+	   the in-progress status (a check or a recovery under way); it shares the
+	   blue family with cat-1 and cat-5, so keep it to badges and state marks,
+	   not series that sit beside categorical ones. */
+	--chart-success: oklch(0.63 0.11 182);
+	--chart-error: oklch(0.6 0.16 27);
+	--chart-warning: oklch(0.74 0.13 62);
+	--chart-info: oklch(0.64 0.1 240);
+	--chart-neutral: oklch(0.8 0.012 200);
+	/* Text-safe versions of the status hues: same hue, lightness set so 12px
+	   text clears WCAG 4.5:1 on the card and on a 10% tint of itself. Fills,
+	   swatches and bars keep the base tokens. */
+	--chart-success-ink: oklch(0.45 0.1 182);
+	--chart-error-ink: oklch(0.48 0.16 27);
+	--chart-warning-ink: oklch(0.5 0.12 62);
+	--chart-info-ink: oklch(0.47 0.11 245);
+	--chart-seq-1: oklch(0.38 0.085 205);
+	--chart-seq-2: oklch(0.48 0.115 200);
+	--chart-seq-3: oklch(0.6 0.115 190);
+	--chart-seq-4: oklch(0.72 0.095 186);
+	--chart-seq-5: oklch(0.86 0.055 184);
+	--chart-token-input: oklch(0.48 0.115 200);
+	--chart-token-output: oklch(0.68 0.1 188);
+	--chart-token-cached: oklch(0.86 0.055 184);
+	--chart-ord-1: oklch(0.82 0.055 265);
+	--chart-ord-2: oklch(0.7 0.095 265);
+	--chart-ord-3: oklch(0.57 0.125 267);
+	--chart-ord-4: oklch(0.44 0.135 270);
+	--chart-cat-1: oklch(0.55 0.13 255);
+	--chart-cat-2: oklch(0.63 0.13 300);
+	--chart-cat-3: oklch(0.67 0.13 340);
+	--chart-cat-4: oklch(0.66 0.12 135);
+	--chart-cat-5: oklch(0.42 0.1 225);
+	--chart-cat-6: oklch(0.45 0.09 155);
+	--chart-cat-other: oklch(0.78 0.012 200);
+	--chart-track: oklch(0.965 0.004 195);
+	--sidebar: color-mix(in oklch, var(--color-cream-100) 20%, transparent);
+	--sidebar-foreground: oklch(0.141 0.005 285.823);
+	--sidebar-primary: oklch(0.21 0.006 285.885);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.94 0.001 286.375);
+	--sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+	--sidebar-border: oklch(0.92 0.004 286.32);
+	--sidebar-ring: oklch(0.705 0.015 286.067);
+}
+
+.dark {
+	color-scheme: dark;
+	--color-ink-900: oklch(0.141 0.005 285.823);
+	--background: color-mix(in oklch, var(--color-ink-900) 20%, transparent);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.21 0.006 285.885);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.21 0.006 285.885);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.6386 0.1928 268.3); /* OpenGuardrails blue, lifted for dark */
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.274 0.006 286.033);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.274 0.006 286.033);
+	--muted-foreground: oklch(0.705 0.015 286.067);
+	--accent: oklch(0.274 0.006 286.033);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.552 0.016 285.938);
+	/* Same hues, lightness re-anchored: the teal ramp inverts so brightest is
+	   largest, and the two darkest categoricals lift. */
+	--chart-success: oklch(0.72 0.115 182);
+	--chart-error: oklch(0.68 0.155 27);
+	--chart-warning: oklch(0.8 0.125 62);
+	--chart-info: oklch(0.72 0.1 240);
+	--chart-neutral: oklch(0.55 0.015 220);
+	--chart-success-ink: oklch(0.84 0.1 182);
+	--chart-error-ink: oklch(0.82 0.12 27);
+	--chart-warning-ink: oklch(0.86 0.11 62);
+	--chart-info-ink: oklch(0.84 0.08 240);
+	--chart-seq-1: oklch(0.9 0.05 184);
+	--chart-seq-2: oklch(0.8 0.085 186);
+	--chart-seq-3: oklch(0.68 0.11 190);
+	--chart-seq-4: oklch(0.56 0.11 198);
+	--chart-seq-5: oklch(0.44 0.09 205);
+	--chart-token-input: oklch(0.8 0.085 186);
+	--chart-token-output: oklch(0.62 0.11 194);
+	--chart-token-cached: oklch(0.44 0.09 205);
+	--chart-ord-1: oklch(0.88 0.05 265);
+	--chart-ord-2: oklch(0.78 0.09 265);
+	--chart-ord-3: oklch(0.68 0.12 267);
+	--chart-ord-4: oklch(0.58 0.13 270);
+	--chart-cat-1: oklch(0.68 0.12 255);
+	--chart-cat-2: oklch(0.72 0.12 300);
+	--chart-cat-3: oklch(0.75 0.12 340);
+	--chart-cat-4: oklch(0.76 0.115 135);
+	--chart-cat-5: oklch(0.62 0.1 225);
+	--chart-cat-6: oklch(0.64 0.09 155);
+	--chart-cat-other: oklch(0.55 0.015 220);
+	--chart-track: oklch(0.29 0.012 220);
+	--sidebar: color-mix(in oklch, var(--color-ink-900) 20%, transparent);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.274 0.006 286.033);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.552 0.016 285.938);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-none;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+}
+
+@keyframes update-progress {
+	0% {
+		transform: translateX(-110%);
+	}
+	50% {
+		transform: translateX(110%);
+	}
+	100% {
+		transform: translateX(310%);
+	}
+}
+
+/*
+Truncates from the START of a string instead of the end, so the distinctive tail
+of a long identifier survives: `us.anthropic.claude-sonnet-4-5` shows as
+`…claude-sonnet-4-5` rather than `us.anthropic.claud…`. The RTL direction
+moves the ellipsis to the left edge; wrap the text in <bdi> (see
+StartTruncatedLabel) so the characters themselves still read left to right.
+*/
+@utility truncate-start {
+	direction: rtl;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@utility custom-scrollbar {
+	overflow: auto !important;
+	scrollbar-width: thin; /* Firefox */
+	scrollbar-color: rgba(228, 228, 231, 1) transparent; /* Firefox */
+
+	&::-webkit-scrollbar {
+		--custom-scrollbar-width: 8px;
+		--custom-scrollbar-height: 8px;
+		width: var(--custom-scrollbar-width, 8px);
+		height: var(--custom-scrollbar-height, 8px);
+	}
+
+	&::-webkit-scrollbar-track {
+		background-color: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		--tw-bg-opacity: 1 !important;
+		background-color: rgba(228, 228, 231, var(--tw-bg-opacity)) !important;
+		border-radius: 8px;
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	&:hover::-webkit-scrollbar-thumb {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	&::-webkit-scrollbar-thumb:hover {
+		--tw-bg-opacity: 1 !important;
+		background-color: rgba(82, 82, 91, var(--tw-bg-opacity)) !important;
+	}
+
+	/* For older WebKit browsers */
+	&::-webkit-scrollbar-thumb:horizontal {
+		background-color: rgba(228, 228, 231, var(--tw-bg-opacity)) !important;
+	}
+
+	&::-webkit-scrollbar-thumb:vertical {
+		background-color: rgba(228, 228, 231, var(--tw-bg-opacity)) !important;
+	}
+
+	&:hover::-webkit-scrollbar-thumb:horizontal {
+		background-color: rgba(82, 82, 91, var(--tw-bg-opacity)) !important;
+	}
+
+	&:hover::-webkit-scrollbar-thumb:vertical {
+		background-color: rgba(82, 82, 91, var(--tw-bg-opacity)) !important;
+	}
+
+	/* zinc-700 thumb, zinc-500 on hover: the light-mode zinc-200 thumb glares on dark surfaces */
+	.dark & {
+		scrollbar-color: rgba(63, 63, 70, 1) transparent;
+	}
+
+	.dark &::-webkit-scrollbar-thumb,
+	.dark &::-webkit-scrollbar-thumb:horizontal,
+	.dark &::-webkit-scrollbar-thumb:vertical {
+		background-color: rgba(63, 63, 70, var(--tw-bg-opacity)) !important;
+	}
+
+	.dark &::-webkit-scrollbar-thumb:hover,
+	.dark &:hover::-webkit-scrollbar-thumb:horizontal,
+	.dark &:hover::-webkit-scrollbar-thumb:vertical {
+		background-color: rgba(113, 113, 122, var(--tw-bg-opacity)) !important;
+	}
+}
+
+.no-scrollbar {
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none; /* Chrome, Safari */
+}
+
+body {
+	overscroll-behavior: none;
+}
+
+.query-builder-wrapper {
+	padding: 1rem;
+	padding-inline: 0.5rem;
+}
+
+[data-radix-scroll-area-viewport].no-table > div {
+	display: block !important;
+}
+
+[data-radix-scroll-area-viewport].viewport-table-height-full > div {
+	height: 100% !important;
+}
+
+div.content-container:has(.no-padding-parent) {
+	@apply p-0!;
+}
+
+div.content-container main.content-container-inner:has(.no-padding-parent) {
+	@apply p-0!;
+}
+
+div.content-container:has(.no-border-parent) {
+	@apply border-0!;
+}
+
+/* The shell's .custom-scrollbar utility sets `overflow: auto !important`, which
+   defeats the `overflow-y-hidden` on main.content-container-inner and turns both
+   shell wrappers into scroll containers. A page that owns its own scrolling then
+   gets a second, outer scrollbar - drawn with the utility's near-white thumb, so
+   it does not even match the app's own. Opt out with .own-scroll-parent.
+
+   This has to sit inside @layer utilities to win. For `!important` declarations
+   the cascade-layer order is reversed, so a layered `!important` beats an
+   unlayered one no matter how specific the unlayered selector is - and @utility
+   compiles into the utilities layer. Same layer, so specificity decides. */
+@layer utilities {
+	div.content-container:has(.own-scroll-parent),
+	div.content-container main.content-container-inner:has(.own-scroll-parent) {
+		overflow: hidden !important;
+	}
+}
+
+/* // trial-notification-banner style*/
+
+#trial-notification-banner {
+	width: calc(100% + 32px);
+	margin-left: -16px;
+}
+
+@media (min-width: 768px) {
+	#trial-notification-banner {
+		width: 100%;
+		margin-left: 0;
+	}
+
+	/* The card has no side padding (it lives on main), so the banner already spans it. */
+	@media (min-width: 48rem) {
+		#trial-notification-banner {
+			width: 100%;
+			margin-left: 0;
+		}
+	}
+}
+
+div.content-container:has(.no-padding-parent) #trial-notification-banner {
+	width: 100%;
+	margin-left: 0;
+}
+
+div.content-container:has(.no-border-parent) #trial-notification-banner {
+	border: 1px solid transparent;
+}
+
+/* ReactFlow Controls — follow OpenGuardrails colour schema */
+
+.react-flow__controls {
+	background-color: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.react-flow__controls-button {
+	background-color: var(--card);
+	border-bottom: 1px solid var(--border);
+	fill: var(--foreground);
+}
+
+.react-flow__controls-button:hover {
+	background-color: var(--muted);
+}
+
+.react-flow__controls-button svg {
+	fill: var(--foreground);
+}
+
+/* Dark mode — needs !important to beat ReactFlow's bundled specificity */
+.dark .react-flow__controls {
+	background-color: var(--card) !important;
+	border-color: var(--border) !important;
+}
+
+.dark .react-flow__controls-button {
+	background-color: var(--card) !important;
+	border-bottom-color: var(--border) !important;
+	fill: var(--foreground) !important;
+}
+
+.dark .react-flow__controls-button:hover {
+	background-color: var(--muted) !important;
+}
+
+.dark .react-flow__controls-button svg {
+	fill: var(--foreground) !important;
+}
+
+@keyframes sidebar-new-badge-shine {
+	0% {
+		opacity: 0;
+		transform: translateX(-60%);
+	}
+	22% {
+		opacity: 0.75;
+	}
+	100% {
+		opacity: 0;
+		transform: translateX(200%);
+	}
+}
+
+/* Dynamic chain: dash period 3+5 = 8 — offset must move exactly one period per loop */
+@keyframes rf-routing-tree-dynamic-chain-dash {
+	from {
+		stroke-dashoffset: 0;
+	}
+	to {
+		stroke-dashoffset: -8;
+	}
+}
+
+.rf-chain-legend-dynamic-dash {
+	animation: rf-routing-tree-dynamic-chain-dash 0.5s linear infinite;
+}
+
+.react-flow__edge.rf-chain-edge-dynamic .react-flow__edge-path {
+	stroke-dasharray: 3 5;
+	animation: rf-routing-tree-dynamic-chain-dash 0.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rf-chain-legend-dynamic-dash,
+	[data-new-badge="true"] {
+		animation: none;
+	}
+
+	.react-flow__edge.rf-chain-edge-dynamic .react-flow__edge-path {
+		animation: none;
+	}
+}
+
+/* // Custom styling for streamdown */
+
+[data-streamdown="code-block"],
+[data-streamdown="code-block-body"] {
+	@apply rounded-sm!;
+}
+
+/* Streamdown's table and code controls ship without a pointer cursor */
+[data-streamdown="table-wrapper"] button:not(:disabled),
+[data-streamdown="code-block-actions"] button:not(:disabled) {
+	@apply cursor-pointer;
+}
+
+/* Copy/download dropdown: streamdown paints it bg-background, which is translucent in dark
+   mode and the same shade as bg-accent in light mode, so use the popover surface instead */
+[data-streamdown="table-wrapper"] div.absolute.top-full {
+	@apply bg-popover text-popover-foreground;
+}
+
+[data-streamdown="table-wrapper"] div.absolute.top-full > button:hover {
+	@apply bg-accent text-accent-foreground;
+}
+
+/* Ensure toasts remain clickable above modal overlays (radix react-remove-scroll) */
+[data-sonner-toaster] {
+	pointer-events: auto !important;
+}
+
+/* Move Sonner toast close button to top-right */
+[data-sonner-toaster][dir="ltr"],
+[data-sonner-toaster] {
+	--toast-close-button-start: unset !important;
+	--toast-close-button-end: 0 !important;
+	--toast-close-button-transform: translate(35%, -35%) !important;
+}
+
+[data-sonner-toast][data-styled="true"] [data-close-button] {
+	left: auto !important;
+	right: 0 !important;
+	transform: translate(35%, -35%) !important;
+}
+
+/* [data-sd-animate] is the span streamdown wraps around each streamed word. */
+@media (prefers-reduced-motion: reduce) {
+	[data-sd-animate] {
+		animation: none;
+	}
+}

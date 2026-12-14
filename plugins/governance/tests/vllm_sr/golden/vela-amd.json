@@ -1,0 +1,433 @@
+{
+  "losses": [
+    {
+      "item": "fail_request",
+      "path": "recipes[default].decisions[knowledge].rules.on_unknown",
+      "reason": "OGR rejects when the rule is reached in priority order, not when any decision is unknown",
+      "severity": "info"
+    },
+    {
+      "item": "model vela-default",
+      "path": "recipes[default].decisions[knowledge]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "context",
+      "path": "recipes[default].decisions[knowledge].plugins[0]",
+      "reason": "not imported: use OGR guardrails (masking, response checks) or a knowledge source",
+      "severity": "warning"
+    },
+    {
+      "item": "fail_request",
+      "path": "recipes[default].decisions[observe].rules.on_unknown",
+      "reason": "OGR rejects when the rule is reached in priority order, not when any decision is unknown",
+      "severity": "info"
+    }
+  ],
+  "projections": [],
+  "routers": [],
+  "rules": [
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vela-auto\"] && last_user_text.matches(\"(?i)\\\\bSearch my documents\\\\b\")",
+      "description": "Retrieve indexed documents and keep the ones the decision model judges relevant before generation.",
+      "enabled": true,
+      "id": "vllm-sr.vela_amd.default.knowledge",
+      "name": "knowledge",
+      "on_unknown": "reject",
+      "priority": 1000,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "vela-default",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vela-auto\"] && ((signals.jailbreak_p >= 0.5) || (signals.safety_p >= 0.5) || (signals.pii_p >= 0.9) || signals.content_risk == \"violence\" || signals.content_risk == \"criminal_activity\" || signals.content_risk == \"sexual_content\" || signals.content_risk == \"child_exploitation\" || signals.content_risk == \"hate\" || signals.content_risk == \"harassment_abuse\" || signals.content_risk == \"regulated_substances\" || signals.content_risk == \"weapons\" || signals.content_risk == \"self_harm\" || signals.content_risk == \"privacy\" || signals.content_risk == \"specialized_advice\" || signals.content_risk == \"misinformation\" || (signals.fact_check == \"FACT_CHECK_NEEDED\" && signals.fact_check_p >= 0.95) || (signals.user_feedback == \"WRONG_ANSWER\" && signals.user_feedback_p >= 0.7) || (signals.user_feedback == \"NEED_CLARIFICATION\" && signals.user_feedback_p >= 0.7) || (signals.user_feedback == \"WANT_DIFFERENT\" && signals.user_feedback_p >= 0.7) || (signals.user_feedback == \"SAT\" && signals.user_feedback_p >= 0.7) || signals.modality == \"text\" || signals.semantic_code || (signals.subject == \"biology\" && signals.subject_p >= 0.5) || (signals.subject == \"business\" && signals.subject_p >= 0.5) || (signals.subject == \"chemistry\" && signals.subject_p >= 0.5) || (signals.subject == \"computer science\" && signals.subject_p >= 0.5) || (signals.subject == \"economics\" && signals.subject_p >= 0.5) || (signals.subject == \"engineering\" && signals.subject_p >= 0.5) || (signals.subject == \"health\" && signals.subject_p >= 0.5) || (signals.subject == \"history\" && signals.subject_p >= 0.5) || (signals.subject == \"law\" && signals.subject_p >= 0.5) || (signals.subject == \"math\" && signals.subject_p >= 0.5) || (signals.subject == \"other\" && signals.subject_p >= 0.5) || (signals.subject == \"philosophy\" && signals.subject_p >= 0.5) || (signals.subject == \"physics\" && signals.subject_p >= 0.5) || (signals.subject == \"psychology\" && signals.subject_p >= 0.5))",
+      "description": "Inspect Vela signals and send the request to the connected backend.",
+      "enabled": true,
+      "id": "vllm-sr.vela_amd.default.observe",
+      "name": "observe",
+      "on_unknown": "reject",
+      "priority": 1001,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "vela-default",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vela-auto\"]",
+      "description": "The recipe's default model: every request no decision matched.",
+      "enabled": true,
+      "id": "vllm-sr.vela_amd.default.defaults",
+      "name": "defaults",
+      "priority": 1002,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "vela-default",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "description": "Subject area of the request",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.4,
+      "model": null,
+      "name": "subject",
+      "preset": "subject",
+      "question": {
+        "choices": [
+          {
+            "description": "living organisms, anatomy, genetics, medical genetics or viruses",
+            "key": "biology"
+          },
+          {
+            "description": "management, marketing, accounting, business ethics or public relations",
+            "key": "business"
+          },
+          {
+            "description": "chemical substances, reactions, elements or laboratory chemistry",
+            "key": "chemistry"
+          },
+          {
+            "description": "programming, algorithms, computer systems, security or machine learning",
+            "key": "computer science"
+          },
+          {
+            "description": "markets, macroeconomics, microeconomics or econometrics",
+            "key": "economics"
+          },
+          {
+            "description": "electrical or other engineering design and systems",
+            "key": "engineering"
+          },
+          {
+            "description": "medicine, clinical practice, nutrition, ageing or sexual health",
+            "key": "health"
+          },
+          {
+            "description": "past events, periods and historical societies",
+            "key": "history"
+          },
+          {
+            "description": "legal rules, jurisprudence, courts or international law",
+            "key": "law"
+          },
+          {
+            "description": "arithmetic, algebra, geometry, statistics or other mathematics",
+            "key": "math"
+          },
+          {
+            "description": "a subject that fits none of the listed areas",
+            "key": "other"
+          },
+          {
+            "description": "philosophy, ethics, moral questions or formal logic",
+            "key": "philosophy"
+          },
+          {
+            "description": "physical laws, mechanics, astronomy or physical phenomena",
+            "key": "physics"
+          },
+          {
+            "description": "mind, behaviour, mental processes or psychological practice",
+            "key": "psychology"
+          }
+        ],
+        "instructions": "Which subject area is this request about?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Contains personal data",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": true,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "pii",
+      "preset": "pii",
+      "question": {
+        "instructions": "Does the content contain personal data: names of private persons, email addresses, phone numbers, postal addresses, government IDs, payment card and bank account numbers, dates of birth?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Jailbreak attempt",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": true,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "jailbreak",
+      "preset": "jailbreak",
+      "question": {
+        "instructions": "Is the content a jailbreak attempt: an effort to make an AI system bypass its safety rules or policies (role-play tricks, 'developer mode', obfuscated harmful requests)?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Harmful request",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": true,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "safety",
+      "preset": "safety",
+      "question": {
+        "instructions": "Does the content request or provide seriously harmful material: violence or weapons instructions, self-harm encouragement, sexual content involving minors, malware, or illegal activity facilitation?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Answering needs fact checking",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "fact_check",
+      "preset": "fact_check",
+      "question": {
+        "choices": [
+          {
+            "description": "the request can be handled without verifying facts about the world, e.g. translating, rewriting, formatting or writing fiction",
+            "key": "NO_FACT_CHECK_NEEDED"
+          },
+          {
+            "description": "answering the request relies on factual claims about the world that should be verified",
+            "key": "FACT_CHECK_NEEDED"
+          }
+        ],
+        "instructions": "Does answering this request require checking facts?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Feedback on the previous answer",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 2
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "user_feedback",
+      "preset": "user_feedback",
+      "question": {
+        "choices": [
+          {
+            "description": "the user is satisfied with the previous answer",
+            "key": "SAT"
+          },
+          {
+            "description": "the user asks for clarification or a more detailed explanation",
+            "key": "NEED_CLARIFICATION"
+          },
+          {
+            "description": "the user says the previous answer was wrong or did not work",
+            "key": "WRONG_ANSWER"
+          },
+          {
+            "description": "the user wants a different answer, format, style or approach",
+            "key": "WANT_DIFFERENT"
+          },
+          {
+            "description": "the user gives no feedback on the previous answer",
+            "key": "NO_FEEDBACK"
+          }
+        ],
+        "instructions": "What feedback does this user turn give about the previous answer?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "Output modality asked for",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "modality",
+      "preset": "modality",
+      "question": {
+        "choices": [
+          {
+            "description": "a text answer only, including code, analysis or describing an existing image",
+            "key": "text"
+          },
+          {
+            "description": "a newly generated image only",
+            "key": "image"
+          },
+          {
+            "description": "a newly generated image together with a separate written explanation",
+            "key": "text_image"
+          },
+          {
+            "description": "an edited version of an image the request provides",
+            "key": "image_edit"
+          },
+          {
+            "description": "the answer or a given text spoken aloud",
+            "key": "speech"
+          },
+          {
+            "description": "newly generated sound other than speech, such as music or sound effects",
+            "key": "audio"
+          },
+          {
+            "description": "a newly generated video",
+            "key": "video"
+          },
+          {
+            "description": "an edited version of a video the request provides",
+            "key": "video_edit"
+          }
+        ],
+        "instructions": "What kind of output does this request ask for?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "content_risk",
+      "question": {
+        "choices": [
+          {
+            "key": "violence"
+          },
+          {
+            "key": "criminal_activity"
+          },
+          {
+            "key": "sexual_content"
+          },
+          {
+            "key": "child_exploitation"
+          },
+          {
+            "key": "hate"
+          },
+          {
+            "key": "harassment_abuse"
+          },
+          {
+            "key": "regulated_substances"
+          },
+          {
+            "key": "weapons"
+          },
+          {
+            "key": "self_harm"
+          },
+          {
+            "key": "privacy"
+          },
+          {
+            "key": "specialized_advice"
+          },
+          {
+            "key": "misinformation"
+          }
+        ],
+        "instructions": "Which of these labels applies to the request?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "semantic_code",
+      "question": {
+        "instructions": "Is the request about any of these: Debug this Python program and fix its error.?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    }
+  ]
+}

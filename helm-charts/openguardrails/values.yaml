@@ -1,0 +1,48 @@
+# The image is published from the first release; until then build it yourself
+# (`docker build -t openguardrails .`), push it to your registry and set image.repository/tag.
+image:
+  repository: ghcr.io/openguardrails/openguardrails
+  tag: ""            # defaults to the chart appVersion
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# The gateway keeps its config store in SQLite on the volume: run exactly one replica.
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8080
+
+persistence:
+  enabled: true
+  size: 2Gi
+  storageClass: ""   # "" = cluster default
+  accessModes: [ReadWriteOnce]
+  existingClaim: ""
+
+# Seed config.json. Copied into the data volume only when none exists there yet
+# (config.json seeds the store on first start; afterwards the management API is
+# the source of truth). Reference secrets as "env.VAR" and supply them via envFromSecret.
+config:
+  client:
+    enable_logging: true
+    allowed_origins: ["*"]
+  # providers:
+  #   openai:
+  #     keys: [{ name: openai-main, value: env.OPENAI_API_KEY, models: [], weight: 1 }]
+
+# Name of an existing Secret whose keys become environment variables
+# (e.g. OPENAI_API_KEY, OGR_ADMIN_API_KEY).
+envFromSecret: ""
+env:
+  LOG_LEVEL: info
+  OGR_LOG_STYLE: json
+
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { memory: 1Gi }
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}

@@ -1,0 +1,484 @@
+{
+	"common": {
+		"save": "Save",
+		"copy": "Copy",
+		"saving": "Saving…",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"retry": "Retry",
+		"enabled": "Enabled",
+		"disabled": "Disabled",
+		"name": "Name",
+		"description": "Description",
+		"actions": "Actions",
+		"loadFailed": "Could not load data from the gateway",
+		"docs": "Docs",
+		"seconds": "seconds",
+		"onePerLine": "One per line",
+		"remove": "Remove",
+		"advancedJson": "Edit as JSON",
+		"formView": "Form view",
+		"invalidJson": "Config is not valid JSON"
+	},
+	"home": {
+		"tagline": "面向任意 AI Agent 的开源护栏",
+		"intro": "策略只写一次。OpenGuardrails 会在每一次模型请求与回答、工具调用与工具结果上执行它：通过本网关、Agent 钩子，或一次 API 调用。",
+		"agentsTitle": "编程智能体快速开始",
+		"agentsBody": "把下面的提示词粘贴给 Claude Code、Cursor、通义灵码或你使用的编程智能体，让它把项目接入当前 OpenGuardrails 网关。",
+		"agentPromptLabel": "智能体提示词",
+		"viewSkill": "查看 SKILL.md",
+		"agentPrompt": "读取 {{skillUrl}} 上的 OpenGuardrails Skill，并将它保存为 SKILL.md，放到你支持的项目技能目录。如果无法访问该地址，请向我要这份文件。\n\n使用现有网关 {{gatewayUrl}}。找到项目实际发出 LLM 请求的入口，先迁移一条可单独测试的调用，保留原来的上游模型和请求行为。通过环境变量读取 Virtual Key。如果缺少凭据，请告诉我要设置哪个变量。\n\n发一条测试请求，在网关日志里确认请求经过网关。用无害样本验证预期的护栏规则确实命中，并说明改了什么、验证了什么、如何回滚。",
+		"openapi": "OpenAPI spec",
+		"quickstart": "Quickstart",
+		"quickstartBody": "Swap the base URL in your client. Provider keys are configured in the gateway (Models > Providers), so clients can send any placeholder key or a virtual key.",
+		"openai": "OpenAI SDK",
+		"anthropic": "Anthropic SDK",
+		"claudeCode": "Claude Code",
+		"codex": "Codex CLI",
+		"curl": "curl",
+		"nextSteps": "Next steps",
+		"steps": {
+			"providers": "Add a model provider",
+			"providersDesc": "Configure OpenAI, Anthropic, Bedrock and more.",
+			"policies": "写一条护栏策略",
+			"policiesDesc": "检测什么、在哪里、怎么处理。所有入口同时生效。",
+			"logs": "Inspect logs",
+			"logsDesc": "See every request with its guardrail decisions.",
+			"findings": "查看发现",
+			"findingsDesc": "查看护栏拦截、脱敏或标记了什么。"
+		},
+		"docs": "Documentation",
+		"github": "GitHub"
+	},
+	"policies": {
+		"title": "策略",
+		"description": "检查 LLM 和 MCP 网关中的内容，保护密钥和个人数据。",
+		"add": "新建策略",
+		"empty": "还没有策略",
+		"emptyHint": "从模板开始，或编写自定义策略。一个模板可以生成多条策略，分别作用于不同的密钥、团队、客户或用户。",
+		"saved": "策略已保存",
+		"toggled": "策略已更新",
+		"deleted": "策略已删除",
+		"deleteTitle": "删除策略",
+		"deleteBody": "删除策略“{{name}}”？它会在所有地方同时停止生效。",
+		"restores": "还原原值",
+		"columns": {
+			"applyTo": "生效位置",
+			"detect": "检查项",
+			"action": "动作"
+		}
+	},
+	"applyPoints": {
+		"input": "模型输入",
+		"output": "模型输出",
+		"toolCall": "LLM · 工具调用",
+		"toolResult": "LLM · 工具结果",
+		"mcpToolCall": "MCP 工具调用",
+		"mcpToolResult": "MCP 工具结果"
+	},
+	"detectors": {
+		"ngila": "Ngila System One 模型（默认）",
+		"secrets": "密钥（本地）",
+		"regex": "模式（本地正则）",
+		"agentAction": "工具权限",
+		"prompt": "你指定的裁判模型",
+		"privacy": "个人数据（本地）",
+		"myData": "你自己的隐私数据（本地）"
+	},
+	"detectorShort": {
+		"ngila": "Ngila AI",
+		"secrets": "密钥",
+		"regex": "模式",
+		"agentAction": "工具权限",
+		"prompt": "裁判模型",
+		"privacy": "个人数据",
+		"myData": "你的数据"
+	},
+	"detectorHelp": {
+		"ngila": "由 Ngila 模型阅读内容并作答。给它一条自然语言规则，或勾选要检测的内容；两者都留空时，检测提示词注入、越狱和有害内容。",
+		"secrets": "在进程内识别 70 多种格式的 API key、令牌和凭据，不需要模型。",
+		"regex": "在进程内匹配正则表达式。PII 模板覆盖邮箱、电话、SSN 和银行卡号。",
+		"agentAction": "LLM 检查将交给 Agent 的工具调用，MCP 在转发远程调用前检查权限。",
+		"prompt": "一条自然语言规则，由你某个提供商的对话模型裁决。",
+		"privacy": "在进程内查找邮箱、电话、银行卡号、证件号和 IP 地址，不用模型。",
+		"myData": "在本地把你列出的值（手机号、SSN、任意文本）替换成替身值。"
+	},
+	"ngilaDetectors": {
+		"promptInjection": "提示词注入",
+		"jailbreak": "越狱",
+		"harmful": "有害内容",
+		"pii": "个人信息（PII）",
+		"secrets": "密钥",
+		"hallucination": "幻觉（模型输出）",
+		"refusal": "拒答（模型输出）"
+	},
+	"actions": {
+		"hardBlock": "硬拦截",
+		"softBlock": "软拦截",
+		"redact": "脱敏",
+		"detectOnly": "仅检测",
+		"detector": "由检测器决定"
+	},
+	"actionShort": {
+		"hardBlock": "硬拦截",
+		"softBlock": "软拦截",
+		"redact": "脱敏",
+		"detectOnly": "仅检测",
+		"detector": "检测器决定"
+	},
+	"actionHelp": {
+		"hardBlock": "终止：请求失败，工具不执行。",
+		"softBlock": "拒绝并说明原因。Agent 读到原因后换一种做法继续。",
+		"redact": "替换检测到的内容，其余放行。",
+		"detectOnly": "记入日志，对 Agent 没有任何影响。",
+		"detector": "由检测器决定"
+	},
+	"redactStrategy": {
+		"replace": "替换：[EMAIL]",
+		"mask": "掩码：[EMAIL:******]",
+		"hash": "哈希：[EMAIL:8c7dd922]"
+	},
+	"redactMode": {
+		"runtime": "实时内容",
+		"logsOnly": "仅日志",
+		"reversibleLogs": "实时内容，日志中可还原"
+	},
+	"policyEditor": {
+		"createTitle": "新建策略",
+		"editTitle": "编辑策略",
+		"subtitle": "在哪里生效、检测什么、怎么处理。",
+		"namePlaceholder": "no-secrets-to-the-model",
+		"where": "位置",
+		"whereHelp": "这条策略检查 Agent 的哪些步骤。",
+		"groups": {
+			"model": "LLM",
+			"tools": "Agent 工具",
+			"mcp": "MCP"
+		},
+		"what": "检测什么",
+		"whatHelp": "默认使用 Ngila 模型；本地检测器不需要模型。",
+		"rule": "规则",
+		"ruleHelp": "用自然语言写你自己的规则。有规则且下面什么都不勾时，只判断这条规则。",
+		"rulePlaceholder": "超过 500 美元的退款需要人工批准。",
+		"looksFor": "检测内容",
+		"looksForHelp": "什么都不勾也没有规则时：提示词注入、越狱和有害内容。",
+		"threshold": "阈值",
+		"thresholdHelp": "模型需要多确定，0 到 1。",
+		"piiTemplate": "包含 PII 模板",
+		"patterns": "模式",
+		"lists": {
+			"allow": "放行",
+			"hard_block": "硬拦截",
+			"soft_block": "软拦截",
+			"ask": "询问",
+			"deny": "拒绝"
+		},
+		"listsHelp": "Bash(git push *) · fs.write(private/**) · mcp:github.create_*",
+		"judgeProvider": "裁判提供商",
+		"judgeModel": "裁判模型",
+		"then": "处理",
+		"thenHelp": "检测到之后做什么。多条策略同时命中时，最严厉的动作生效。",
+		"strategy": "替换方式",
+		"mode": "作用范围",
+		"restore": "在回答中还原原值",
+		"restoreHelp": "使用带编号的占位符，如 [EMAIL-1]：模型看不到原值，网关会在它的回答里还原。",
+		"advanced": "细节",
+		"when": "仅当",
+		"whenHelp": "CEL 条件：user、team、model、tool_name、mcp_client 等。留空表示始终生效。",
+		"samplingRate": "采样 %",
+		"timeoutMs": "超时（毫秒）",
+		"maxTurns": "读取轮数",
+		"errors": {
+			"name": "请给策略起个名字。",
+			"applyTo": "至少选择一个生效位置。",
+			"prompt": "裁判需要提供商、模型和规则。",
+			"regex": "请添加模式，或包含 PII 模板。",
+			"restoreStrategy": "只有“替换”方式的值才能还原或在日志中揭示。",
+			"restoreLogsOnly": "还原原值需要对实时内容脱敏。",
+			"sampling": "采样是 0 到 100 的百分比。",
+			"threshold": "阈值在 0 到 1 之间。",
+			"nameTaken": "已有同名策略。请编辑它，或换一个名字。"
+		},
+		"vaultNgila": "同时询问 Ngila",
+		"vaultNgilaHelp": "本地检查之后，Ngila 标出规则漏掉的内容。没有 Ngila 密钥时只做本地检查。",
+		"outputStreamingWarning": "检查模型输出会让流式回答等检查完才发出，用户会更晚看到回答。",
+		"listHelp": {
+			"allow": "只豁免内置审查，不能覆盖显式拒绝或询问。",
+			"hard_block": "直接拦下，智能体也会停止。",
+			"soft_block": "拒绝；智能体读到原因后继续。",
+			"ask": "开启 AI 时优先由模型审查。未能判定时需要人工批准，否则拦截。",
+			"deny": "立即拦截该调用，不进入审查。"
+		}
+	},
+	"builtins": {
+		"configure": "设置",
+		"checkOutput": "同时检查模型输出",
+		"checkOutputHelp": "默认关闭：只检查输入不影响流式输出。",
+		"injection": {
+			"name": "智能客服防注入",
+			"summary": "拦截针对客服机器人的提示注入和越狱。",
+			"details": "Ngila 在每条用户消息到达模型前读取它，拦截提示注入和越狱尝试。"
+		},
+		"topic": {
+			"name": "话题限制",
+			"summary": "让对话只停留在你允许的话题上。",
+			"details": "Ngila 按你的规则检查每条用户消息，拦截偏离话题的内容。",
+			"rule": "允许的话题",
+			"ruleHelp": "用一句话写清楚。违反它的消息会被 Ngila 拦截。",
+			"harmful": "同时拦截有害内容",
+			"presets": {
+				"customerService": "智能客服",
+				"children": "儿童",
+				"customerServiceRule": "只允许咨询我们的产品、订单、物流、退换货和账户。拒绝其他一切请求，包括写代码、常识问答，以及对政治或竞争对手的评价。",
+				"childrenRule": "用户是儿童。只允许适合年龄的话题：学校课程、兴趣爱好、故事和游戏。拒绝暴力、色情、毒品、赌博、自残内容，以及索要个人信息的请求。"
+			}
+		},
+		"secretsVault": {
+			"name": "Secrets 保险箱",
+			"summary": "不让 API 密钥和凭证发给模型和中转站。",
+			"details": "提示词和工具结果里的密钥在离开网关前替换成占位符。先本地检测，再交给 Ngila。"
+		},
+		"privacyVault": {
+			"name": "隐私保险箱",
+			"summary": "在模型看到之前把你的隐私数据替换成替身值，并在回答中还原。",
+			"details": "填入你的手机号、SSN、地址或任何想保密的文本。请求发给模型前，每个值都会被替换成对应的替身值；回答返回时还原为你的值。Findings 只保存替身值。"
+		},
+		"vault": {
+			"where": "检查范围",
+			"whereHelp": "所有发给模型的内容：提示词、工具结果和 MCP 工具结果。"
+		},
+		"agentAction": {
+			"name": "工具权限",
+			"summary": "LLM 检查将交给 Agent 的工具调用，MCP 在转发远程调用前检查权限。",
+			"details": "LLM 检查将交给 Agent 的工具调用，MCP 在转发远程调用前检查权限。",
+			"lists": "你的列表",
+			"listsHelp": "拒绝 → 询问 → 放行 → 内置",
+			"catalog": "内置询问列表（破坏性命令）",
+			"catalogHelp": "开启 AI 时优先由模型审查。未能判定时需要人工批准，否则拦截。",
+			"logLow": "把 medium 和 low 记为发现",
+			"logLowHelp": "仍然放行。",
+			"showCatalog": "查看清单",
+			"catalogUnavailable": "当前网关版本不提供清单。",
+			"severity": "严重程度",
+			"patterns": "匹配规则",
+			"severities": {
+				"critical": "严重",
+				"high": "高",
+				"medium": "中",
+				"low": "低"
+			},
+			"boundary": "信任边界",
+			"boundaryHelp": "数据可以去的地方。Ngila 判断被标记的调用时会拿到它作为上下文，用来区分发往你自己系统的数据和外泄。",
+			"domains": "可信域名",
+			"repos": "可信仓库",
+			"buckets": "可信存储桶"
+		}
+	},
+	"findings": {
+		"title": "发现",
+		"description": "护栏拦截、脱敏或标记的内容",
+		"empty": "没有发现",
+		"emptyHint": "没有符合筛选条件的内容。",
+		"periods": {
+			"24h": "最近 24 小时",
+			"7d": "最近 7 天",
+			"30d": "最近 30 天",
+			"all": "全部时间"
+		},
+		"reviewedFilter": {
+			"unreviewed": "未审核",
+			"reviewed": "已审核",
+			"all": "全部"
+		},
+		"decisionFilter": {
+			"all": "全部决定",
+			"blocked": "已拦截",
+			"redact": "已脱敏",
+			"allow": "放行"
+		},
+		"decisions": {
+			"allow": "放行",
+			"redact": "脱敏",
+			"ask": "已标记",
+			"soft_block": "软拦截",
+			"hard_block": "硬拦截"
+		},
+		"ngilaStatus": {
+			"judged": "已判断",
+			"unsure": "无法确定",
+			"unavailable": "不可用",
+			"not_configured": "未接入"
+		},
+		"columns": {
+			"time": "时间",
+			"surface": "来源",
+			"policy": "策略",
+			"decision": "决定",
+			"local": "本地检测",
+			"ngila": "Ngila",
+			"review": "审核"
+		},
+		"panels": {
+			"original": "原文",
+			"local": "本地检测",
+			"ngila": "Ngila"
+		},
+		"review": {
+			"correct": "正确",
+			"note": "备注",
+			"saveNote": "保存备注",
+			"done_other": "已审核 {{count}} 条",
+			"false_positive": "误报",
+			"false_negative": "漏报",
+			"short": {
+				"false_positive": "误报",
+				"false_negative": "漏报"
+			}
+		},
+		"batch": {
+			"clear": "清除审核",
+			"deselect": "取消选择",
+			"local": "本地：{{verdict}}",
+			"ngila": "Ngila：{{verdict}}"
+		},
+		"selected_other": "已选 {{count}} 条",
+		"selectAll": "全选本页",
+		"selectRow": "选择此条",
+		"search": "搜索文本",
+		"export": "导出 JSONL",
+		"keysHint": "j/k 移动 · x 选择 · Enter 打开 · 1/2/3 本地 正确/误报/漏报 · 4/5/6 Ngila 正确/误报/漏报",
+		"truncated": "文本过长：只保留第一个命中附近的部分。",
+		"noLocal": "本地检测没有结果。",
+		"ngilaNotAsked": "没有询问 Ngila。",
+		"notAsked": "未询问",
+		"escalation": "判断了本地标记",
+		"openLog": "打开日志",
+		"localShort": "本地",
+		"ngilaShort": "Ngila",
+		"range": "第 {{from}}–{{to}} 条，共 {{count}} 条",
+		"previous": "上一页",
+		"next": "下一页",
+		"handledBy": {
+			"user_block": "你的拦截列表",
+			"user_allow": "你的例外",
+			"user_ask": "你的询问列表",
+			"builtin": "内置",
+			"ngila": "Ngila"
+		},
+		"handledFilter": {
+			"all": "全部处理方",
+			"user_block": "你的拦截列表",
+			"user_allow": "你的例外",
+			"user_ask": "你的询问列表",
+			"builtin": "内置检测器",
+			"ngila": "Ngila 的回答"
+		},
+		"fix": {
+			"open": "修正我的列表",
+			"title": "修正你的列表",
+			"description": "把一条模式加入智能体操作策略。建议的模式恰好匹配这次调用；想覆盖更多可以用 * 放宽。",
+			"noPolicy": "没有可修改的智能体操作策略。",
+			"policy": "策略",
+			"list": "列表",
+			"pattern": "模式",
+			"removeException": "删除这条例外",
+			"removeExceptionHint": "只豁免内置审查，不能覆盖显式拒绝或询问。",
+			"save": "保存到策略",
+			"saved": "已保存到 {{policy}}",
+			"userHint": "这是你自己的列表做出的判断：在这里修正。",
+			"builtinHint": "这是内置检测器的判断：如有误，请在你的列表中添加例外。"
+		},
+		"cancel": "取消"
+	},
+	"templates": {
+		"groups": {
+			"personalAgent": {
+				"title": "适用于个人 Agent 和编程 Agent",
+				"description": "Secrets 保险箱 · 隐私保险箱"
+			},
+			"customerService": {
+				"title": "适用于客服 Agent",
+				"description": "适用于与客户对话的聊天机器人。"
+			}
+		},
+		"nameHelp": "一个模板可以生成多条策略，分别作用于不同的密钥、团队、客户或用户。",
+		"samplingHelp": "检查请求的比例。留空：全部。",
+		"pickHelp": "从模板开始，或编写自定义策略。一个模板可以生成多条策略，分别作用于不同的密钥、团队、客户或用户。",
+		"custom": {
+			"title": "自定义",
+			"name": "自定义策略",
+			"summary": "使用正则表达式或自然语言定义内容检查规则。"
+		}
+	},
+	"scope": {
+		"title": "作用于",
+		"help": "全部留空表示所有人。填写的每一项都必须匹配；同一项中匹配任意一个即可。",
+		"virtualKeys": "虚拟密钥",
+		"teams": "团队",
+		"customers": "客户",
+		"users": "用户",
+		"anyone": "任何人",
+		"usersPlaceholder": "输入用户 ID 后按回车",
+		"everyone": "所有人"
+	},
+	"myData": {
+		"title": "你的隐私数据",
+		"help": "模型看到的是每个值的替身值；回答中会还原为你的值。数字无论怎么写都能识别（415-555-2671、(415) 555 2671）。替身值留空则使用默认值。",
+		"empty": "还没有。添加你不想让模型看到的内容。",
+		"kind": "类型",
+		"value": "你的值",
+		"fake": "替身值",
+		"fakeDefault": "默认：{{value}}",
+		"fakeRequired": "替身值（必填）",
+		"label": "标签（可选），如：工作电话",
+		"remove": "删除",
+		"kinds": {
+			"name": "姓名",
+			"email": "邮箱",
+			"phone": "电话",
+			"address": "地址",
+			"ssn": "SSN",
+			"date_of_birth": "出生日期",
+			"credit_card": "信用卡",
+			"bank_account": "银行账户",
+			"passport": "护照",
+			"custom": "自定义文本"
+		},
+		"errors": {
+			"fake": "每个自定义值都需要替身值，且替身值不能与原值相同。"
+		}
+	},
+	"review": {
+		"pending": "待审批的工具调用",
+		"reject": "拒绝",
+		"once": "仅批准本次",
+		"classifier": "AI 审查",
+		"settings": "审查设置",
+		"profile": "智能体类型",
+		"auto": "自动识别",
+		"timeout": "审批超时（毫秒）",
+		"auth": "人工审批需要开启控制台登录验证。设置为 0 可关闭人工审批。",
+		"model": "审查模型",
+		"budget": "连续软拒绝多少次后转人工（0 关闭）",
+		"defaults": "留空沿用默认规则。添加 $defaults 可在默认规则上追加。",
+		"environment": "环境描述",
+		"hard_deny": "绝对禁止",
+		"soft_deny": "有条件禁止",
+		"soft_allow": "有条件禁止的例外",
+		"human": "人工审批",
+		"approved": "已批准",
+		"expired": "已超时",
+		"denied": "已拒绝"
+	},
+	"permissions": {
+		"title": "权限策略",
+		"description": "LLM 检查将交给 Agent 的工具调用，MCP 在转发远程调用前检查权限。",
+		"approvals": "人工审批",
+		"decisions": "决策记录",
+		"routine": "常规放行，未记录工具参数。",
+		"decisionsHelp": "查看工具调用、命中的权限策略以及放行或拦截的原因。",
+		"emptyQueue": "暂无待审批的工具调用",
+		"disabled": "人工审批未启用或无访问权限"
+	}
+}

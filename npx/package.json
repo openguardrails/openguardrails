@@ -1,0 +1,27 @@
+{
+  "name": "openguardrails",
+  "version": "0.1.0",
+  "description": "Open-source guardrails for any AI agent",
+  "keywords": ["ai", "gateway", "guardrails", "llm", "mcp", "security", "agents", "openai", "anthropic"],
+  "homepage": "https://openguardrails.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openguardrails/openguardrails.git",
+    "directory": "npx"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "openguardrails": "bin.js"
+  },
+  "files": ["bin.js", "README.md"],
+  "scripts": {
+    "test": "node --test test/bin.test.js"
+  },
+  "type": "module"
+}

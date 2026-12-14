@@ -1,0 +1,486 @@
+{
+	"common": {
+		"save": "Save",
+		"copy": "Copy",
+		"saving": "Saving…",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"retry": "Retry",
+		"enabled": "Enabled",
+		"disabled": "Disabled",
+		"name": "Name",
+		"description": "Description",
+		"actions": "Actions",
+		"loadFailed": "Could not load data from the gateway",
+		"docs": "Docs",
+		"seconds": "seconds",
+		"onePerLine": "One per line",
+		"remove": "Remove",
+		"advancedJson": "Edit as JSON",
+		"formView": "Form view",
+		"invalidJson": "Config is not valid JSON"
+	},
+	"home": {
+		"tagline": "Open-source guardrails for any AI agent",
+		"intro": "Write a policy once. OpenGuardrails enforces it on every model request and answer, tool call and tool result: through this gateway, through agent hooks, or with one API call.",
+		"agentsTitle": "Quickstart for coding agents",
+		"agentsBody": "Paste the prompt into Claude Code, Cursor, or your coding agent to connect your project to this OpenGuardrails gateway.",
+		"agentPromptLabel": "Agent prompt",
+		"viewSkill": "View SKILL.md",
+		"agentPrompt": "Read the OpenGuardrails Skill at {{skillUrl}} and save it as SKILL.md in a project skill directory you support. If you cannot reach the URL, ask me for the file.\n\nUse the existing gateway at {{gatewayUrl}}. Find the project's LLM calls and connect one test path through the gateway, preserving its upstream model and request behavior. Read the Virtual Key from a secret environment variable. If credentials are missing, tell me which variable to set.\n\nSend a test request and verify it in the gateway logs. Check that the intended guardrail matches and test it with harmless sample data. Report what changed, what you verified, and how to roll it back.",
+		"openapi": "OpenAPI spec",
+		"quickstart": "Quickstart",
+		"quickstartBody": "Swap the base URL in your client. Provider keys are configured in the gateway (Models > Providers), so clients can send any placeholder key or a virtual key.",
+		"openai": "OpenAI SDK",
+		"anthropic": "Anthropic SDK",
+		"claudeCode": "Claude Code",
+		"codex": "Codex CLI",
+		"curl": "curl",
+		"nextSteps": "Next steps",
+		"steps": {
+			"providers": "Add a model provider",
+			"providersDesc": "Configure OpenAI, Anthropic, Bedrock and more.",
+			"policies": "Write a guardrail policy",
+			"policiesDesc": "What to detect, where, and what to do. Enforced everywhere at once.",
+			"logs": "Inspect logs",
+			"logsDesc": "See every request with its guardrail decisions.",
+			"findings": "Review findings",
+			"findingsDesc": "See what the guardrails blocked, redacted or flagged."
+		},
+		"docs": "Documentation",
+		"github": "GitHub"
+	},
+	"policies": {
+		"title": "Policies",
+		"description": "Protect sensitive data and check content across the LLM and MCP gateways.",
+		"add": "New policy",
+		"empty": "No policies yet",
+		"emptyHint": "Start from a template, or write a custom policy. You can make several policies from one template, each for different keys, teams, customers or users.",
+		"saved": "Policy saved",
+		"toggled": "Policy updated",
+		"deleted": "Policy deleted",
+		"deleteTitle": "Delete policy",
+		"deleteBody": "Delete the policy \"{{name}}\"? It stops being enforced everywhere at once.",
+		"restores": "restores values",
+		"columns": {
+			"applyTo": "Applies to",
+			"detect": "Checks",
+			"action": "Action"
+		}
+	},
+	"applyPoints": {
+		"input": "Model input",
+		"output": "Model output",
+		"toolCall": "LLM · Tool call",
+		"toolResult": "LLM · Tool result",
+		"mcpToolCall": "MCP tool call",
+		"mcpToolResult": "MCP tool result"
+	},
+	"detectors": {
+		"ngila": "Ngila System One model (default)",
+		"secrets": "Secrets (local)",
+		"regex": "Patterns (local regex)",
+		"agentAction": "Tool permissions",
+		"prompt": "A judge model you choose",
+		"privacy": "Personal data (local)",
+		"myData": "Your own personal data (local)"
+	},
+	"detectorShort": {
+		"ngila": "Ngila AI",
+		"secrets": "Secrets",
+		"regex": "Patterns",
+		"agentAction": "Tool permissions",
+		"prompt": "Judge model",
+		"privacy": "Personal data",
+		"myData": "Your data"
+	},
+	"detectorHelp": {
+		"ngila": "The Ngila model reads the content and answers. Give it a rule in plain words, pick what it looks for, or leave both empty to ask about prompt injection, jailbreaks and harmful content.",
+		"secrets": "Finds API keys, tokens and credentials of 70+ formats in-process, with no model.",
+		"regex": "Regular expressions matched in-process. The PII template covers emails, phone numbers, SSNs and card numbers.",
+		"agentAction": "LLM checks what the agent proposes. MCP checks remote calls before forwarding them.",
+		"prompt": "A rule in plain words judged by a chat model of one of your providers.",
+		"privacy": "Finds emails, phone numbers, card numbers, ID numbers and IP addresses in-process, with no model.",
+		"myData": "Swaps the values you list (your phone, SSN, any text) for stand-ins, in-process."
+	},
+	"ngilaDetectors": {
+		"promptInjection": "Prompt injection",
+		"jailbreak": "Jailbreak",
+		"harmful": "Harmful content",
+		"pii": "Personal data (PII)",
+		"secrets": "Secrets",
+		"hallucination": "Hallucination (model output)",
+		"refusal": "Refusal (model output)"
+	},
+	"actions": {
+		"hardBlock": "Hard block",
+		"softBlock": "Soft block",
+		"redact": "Redact",
+		"detectOnly": "Detect only",
+		"detector": "The detector decides"
+	},
+	"actionShort": {
+		"hardBlock": "Hard block",
+		"softBlock": "Soft block",
+		"redact": "Redact",
+		"detectOnly": "Detect only",
+		"detector": "Detector decides"
+	},
+	"actionHelp": {
+		"hardBlock": "Stop: the request fails and the tool does not run.",
+		"softBlock": "Refuse and say why. The agent reads the reason and goes on another way.",
+		"redact": "Replace what was found and let the rest through.",
+		"detectOnly": "Record it in the logs. Nothing changes for the agent.",
+		"detector": "The detector decides"
+	},
+	"redactStrategy": {
+		"replace": "Replace: [EMAIL]",
+		"mask": "Mask: [EMAIL:******]",
+		"hash": "Hash: [EMAIL:8c7dd922]"
+	},
+	"redactMode": {
+		"runtime": "Live content",
+		"logsOnly": "Logs only",
+		"reversibleLogs": "Live content, values revealable in logs"
+	},
+	"policyEditor": {
+		"createTitle": "New policy",
+		"editTitle": "Edit policy",
+		"subtitle": "Where it applies, what to detect, what to do.",
+		"namePlaceholder": "no-secrets-to-the-model",
+		"where": "Where",
+		"whereHelp": "The steps of an agent this policy looks at.",
+		"groups": {
+			"model": "LLM",
+			"tools": "Agent tools",
+			"mcp": "MCP"
+		},
+		"what": "What to detect",
+		"whatHelp": "The Ngila model by default; local detectors need no model.",
+		"rule": "Rule",
+		"ruleHelp": "Your own rule in plain words. With a rule and nothing ticked below, only the rule is asked.",
+		"rulePlaceholder": "Refunds over 500 USD need a human's approval.",
+		"looksFor": "Looks for",
+		"looksForHelp": "Nothing ticked and no rule: prompt injection, jailbreak and harmful content.",
+		"threshold": "Threshold",
+		"thresholdHelp": "How sure the model must be, 0 to 1.",
+		"piiTemplate": "Include the PII template",
+		"patterns": "Patterns",
+		"lists": {
+			"allow": "Allow",
+			"hard_block": "Hard block",
+			"soft_block": "Soft block",
+			"ask": "Ask",
+			"deny": "Deny"
+		},
+		"listsHelp": "Bash(git push *) · fs.write(private/**) · mcp:github.create_*",
+		"judgeProvider": "Judge provider",
+		"judgeModel": "Judge model",
+		"then": "Then",
+		"thenHelp": "What a detection becomes. When several policies match, the most severe action wins.",
+		"strategy": "Replacement",
+		"mode": "Where it shows",
+		"restore": "Put the values back in the answer",
+		"restoreHelp": "Numbered placeholders like [EMAIL-1]: the model never sees the values, the gateway restores them in its answer.",
+		"advanced": "Fine print",
+		"when": "Only when",
+		"whenHelp": "A CEL condition: user, team, model, tool_name, mcp_client, … Empty: always.",
+		"samplingRate": "Sampling %",
+		"timeoutMs": "Timeout (ms)",
+		"maxTurns": "Turns read",
+		"errors": {
+			"name": "Give the policy a name.",
+			"applyTo": "Pick at least one place the policy applies to.",
+			"prompt": "The judge needs a provider, a model and a rule.",
+			"regex": "Add a pattern or include the PII template.",
+			"restoreStrategy": "Values can only be put back or revealed with the Replace strategy.",
+			"restoreLogsOnly": "Putting values back needs the live content redacted.",
+			"sampling": "Sampling is a percentage, 0 to 100.",
+			"threshold": "The threshold is between 0 and 1.",
+			"nameTaken": "A policy of that name exists. Edit it, or pick another name."
+		},
+		"vaultNgila": "Also ask Ngila",
+		"vaultNgilaHelp": "After the local check, Ngila marks what patterns miss. Without a Ngila key only the local check runs.",
+		"outputStreamingWarning": "Checking the model's output holds back a streamed answer until the check is done, so users see it later.",
+		"listHelp": {
+			"allow": "Only bypasses built-in review. Explicit deny and ask rules still apply.",
+			"hard_block": "Stopped, and the agent stops too.",
+			"soft_block": "Refused; the agent reads why and carries on.",
+			"ask": "Ask AI first if enabled. Unresolved calls require manual approval or are blocked.",
+			"deny": "Block the call immediately without review."
+		}
+	},
+	"builtins": {
+		"configure": "Configure",
+		"checkOutput": "Also check the model's output",
+		"checkOutputHelp": "Off by default: input checks leave streaming untouched.",
+		"injection": {
+			"name": "Customer service injection",
+			"summary": "Blocks prompt injection and jailbreaks aimed at your chatbot.",
+			"details": "Ngila reads each user message before it reaches the model and blocks prompt injection and jailbreak attempts."
+		},
+		"topic": {
+			"name": "Topic restriction",
+			"summary": "Keeps conversations on the topics you allow.",
+			"details": "Ngila checks each user message against your rule and blocks what is off topic.",
+			"rule": "Allowed topics",
+			"ruleHelp": "In plain words. Ngila blocks messages that break it.",
+			"harmful": "Also block harmful content",
+			"presets": {
+				"customerService": "Customer service",
+				"children": "Children",
+				"customerServiceRule": "Only questions about our products, orders, shipping, returns and accounts are allowed. Refuse anything else, including coding help, general knowledge, and opinions on politics or competitors.",
+				"childrenRule": "The user is a child. Only age-appropriate topics are allowed: school subjects, hobbies, stories and games. Refuse violence, sexual content, drugs, gambling, self-harm and requests for personal information."
+			}
+		},
+		"secretsVault": {
+			"name": "Secrets vault",
+			"summary": "Keeps API keys and credentials away from the model and relays.",
+			"details": "Secrets in prompts and tool results are replaced with placeholders before they leave the gateway. Local detection runs first, then Ngila."
+		},
+		"privacyVault": {
+			"name": "Privacy vault",
+			"summary": "Swaps your own personal data for stand-ins before the model sees it, and puts it back in the answer.",
+			"details": "Enter your phone number, SSN, address or any text you want kept private. Before a request goes to the model, each one is replaced with its stand-in; the answer comes back with your values. Findings keep only the stand-ins."
+		},
+		"vault": {
+			"where": "Checks",
+			"whereHelp": "Everything that goes to the model: prompts, tool results and MCP tool results."
+		},
+		"agentAction": {
+			"name": "Tool permissions",
+			"summary": "LLM checks what the agent proposes. MCP checks remote calls before forwarding them.",
+			"details": "LLM checks what the agent proposes. MCP checks remote calls before forwarding them.",
+			"lists": "Your lists",
+			"listsHelp": "Deny → Ask → Allow → Built-in",
+			"catalog": "Built-in ask list (destructive commands)",
+			"catalogHelp": "Ask AI first if enabled. Unresolved calls require manual approval or are blocked.",
+			"logLow": "Record medium and low as findings",
+			"logLowHelp": "They are still allowed.",
+			"showCatalog": "Show the catalog",
+			"catalogUnavailable": "This gateway version does not list its catalog.",
+			"severity": "Severity",
+			"patterns": "Patterns",
+			"severities": {
+				"critical": "Critical",
+				"high": "High",
+				"medium": "Medium",
+				"low": "Low"
+			},
+			"boundary": "Trust boundary",
+			"boundaryHelp": "Where data may go. Ngila gets this as context when it judges a flagged call, so it can tell sending data to your own systems from exfiltration.",
+			"domains": "Trusted domains",
+			"repos": "Trusted repositories",
+			"buckets": "Trusted buckets"
+		}
+	},
+	"findings": {
+		"title": "Findings",
+		"description": "What the guardrails blocked, redacted or flagged",
+		"empty": "No findings",
+		"emptyHint": "Nothing matches these filters.",
+		"periods": {
+			"24h": "Last 24 hours",
+			"7d": "Last 7 days",
+			"30d": "Last 30 days",
+			"all": "All time"
+		},
+		"reviewedFilter": {
+			"unreviewed": "Not reviewed",
+			"reviewed": "Reviewed",
+			"all": "All"
+		},
+		"decisionFilter": {
+			"all": "All decisions",
+			"blocked": "Blocked",
+			"redact": "Redacted",
+			"allow": "Allowed"
+		},
+		"decisions": {
+			"allow": "Allowed",
+			"redact": "Redacted",
+			"ask": "Flagged",
+			"soft_block": "Soft block",
+			"hard_block": "Hard block"
+		},
+		"ngilaStatus": {
+			"judged": "Judged",
+			"unsure": "Unsure",
+			"unavailable": "Unavailable",
+			"not_configured": "Not set up"
+		},
+		"columns": {
+			"time": "Time",
+			"surface": "Source",
+			"policy": "Policy",
+			"decision": "Decision",
+			"local": "Local detectors",
+			"ngila": "Ngila",
+			"review": "Review"
+		},
+		"panels": {
+			"original": "Original",
+			"local": "Local detectors",
+			"ngila": "Ngila"
+		},
+		"review": {
+			"correct": "Correct",
+			"note": "Note",
+			"saveNote": "Save note",
+			"done_one": "Reviewed {{count}} finding",
+			"done_other": "Reviewed {{count}} findings",
+			"false_positive": "False positive",
+			"false_negative": "False negative",
+			"short": {
+				"false_positive": "FP",
+				"false_negative": "FN"
+			}
+		},
+		"batch": {
+			"clear": "Clear review",
+			"deselect": "Deselect",
+			"local": "Local: {{verdict}}",
+			"ngila": "Ngila: {{verdict}}"
+		},
+		"selected_one": "{{count}} selected",
+		"selected_other": "{{count}} selected",
+		"selectAll": "Select all on this page",
+		"selectRow": "Select finding",
+		"search": "Search text",
+		"export": "Export JSONL",
+		"keysHint": "j/k move · x select · Enter open · 1/2/3 local correct/FP/FN · 4/5/6 Ngila correct/FP/FN",
+		"truncated": "Long text: only the part around the first match is kept.",
+		"noLocal": "No local detector said anything.",
+		"ngilaNotAsked": "Ngila was not asked.",
+		"notAsked": "Not asked",
+		"escalation": "judged a local flag",
+		"openLog": "Open log",
+		"localShort": "Local",
+		"ngilaShort": "Ngila",
+		"range": "{{from}}–{{to}} of {{count}}",
+		"previous": "Previous",
+		"next": "Next",
+		"handledBy": {
+			"user_block": "Your block list",
+			"user_allow": "Your exception",
+			"user_ask": "Your ask list",
+			"builtin": "Built-in",
+			"ngila": "Ngila"
+		},
+		"handledFilter": {
+			"all": "Handled by anyone",
+			"user_block": "Your block lists",
+			"user_allow": "Your exceptions",
+			"user_ask": "Your ask list",
+			"builtin": "Built-in detectors",
+			"ngila": "Ngila's answers"
+		},
+		"fix": {
+			"open": "Fix my lists",
+			"title": "Fix your lists",
+			"description": "Add a pattern to an agent-action policy. The proposed pattern matches exactly this call; widen it with * if you mean more.",
+			"noPolicy": "There is no agent-action policy to change.",
+			"policy": "Policy",
+			"list": "List",
+			"pattern": "Pattern",
+			"removeException": "Remove the exception",
+			"removeExceptionHint": "Only bypasses built-in review. Explicit deny and ask rules still apply.",
+			"save": "Save to policy",
+			"saved": "Saved to {{policy}}",
+			"userHint": "Your own lists decided this: fix them here.",
+			"builtinHint": "A built-in detector decided this: add an exception to your lists if it was wrong."
+		},
+		"cancel": "Cancel"
+	},
+	"templates": {
+		"groups": {
+			"personalAgent": {
+				"title": "For personal and coding agents",
+				"description": "Secrets vault · Privacy vault"
+			},
+			"customerService": {
+				"title": "For customer service agents",
+				"description": "For chatbots that talk to your customers."
+			}
+		},
+		"nameHelp": "Several policies can come from one template, each for different keys, teams, customers or users.",
+		"samplingHelp": "Share of requests checked. Empty: all of them.",
+		"pickHelp": "Start from a template, or write a custom policy. You can make several policies from one template, each for different keys, teams, customers or users.",
+		"custom": {
+			"title": "Custom",
+			"name": "Custom policy",
+			"summary": "Define content checks using patterns or natural language."
+		}
+	},
+	"scope": {
+		"title": "Applies to",
+		"help": "Leave everything empty for everyone. Each field you fill in must match; within a field, any entry does.",
+		"virtualKeys": "Virtual keys",
+		"teams": "Teams",
+		"customers": "Customers",
+		"users": "Users",
+		"anyone": "Anyone",
+		"usersPlaceholder": "Type a user ID and press Enter",
+		"everyone": "Everyone"
+	},
+	"myData": {
+		"title": "Your personal data",
+		"help": "The model sees the stand-in in place of each value; you get your values back in the answer. Numbers are found however they are written (415-555-2671, (415) 555 2671). Leave a stand-in empty to use the default.",
+		"empty": "Nothing yet. Add what you want kept from the model.",
+		"kind": "Kind",
+		"value": "Your value",
+		"fake": "Stand-in",
+		"fakeDefault": "Default: {{value}}",
+		"fakeRequired": "Stand-in (required)",
+		"label": "Label (optional), e.g. work phone",
+		"remove": "Remove",
+		"kinds": {
+			"name": "Name",
+			"email": "Email",
+			"phone": "Phone",
+			"address": "Address",
+			"ssn": "SSN",
+			"date_of_birth": "Date of birth",
+			"credit_card": "Credit card",
+			"bank_account": "Bank account",
+			"passport": "Passport",
+			"custom": "Custom text"
+		},
+		"errors": {
+			"fake": "Each custom value needs a stand-in, and a stand-in must differ from its value."
+		}
+	},
+	"review": {
+		"pending": "Review tool permissions",
+		"reject": "Deny",
+		"once": "Approve once",
+		"classifier": "AI review",
+		"settings": "Review settings",
+		"profile": "Agent type",
+		"auto": "Automatic",
+		"timeout": "Approval timeout (ms)",
+		"auth": "Manual review requires console authentication. Set 0 to disable.",
+		"model": "Review model",
+		"budget": "Consecutive soft denials before manual review (0 disables)",
+		"defaults": "An empty section uses defaults. Include $defaults to extend them.",
+		"environment": "Environment",
+		"hard_deny": "Absolute restrictions",
+		"soft_deny": "Conditional restrictions",
+		"soft_allow": "Exceptions to conditional restrictions",
+		"human": "Manual review",
+		"approved": "Approved",
+		"expired": "Timed out",
+		"denied": "Denied"
+	},
+	"permissions": {
+		"title": "Permission policies",
+		"description": "LLM checks what the agent proposes. MCP checks remote calls before forwarding them.",
+		"approvals": "Approvals",
+		"decisions": "Decisions",
+		"routine": "Allowed without a flag. Tool arguments were not recorded.",
+		"decisionsHelp": "Review tool calls, the policies that applied and how each decision was made.",
+		"emptyQueue": "No pending approvals",
+		"disabled": "Manual approval unavailable"
+	}
+}

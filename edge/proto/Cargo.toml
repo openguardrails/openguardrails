@@ -1,0 +1,11 @@
+[package]
+name = "ogr-edge-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Wire types shared by the edge agent and the gateway's edge control plane"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

@@ -1,0 +1,5 @@
+OpenGuardrails gateway: {{ include "ogr.fullname" . }}:{{ .Values.service.port }}
+
+  kubectl port-forward svc/{{ include "ogr.fullname" . }} 8080:{{ .Values.service.port }}
+  curl http://localhost:8080/health
+  ogr init --url http://localhost:8080 --guardrails recommended

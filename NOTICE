@@ -1,0 +1,9 @@
+OpenGuardrails
+Copyright 2025-2026 The OpenGuardrails Authors
+
+This product includes software derived from Bifrost
+(https://github.com/maximhq/bifrost), Copyright Maxim AI, Inc., Apache License 2.0.
+
+This product includes software derived from vLLM Semantic Router
+(https://github.com/vllm-project/semantic-router),
+Copyright 2025 vLLM Semantic Router Contributors, Apache License 2.0.

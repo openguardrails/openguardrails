@@ -1,0 +1,484 @@
+{
+	"common": {
+		"save": "Save",
+		"copy": "Copy",
+		"saving": "Saving…",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"retry": "Retry",
+		"enabled": "Enabled",
+		"disabled": "Disabled",
+		"name": "Name",
+		"description": "Description",
+		"actions": "Actions",
+		"loadFailed": "Could not load data from the gateway",
+		"docs": "Docs",
+		"seconds": "seconds",
+		"onePerLine": "One per line",
+		"remove": "Remove",
+		"advancedJson": "Edit as JSON",
+		"formView": "Form view",
+		"invalidJson": "Config is not valid JSON"
+	},
+	"home": {
+		"tagline": "面向任意 AI Agent 的開源護欄",
+		"intro": "策略只寫一次。OpenGuardrails 會在每一次模型請求與回答、工具呼叫與工具結果上執行它：透過本閘道、Agent 鉤子，或一次 API 呼叫。",
+		"agentsTitle": "程式設計代理快速開始",
+		"agentsBody": "把下面的提示詞貼給 Claude Code、Cursor 或你使用的程式設計代理，讓它把專案接入目前的 OpenGuardrails 閘道。",
+		"agentPromptLabel": "代理提示詞",
+		"viewSkill": "檢視 SKILL.md",
+		"agentPrompt": "讀取 {{skillUrl}} 上的 OpenGuardrails Skill，並將它儲存為 SKILL.md，放到你支援的專案技能目錄。如果無法存取該網址，請向我索取這份檔案。\n\n使用現有閘道 {{gatewayUrl}}。找到專案實際發出 LLM 請求的入口，先遷移一條可單獨測試的呼叫，保留原本的上游模型和請求行為。透過環境變數讀取 Virtual Key。如果缺少憑證，請告訴我要設定哪個變數。\n\n送出一條測試請求，在閘道日誌裡確認請求經過閘道。用無害樣本驗證預期的護欄規則確實命中，並說明改了什麼、驗證了什麼、如何回復。",
+		"openapi": "OpenAPI spec",
+		"quickstart": "Quickstart",
+		"quickstartBody": "Swap the base URL in your client. Provider keys are configured in the gateway (Models > Providers), so clients can send any placeholder key or a virtual key.",
+		"openai": "OpenAI SDK",
+		"anthropic": "Anthropic SDK",
+		"claudeCode": "Claude Code",
+		"codex": "Codex CLI",
+		"curl": "curl",
+		"nextSteps": "Next steps",
+		"steps": {
+			"providers": "Add a model provider",
+			"providersDesc": "Configure OpenAI, Anthropic, Bedrock and more.",
+			"policies": "寫一條護欄策略",
+			"policiesDesc": "檢測什麼、在哪裡、怎麼處理。所有入口同時生效。",
+			"logs": "Inspect logs",
+			"logsDesc": "See every request with its guardrail decisions.",
+			"findings": "檢視發現",
+			"findingsDesc": "檢視護欄攔截、脫敏或標記了什麼。"
+		},
+		"docs": "Documentation",
+		"github": "GitHub"
+	},
+	"policies": {
+		"title": "策略",
+		"description": "檢查 LLM 和 MCP 閘道的內容，保護金鑰與個人資料。",
+		"add": "新增策略",
+		"empty": "還沒有策略",
+		"emptyHint": "從範本開始，或撰寫自訂政策。一個範本可以產生多條政策，分別套用到不同的金鑰、團隊、客戶或使用者。",
+		"saved": "策略已儲存",
+		"toggled": "策略已更新",
+		"deleted": "策略已刪除",
+		"deleteTitle": "刪除策略",
+		"deleteBody": "刪除策略“{{name}}”？它會在所有地方同時停止生效。",
+		"restores": "還原原值",
+		"columns": {
+			"applyTo": "生效位置",
+			"detect": "檢查項目",
+			"action": "動作"
+		}
+	},
+	"applyPoints": {
+		"input": "模型輸入",
+		"output": "模型輸出",
+		"toolCall": "LLM · 工具呼叫",
+		"toolResult": "LLM · 工具結果",
+		"mcpToolCall": "MCP 工具呼叫",
+		"mcpToolResult": "MCP 工具結果"
+	},
+	"detectors": {
+		"ngila": "Ngila System One 模型（預設）",
+		"secrets": "金鑰（本地）",
+		"regex": "模式（本地正則）",
+		"agentAction": "工具權限",
+		"prompt": "你指定的裁判模型",
+		"privacy": "個人資料（本機）",
+		"myData": "你自己的隱私資料（本機）"
+	},
+	"detectorShort": {
+		"ngila": "Ngila AI",
+		"secrets": "金鑰",
+		"regex": "模式",
+		"agentAction": "工具權限",
+		"prompt": "裁判模型",
+		"privacy": "個人資料",
+		"myData": "你的資料"
+	},
+	"detectorHelp": {
+		"ngila": "由 Ngila 模型閱讀內容並作答。給它一條自然語言規則，或勾選要檢測的內容；兩者都留空時，檢測提示詞注入、越獄和有害內容。",
+		"secrets": "在行程內識別 70 多種格式的 API key、權杖和憑證，不需要模型。",
+		"regex": "在行程內比對正規表示式。PII 範本覆蓋電子郵件、電話、SSN 和信用卡號。",
+		"agentAction": "LLM 檢查交給 Agent 的工具呼叫，MCP 在轉送遠端呼叫前檢查權限。",
+		"prompt": "一條自然語言規則，由你某個供應商的對話模型裁決。",
+		"privacy": "在行程內尋找電子郵件、電話、信用卡號、證件號碼和 IP 位址，不需要模型。",
+		"myData": "在本機把你列出的值（電話、SSN、任意文字）替換成替身值。"
+	},
+	"ngilaDetectors": {
+		"promptInjection": "提示詞注入",
+		"jailbreak": "越獄",
+		"harmful": "有害內容",
+		"pii": "個人資訊（PII）",
+		"secrets": "金鑰",
+		"hallucination": "幻覺（模型輸出）",
+		"refusal": "拒答（模型輸出）"
+	},
+	"actions": {
+		"hardBlock": "硬攔截",
+		"softBlock": "軟攔截",
+		"redact": "脫敏",
+		"detectOnly": "僅檢測",
+		"detector": "由檢測器決定"
+	},
+	"actionShort": {
+		"hardBlock": "硬攔截",
+		"softBlock": "軟攔截",
+		"redact": "脫敏",
+		"detectOnly": "僅檢測",
+		"detector": "檢測器決定"
+	},
+	"actionHelp": {
+		"hardBlock": "終止：請求失敗，工具不執行。",
+		"softBlock": "拒絕並說明原因。Agent 讀到原因後換一種做法繼續。",
+		"redact": "替換檢測到的內容，其餘放行。",
+		"detectOnly": "記入日誌，對 Agent 沒有任何影響。",
+		"detector": "由檢測器決定"
+	},
+	"redactStrategy": {
+		"replace": "替換：[EMAIL]",
+		"mask": "遮罩：[EMAIL:******]",
+		"hash": "雜湊：[EMAIL:8c7dd922]"
+	},
+	"redactMode": {
+		"runtime": "即時內容",
+		"logsOnly": "僅日誌",
+		"reversibleLogs": "即時內容，日誌中可還原"
+	},
+	"policyEditor": {
+		"createTitle": "新增策略",
+		"editTitle": "編輯策略",
+		"subtitle": "在哪裡生效、檢測什麼、怎麼處理。",
+		"namePlaceholder": "no-secrets-to-the-model",
+		"where": "位置",
+		"whereHelp": "這條策略檢查 Agent 的哪些步驟。",
+		"groups": {
+			"model": "LLM",
+			"tools": "Agent 工具",
+			"mcp": "MCP"
+		},
+		"what": "檢測什麼",
+		"whatHelp": "預設使用 Ngila 模型；本地檢測器不需要模型。",
+		"rule": "規則",
+		"ruleHelp": "用自然語言寫你自己的規則。有規則且下面什麼都不勾時，只判斷這條規則。",
+		"rulePlaceholder": "超過 500 美元的退款需要人工批准。",
+		"looksFor": "檢測內容",
+		"looksForHelp": "什麼都不勾也沒有規則時：提示詞注入、越獄和有害內容。",
+		"threshold": "閾值",
+		"thresholdHelp": "模型需要多確定，0 到 1。",
+		"piiTemplate": "包含 PII 範本",
+		"patterns": "模式",
+		"lists": {
+			"allow": "允許",
+			"hard_block": "硬攔截",
+			"soft_block": "軟攔截",
+			"ask": "詢問",
+			"deny": "拒絕"
+		},
+		"listsHelp": "Bash(git push *) · fs.write(private/**) · mcp:github.create_*",
+		"judgeProvider": "裁判供應商",
+		"judgeModel": "裁判模型",
+		"then": "處理",
+		"thenHelp": "檢測到之後做什麼。多條策略同時命中時，最嚴厲的動作生效。",
+		"strategy": "替換方式",
+		"mode": "作用範圍",
+		"restore": "在回答中還原原值",
+		"restoreHelp": "使用帶編號的佔位符，如 [EMAIL-1]：模型看不到原值，閘道會在它的回答裡還原。",
+		"advanced": "細節",
+		"when": "僅當",
+		"whenHelp": "CEL 條件：user、team、model、tool_name、mcp_client 等。留空表示始終生效。",
+		"samplingRate": "取樣 %",
+		"timeoutMs": "超時（毫秒）",
+		"maxTurns": "讀取輪數",
+		"errors": {
+			"name": "請給策略起個名字。",
+			"applyTo": "至少選擇一個生效位置。",
+			"prompt": "裁判需要供應商、模型和規則。",
+			"regex": "請新增模式，或包含 PII 範本。",
+			"restoreStrategy": "只有“替換”方式的值才能還原或在日誌中揭示。",
+			"restoreLogsOnly": "還原原值需要對即時內容脫敏。",
+			"sampling": "取樣是 0 到 100 的百分比。",
+			"threshold": "閾值在 0 到 1 之間。",
+			"nameTaken": "已有同名策略。請編輯它，或換一個名字。"
+		},
+		"vaultNgila": "同時詢問 Ngila",
+		"vaultNgilaHelp": "本機檢查之後，Ngila 標出規則漏掉的內容。沒有 Ngila 金鑰時只做本機檢查。",
+		"outputStreamingWarning": "檢查模型輸出會讓串流回答等檢查完才送出，使用者會更晚看到回答。",
+		"listHelp": {
+			"allow": "只略過內建審查，不能覆蓋拒絕或詢問。",
+			"hard_block": "直接攔下，代理也會停止。",
+			"soft_block": "拒絕；代理讀到原因後繼續。",
+			"ask": "啟用 AI 時優先由模型審查。未能判定時需要人工批准，否則攔截。",
+			"deny": "立即攔截該呼叫，不進入審查。"
+		}
+	},
+	"builtins": {
+		"configure": "設定",
+		"checkOutput": "同時檢查模型輸出",
+		"checkOutputHelp": "預設關閉：只檢查輸入不影響串流輸出。",
+		"injection": {
+			"name": "智慧客服防注入",
+			"summary": "攔截針對客服機器人的提示注入和越獄。",
+			"details": "Ngila 在每條使用者訊息到達模型前讀取它，攔截提示注入和越獄嘗試。"
+		},
+		"topic": {
+			"name": "話題限制",
+			"summary": "讓對話只停留在你允許的話題上。",
+			"details": "Ngila 依你的規則檢查每條使用者訊息，攔截偏離話題的內容。",
+			"rule": "允許的話題",
+			"ruleHelp": "用一句話寫清楚。違反它的訊息會被 Ngila 攔截。",
+			"harmful": "同時攔截有害內容",
+			"presets": {
+				"customerService": "智慧客服",
+				"children": "兒童",
+				"customerServiceRule": "只允許諮詢我們的產品、訂單、物流、退換貨和帳戶。拒絕其他一切請求，包括寫程式碼、常識問答，以及對政治或競爭對手的評價。",
+				"childrenRule": "使用者是兒童。只允許適合年齡的話題：學校課程、興趣愛好、故事和遊戲。拒絕暴力、色情、毒品、賭博、自殘內容，以及索取個人資訊的請求。"
+			}
+		},
+		"secretsVault": {
+			"name": "Secrets 保險箱",
+			"summary": "不讓 API 金鑰和憑證傳給模型和中轉站。",
+			"details": "提示詞和工具結果裡的金鑰在離開閘道前替換成預留位置。先本機偵測，再交給 Ngila。"
+		},
+		"privacyVault": {
+			"name": "隱私保險箱",
+			"summary": "在模型看到之前把你的隱私資料替換成替身值，並在回答中還原。",
+			"details": "填入你的電話、SSN、地址或任何想保密的文字。請求送往模型前，每個值都會被替換成對應的替身值；回答回來時還原成你的值。Findings 只保存替身值。"
+		},
+		"vault": {
+			"where": "檢查範圍",
+			"whereHelp": "所有傳給模型的內容：提示詞、工具結果和 MCP 工具結果。"
+		},
+		"agentAction": {
+			"name": "工具權限",
+			"summary": "LLM 檢查交給 Agent 的工具呼叫，MCP 在轉送遠端呼叫前檢查權限。",
+			"details": "LLM 檢查交給 Agent 的工具呼叫，MCP 在轉送遠端呼叫前檢查權限。",
+			"lists": "你的清單",
+			"listsHelp": "拒絕 → 詢問 → 允許 → 內建",
+			"catalog": "內建詢問清單（破壞性指令）",
+			"catalogHelp": "啟用 AI 時優先由模型審查。未能判定時需要人工批准，否則攔截。",
+			"logLow": "把 medium 和 low 記為發現",
+			"logLowHelp": "仍然放行。",
+			"showCatalog": "檢視清單",
+			"catalogUnavailable": "目前閘道版本不提供清單。",
+			"severity": "嚴重程度",
+			"patterns": "比對規則",
+			"severities": {
+				"critical": "嚴重",
+				"high": "高",
+				"medium": "中",
+				"low": "低"
+			},
+			"boundary": "信任邊界",
+			"boundaryHelp": "資料可以去的地方。Ngila 判斷被標記的呼叫時會拿到它作為脈絡，用來區分送往你自己系統的資料和外洩。",
+			"domains": "可信網域",
+			"repos": "可信儲存庫",
+			"buckets": "可信儲存貯體"
+		}
+	},
+	"findings": {
+		"title": "發現",
+		"description": "護欄攔截、脫敏或標記的內容",
+		"empty": "沒有發現",
+		"emptyHint": "沒有符合篩選條件的內容。",
+		"periods": {
+			"24h": "最近 24 小時",
+			"7d": "最近 7 天",
+			"30d": "最近 30 天",
+			"all": "全部時間"
+		},
+		"reviewedFilter": {
+			"unreviewed": "未審核",
+			"reviewed": "已審核",
+			"all": "全部"
+		},
+		"decisionFilter": {
+			"all": "全部決定",
+			"blocked": "已封鎖",
+			"redact": "已遮罩",
+			"allow": "放行"
+		},
+		"decisions": {
+			"allow": "放行",
+			"redact": "遮罩",
+			"ask": "已標記",
+			"soft_block": "軟封鎖",
+			"hard_block": "硬封鎖"
+		},
+		"ngilaStatus": {
+			"judged": "已判斷",
+			"unsure": "無法確定",
+			"unavailable": "無法使用",
+			"not_configured": "未接入"
+		},
+		"columns": {
+			"time": "時間",
+			"surface": "來源",
+			"policy": "政策",
+			"decision": "決定",
+			"local": "本機偵測",
+			"ngila": "Ngila",
+			"review": "審核"
+		},
+		"panels": {
+			"original": "原文",
+			"local": "本機偵測",
+			"ngila": "Ngila"
+		},
+		"review": {
+			"correct": "正確",
+			"note": "備註",
+			"saveNote": "儲存備註",
+			"done_other": "已審核 {{count}} 筆",
+			"false_positive": "誤報",
+			"false_negative": "漏報",
+			"short": {
+				"false_positive": "誤報",
+				"false_negative": "漏報"
+			}
+		},
+		"batch": {
+			"clear": "清除審核",
+			"deselect": "取消選取",
+			"local": "本機：{{verdict}}",
+			"ngila": "Ngila：{{verdict}}"
+		},
+		"selected_other": "已選 {{count}} 筆",
+		"selectAll": "全選本頁",
+		"selectRow": "選取此筆",
+		"search": "搜尋文字",
+		"export": "匯出 JSONL",
+		"keysHint": "j/k 移動 · x 選取 · Enter 開啟 · 1/2/3 本機 正確/誤報/漏報 · 4/5/6 Ngila 正確/誤報/漏報",
+		"truncated": "文字過長：只保留第一個命中附近的部分。",
+		"noLocal": "本機偵測沒有結果。",
+		"ngilaNotAsked": "沒有詢問 Ngila。",
+		"notAsked": "未詢問",
+		"escalation": "判斷了本機標記",
+		"openLog": "開啟日誌",
+		"localShort": "本機",
+		"ngilaShort": "Ngila",
+		"range": "第 {{from}}–{{to}} 筆，共 {{count}} 筆",
+		"previous": "上一頁",
+		"next": "下一頁",
+		"handledBy": {
+			"user_block": "你的攔截清單",
+			"user_allow": "你的例外",
+			"user_ask": "你的詢問清單",
+			"builtin": "內建",
+			"ngila": "Ngila"
+		},
+		"handledFilter": {
+			"all": "全部處理方",
+			"user_block": "你的攔截清單",
+			"user_allow": "你的例外",
+			"user_ask": "你的詢問清單",
+			"builtin": "內建偵測器",
+			"ngila": "Ngila 的回答"
+		},
+		"fix": {
+			"open": "修正我的清單",
+			"title": "修正你的清單",
+			"description": "把一條模式加入代理操作政策。建議的模式恰好符合這次呼叫；想涵蓋更多可以用 * 放寬。",
+			"noPolicy": "沒有可修改的代理操作政策。",
+			"policy": "政策",
+			"list": "清單",
+			"pattern": "模式",
+			"removeException": "刪除這條例外",
+			"removeExceptionHint": "只略過內建審查，不能覆蓋拒絕或詢問。",
+			"save": "儲存到政策",
+			"saved": "已儲存到 {{policy}}",
+			"userHint": "這是你自己的清單做出的判斷：在這裡修正。",
+			"builtinHint": "這是內建偵測器的判斷：如有誤，請在你的清單中新增例外。"
+		},
+		"cancel": "取消"
+	},
+	"templates": {
+		"groups": {
+			"personalAgent": {
+				"title": "適用於個人 Agent 和程式設計 Agent",
+				"description": "Secrets 保險箱 · 隱私保險箱"
+			},
+			"customerService": {
+				"title": "適用於客服 Agent",
+				"description": "適用於與客戶對話的聊天機器人。"
+			}
+		},
+		"nameHelp": "一個範本可以產生多條政策，分別套用到不同的金鑰、團隊、客戶或使用者。",
+		"samplingHelp": "檢查請求的比例。留空：全部。",
+		"pickHelp": "從範本開始，或撰寫自訂政策。一個範本可以產生多條政策，分別套用到不同的金鑰、團隊、客戶或使用者。",
+		"custom": {
+			"title": "自訂",
+			"name": "自訂政策",
+			"summary": "以正規表示式或自然語言定義內容檢查規則。"
+		}
+	},
+	"scope": {
+		"title": "套用對象",
+		"help": "全部留空表示所有人。填寫的每一項都必須符合；同一項中符合任一即可。",
+		"virtualKeys": "虛擬金鑰",
+		"teams": "團隊",
+		"customers": "客戶",
+		"users": "使用者",
+		"anyone": "任何人",
+		"usersPlaceholder": "輸入使用者 ID 後按 Enter",
+		"everyone": "所有人"
+	},
+	"myData": {
+		"title": "你的隱私資料",
+		"help": "模型看到的是每個值的替身值；回答中會還原成你的值。數字不論怎麼寫都能辨識（415-555-2671、(415) 555 2671）。替身值留空則使用預設值。",
+		"empty": "還沒有。新增你不想讓模型看到的內容。",
+		"kind": "類型",
+		"value": "你的值",
+		"fake": "替身值",
+		"fakeDefault": "預設：{{value}}",
+		"fakeRequired": "替身值（必填）",
+		"label": "標籤（選填），如：公司電話",
+		"remove": "移除",
+		"kinds": {
+			"name": "姓名",
+			"email": "電子郵件",
+			"phone": "電話",
+			"address": "地址",
+			"ssn": "SSN",
+			"date_of_birth": "出生日期",
+			"credit_card": "信用卡",
+			"bank_account": "銀行帳戶",
+			"passport": "護照",
+			"custom": "自訂文字"
+		},
+		"errors": {
+			"fake": "每個自訂值都需要替身值，且替身值不可與原值相同。"
+		}
+	},
+	"review": {
+		"pending": "待審批的工具呼叫",
+		"reject": "拒絕",
+		"once": "僅批准本次",
+		"classifier": "AI 審查",
+		"settings": "審查設定",
+		"profile": "代理類型",
+		"auto": "自動識別",
+		"timeout": "審批逾時（毫秒）",
+		"auth": "人工審批需要啟用控制台登入驗證。設為 0 關閉人工審批。",
+		"model": "審查模型",
+		"budget": "連續軟拒絕幾次後轉人工（0 關閉）",
+		"defaults": "留空使用預設規則。加入 $defaults 可追加規則。",
+		"environment": "環境描述",
+		"hard_deny": "絕對禁止",
+		"soft_deny": "有條件禁止",
+		"soft_allow": "有條件禁止的例外",
+		"human": "人工審批",
+		"approved": "已批准",
+		"expired": "已逾時",
+		"denied": "已拒絕"
+	},
+	"permissions": {
+		"title": "權限策略",
+		"description": "LLM 檢查交給 Agent 的工具呼叫，MCP 在轉送遠端呼叫前檢查權限。",
+		"approvals": "人工審批",
+		"decisions": "決策記錄",
+		"routine": "一般放行，未記錄工具參數。",
+		"decisionsHelp": "查看工具呼叫、適用的權限策略和放行或攔截原因。",
+		"emptyQueue": "暫無待審批的工具呼叫",
+		"disabled": "人工審批未啟用或無存取權限"
+	}
+}

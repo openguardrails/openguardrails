@@ -1,0 +1,40 @@
+# ~/.codex/config.toml: OpenGuardrails integration for Codex CLI.
+# Use EITHER these inline [hooks] tables OR ~/.codex/hooks.json in the same layer.
+
+[[hooks.PreToolUse]]
+matcher = "*"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = '"$HOME/.ogr/hooks/ogr-hook.sh" codex'
+timeout = 160
+statusMessage = "OpenGuardrails policy check"
+
+[[hooks.PermissionRequest]]
+matcher = "*"
+[[hooks.PermissionRequest.hooks]]
+type = "command"
+command = '"$HOME/.ogr/hooks/ogr-hook.sh" codex'
+timeout = 160
+
+[[hooks.PostToolUse]]
+matcher = "*"
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = '"$HOME/.ogr/hooks/ogr-hook.sh" codex'
+timeout = 30
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = '"$HOME/.ogr/hooks/ogr-hook.sh" codex'
+timeout = 30
+
+# Optional: route Codex model traffic through the gateway too, so LLM input /
+# output rules apply. This must live in ~/.codex/config.toml; Codex ignores
+# model_provider settings in project-local config files.
+# model_provider = "ogr"
+# [model_providers.ogr]
+# name = "OpenGuardrails gateway"
+# base_url = "http://localhost:8080/v1"
+# env_key = "OGR_VIRTUAL_KEY"
+# wire_api = "responses"

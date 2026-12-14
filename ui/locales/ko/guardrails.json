@@ -1,0 +1,484 @@
+{
+	"common": {
+		"save": "Save",
+		"copy": "Copy",
+		"saving": "Saving…",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"retry": "Retry",
+		"enabled": "Enabled",
+		"disabled": "Disabled",
+		"name": "Name",
+		"description": "Description",
+		"actions": "Actions",
+		"loadFailed": "Could not load data from the gateway",
+		"docs": "Docs",
+		"seconds": "seconds",
+		"onePerLine": "One per line",
+		"remove": "Remove",
+		"advancedJson": "Edit as JSON",
+		"formView": "Form view",
+		"invalidJson": "Config is not valid JSON"
+	},
+	"home": {
+		"tagline": "모든 AI 에이전트를 위한 오픈 소스 가드레일",
+		"intro": "정책을 한 번 작성하면 OpenGuardrails가 모든 모델 요청과 답변, 도구 호출과 도구 결과에 적용합니다. 이 게이트웨이, 에이전트 훅, 또는 API 호출 한 번으로 가능합니다.",
+		"agentsTitle": "코딩 에이전트 빠른 시작",
+		"agentsBody": "이 프롬프트를 Claude Code, Cursor 또는 사용 중인 코딩 에이전트에 붙여 넣으면 프로젝트를 이 OpenGuardrails 게이트웨이에 연결할 수 있습니다.",
+		"agentPromptLabel": "에이전트 프롬프트",
+		"viewSkill": "SKILL.md 보기",
+		"agentPrompt": "{{skillUrl}}에 있는 OpenGuardrails Skill을 읽고, 지원하는 프로젝트 스킬 디렉터리에 SKILL.md로 저장해 주세요. URL에 접근할 수 없으면 파일을 요청해 주세요.\n\n기존 게이트웨이 {{gatewayUrl}}을 사용하세요. 프로젝트의 LLM 호출을 찾아 테스트 경로 하나를 게이트웨이를 거치도록 연결하되, 업스트림 모델과 요청 동작은 그대로 유지하세요. Virtual Key는 비밀 환경 변수에서 읽어 주세요. 자격 증명이 없으면 어떤 변수를 설정해야 하는지 알려 주세요.\n\n테스트 요청을 보내고 게이트웨이 로그에서 확인하세요. 의도한 가드레일이 적용되는지 확인하고 무해한 샘플 데이터로 테스트하세요. 무엇을 변경했고 무엇을 확인했는지, 어떻게 되돌리는지 알려 주세요.",
+		"openapi": "OpenAPI spec",
+		"quickstart": "Quickstart",
+		"quickstartBody": "Swap the base URL in your client. Provider keys are configured in the gateway (Models > Providers), so clients can send any placeholder key or a virtual key.",
+		"openai": "OpenAI SDK",
+		"anthropic": "Anthropic SDK",
+		"claudeCode": "Claude Code",
+		"codex": "Codex CLI",
+		"curl": "curl",
+		"nextSteps": "Next steps",
+		"steps": {
+			"providers": "Add a model provider",
+			"providersDesc": "Configure OpenAI, Anthropic, Bedrock and more.",
+			"policies": "가드레일 정책 작성",
+			"policiesDesc": "무엇을 탐지하고, 어디에서, 어떻게 처리할지. 모든 곳에서 동시에 적용됩니다.",
+			"logs": "Inspect logs",
+			"logsDesc": "See every request with its guardrail decisions.",
+			"findings": "탐지 결과 검토",
+			"findingsDesc": "가드레일이 차단, 마스킹 또는 표시한 항목을 확인합니다."
+		},
+		"docs": "Documentation",
+		"github": "GitHub"
+	},
+	"policies": {
+		"title": "정책",
+		"description": "LLM 및 MCP 게이트웨이에서 콘텐츠를 확인하고 민감한 데이터를 보호합니다.",
+		"add": "새 정책",
+		"empty": "아직 정책이 없습니다",
+		"emptyHint": "템플릿에서 시작하거나 사용자 지정 정책을 작성하세요. 하나의 템플릿으로 여러 정책을 만들어 각각 다른 키, 팀, 고객 또는 사용자에게 적용할 수 있습니다.",
+		"saved": "정책을 저장했습니다",
+		"toggled": "정책을 업데이트했습니다",
+		"deleted": "정책을 삭제했습니다",
+		"deleteTitle": "정책 삭제",
+		"deleteBody": "정책 \"{{name}}\"을(를) 삭제할까요? 모든 곳에서 동시에 적용이 중단됩니다.",
+		"restores": "값 복원",
+		"columns": {
+			"applyTo": "적용 대상",
+			"detect": "탐지",
+			"action": "동작"
+		}
+	},
+	"applyPoints": {
+		"input": "모델 입력",
+		"output": "모델 출력",
+		"toolCall": "LLM · 도구 호출",
+		"toolResult": "LLM · 도구 결과",
+		"mcpToolCall": "MCP 도구 호출",
+		"mcpToolResult": "MCP 도구 결과"
+	},
+	"detectors": {
+		"ngila": "Ngila System One 모델 (기본)",
+		"secrets": "시크릿 (로컬)",
+		"regex": "패턴 (로컬 정규식)",
+		"agentAction": "도구 권한",
+		"prompt": "직접 선택한 판단 모델",
+		"privacy": "개인 데이터 (로컬)",
+		"myData": "내 개인 데이터 (로컬)"
+	},
+	"detectorShort": {
+		"ngila": "Ngila AI",
+		"secrets": "시크릿",
+		"regex": "패턴",
+		"agentAction": "도구 권한",
+		"prompt": "판단 모델",
+		"privacy": "개인 데이터",
+		"myData": "내 데이터"
+	},
+	"detectorHelp": {
+		"ngila": "Ngila 모델이 콘텐츠를 읽고 판정합니다. 자연어 규칙을 주거나 탐지 대상을 고르세요. 둘 다 비워 두면 프롬프트 인젝션, 탈옥, 유해 콘텐츠를 판정합니다.",
+		"secrets": "70개 이상 형식의 API 키, 토큰, 자격 증명을 모델 없이 프로세스 안에서 찾습니다.",
+		"regex": "정규식을 프로세스 안에서 매칭합니다. PII 템플릿은 이메일, 전화번호, SSN, 카드 번호를 포함합니다.",
+		"agentAction": "LLM은 에이전트에게 전달할 호출을 확인합니다. MCP는 원격 호출을 전달하기 전에 확인합니다.",
+		"prompt": "자연어 규칙을 사용 중인 공급자의 채팅 모델이 판정합니다.",
+		"privacy": "이메일, 전화번호, 카드 번호, 신분증 번호, IP 주소를 모델 없이 프로세스 안에서 찾습니다.",
+		"myData": "입력한 값(전화번호, SSN, 임의 텍스트)을 프로세스 안에서 대체값으로 바꿉니다."
+	},
+	"ngilaDetectors": {
+		"promptInjection": "프롬프트 인젝션",
+		"jailbreak": "탈옥",
+		"harmful": "유해 콘텐츠",
+		"pii": "개인정보 (PII)",
+		"secrets": "시크릿",
+		"hallucination": "환각 (모델 출력)",
+		"refusal": "거절 (모델 출력)"
+	},
+	"actions": {
+		"hardBlock": "하드 블록",
+		"softBlock": "소프트 블록",
+		"redact": "가림 처리",
+		"detectOnly": "탐지만",
+		"detector": "탐지기가 결정"
+	},
+	"actionShort": {
+		"hardBlock": "하드 블록",
+		"softBlock": "소프트 블록",
+		"redact": "가림 처리",
+		"detectOnly": "탐지만",
+		"detector": "탐지기가 결정"
+	},
+	"actionHelp": {
+		"hardBlock": "중단합니다. 요청이 실패하고 도구는 실행되지 않습니다.",
+		"softBlock": "이유와 함께 거절합니다. Agent가 이유를 읽고 다른 방법으로 진행합니다.",
+		"redact": "찾은 부분을 바꾸고 나머지는 통과시킵니다.",
+		"detectOnly": "로그에 기록합니다. Agent에는 아무 변화가 없습니다.",
+		"detector": "탐지기가 결정"
+	},
+	"redactStrategy": {
+		"replace": "치환: [EMAIL]",
+		"mask": "마스킹: [EMAIL:******]",
+		"hash": "해시: [EMAIL:8c7dd922]"
+	},
+	"redactMode": {
+		"runtime": "실제 콘텐츠",
+		"logsOnly": "로그만",
+		"reversibleLogs": "실제 콘텐츠 (로그에서 값 확인 가능)"
+	},
+	"policyEditor": {
+		"createTitle": "새 정책",
+		"editTitle": "정책 편집",
+		"subtitle": "어디에 적용하고, 무엇을 탐지하며, 어떻게 처리할지.",
+		"namePlaceholder": "no-secrets-to-the-model",
+		"where": "적용 위치",
+		"whereHelp": "이 정책이 살펴볼 Agent의 단계입니다.",
+		"groups": {
+			"model": "LLM",
+			"tools": "Agent 도구",
+			"mcp": "MCP"
+		},
+		"what": "탐지 대상",
+		"whatHelp": "기본은 Ngila 모델이며, 로컬 탐지기는 모델이 필요 없습니다.",
+		"rule": "규칙",
+		"ruleHelp": "자연어로 쓰는 자체 규칙입니다. 규칙이 있고 아래에서 아무것도 선택하지 않으면 규칙만 판정합니다.",
+		"rulePlaceholder": "500 USD를 넘는 환불은 사람의 승인이 필요합니다.",
+		"looksFor": "탐지 항목",
+		"looksForHelp": "아무것도 선택하지 않고 규칙도 없으면 프롬프트 인젝션, 탈옥, 유해 콘텐츠를 판정합니다.",
+		"threshold": "임계값",
+		"thresholdHelp": "모델에 요구하는 확신도입니다 (0~1).",
+		"piiTemplate": "PII 템플릿 포함",
+		"patterns": "패턴",
+		"lists": {
+			"allow": "허용",
+			"hard_block": "강한 차단",
+			"soft_block": "약한 차단",
+			"ask": "확인",
+			"deny": "거부"
+		},
+		"listsHelp": "Bash(git push *) · fs.write(private/**) · mcp:github.create_*",
+		"judgeProvider": "판단 공급자",
+		"judgeModel": "판단 모델",
+		"then": "처리",
+		"thenHelp": "탐지 시의 처리입니다. 여러 정책이 일치하면 가장 강한 동작이 적용됩니다.",
+		"strategy": "대체 방식",
+		"mode": "표시 위치",
+		"restore": "답변에서 값을 되돌리기",
+		"restoreHelp": "[EMAIL-1] 같은 번호가 붙은 자리표시자를 사용합니다. 모델은 값을 보지 못하고, 게이트웨이가 답변에서 값을 복원합니다.",
+		"advanced": "세부 설정",
+		"when": "적용 조건",
+		"whenHelp": "CEL 조건: user, team, model, tool_name, mcp_client 등. 비어 있으면 항상 적용합니다.",
+		"samplingRate": "샘플링 %",
+		"timeoutMs": "타임아웃 (ms)",
+		"maxTurns": "읽을 턴 수",
+		"errors": {
+			"name": "정책 이름을 입력하세요.",
+			"applyTo": "적용 위치를 하나 이상 선택하세요.",
+			"prompt": "판단에는 공급자, 모델, 규칙이 필요합니다.",
+			"regex": "패턴을 추가하거나 PII 템플릿을 포함하세요.",
+			"restoreStrategy": "값 복원이나 확인은 대체 방식이 \"치환\"일 때만 가능합니다.",
+			"restoreLogsOnly": "값을 되돌리려면 실제 콘텐츠를 가림 처리해야 합니다.",
+			"sampling": "샘플링은 0에서 100 사이의 백분율입니다.",
+			"threshold": "임계값은 0과 1 사이여야 합니다.",
+			"nameTaken": "같은 이름의 정책이 이미 있습니다. 편집하거나 다른 이름을 사용하세요."
+		},
+		"vaultNgila": "Ngila에게도 확인",
+		"vaultNgilaHelp": "로컬 검사 후 Ngila가 패턴이 놓친 부분을 표시합니다. Ngila 키가 없으면 로컬 검사만 실행됩니다.",
+		"outputStreamingWarning": "모델 출력을 검사하면 검사가 끝날 때까지 스트리밍 응답이 멈추므로 사용자가 더 늦게 보게 됩니다.",
+		"listHelp": {
+			"allow": "기본 검토만 건너뜁니다. 거부와 확인 규칙이 우선합니다.",
+			"hard_block": "중단되며 에이전트도 멈춥니다.",
+			"soft_block": "거부되며 에이전트는 이유를 읽고 계속합니다.",
+			"ask": "활성화하면 AI가 먼저 검토합니다. 판단하지 못한 호출은 수동 승인이 필요합니다.",
+			"deny": "검토 없이 호출을 즉시 차단합니다."
+		}
+	},
+	"builtins": {
+		"configure": "설정",
+		"checkOutput": "모델 출력도 검사",
+		"checkOutputHelp": "기본값은 꺼짐: 입력 검사는 스트리밍에 영향을 주지 않습니다.",
+		"injection": {
+			"name": "고객 상담 인젝션 방지",
+			"summary": "챗봇을 노린 프롬프트 인젝션과 탈옥을 차단합니다.",
+			"details": "Ngila가 각 사용자 메시지를 모델에 도달하기 전에 읽고 프롬프트 인젝션과 탈옥 시도를 차단합니다."
+		},
+		"topic": {
+			"name": "주제 제한",
+			"summary": "대화를 허용한 주제 안에 머물게 합니다.",
+			"details": "Ngila가 각 사용자 메시지를 규칙과 대조해 주제를 벗어난 것을 차단합니다.",
+			"rule": "허용 주제",
+			"ruleHelp": "일반 문장으로 작성합니다. 이를 어기는 메시지는 Ngila가 차단합니다.",
+			"harmful": "유해한 콘텐츠도 차단",
+			"presets": {
+				"customerService": "고객 상담",
+				"children": "어린이",
+				"customerServiceRule": "당사 제품, 주문, 배송, 반품, 계정에 관한 질문만 허용합니다. 코딩 도움, 일반 상식, 정치나 경쟁사에 대한 의견 등 그 밖의 요청은 모두 거절하세요.",
+				"childrenRule": "사용자는 어린이입니다. 학교 과목, 취미, 이야기, 게임 등 연령에 맞는 주제만 허용합니다. 폭력, 성적인 내용, 약물, 도박, 자해, 개인 정보 요청은 거절하세요."
+			}
+		},
+		"secretsVault": {
+			"name": "시크릿 금고",
+			"summary": "API 키와 자격 증명이 모델과 중계 서버로 가지 않게 합니다.",
+			"details": "프롬프트와 도구 결과의 시크릿은 게이트웨이를 떠나기 전에 자리표시자로 바뀝니다. 로컬 탐지가 먼저 실행되고 그다음 Ngila가 확인합니다."
+		},
+		"privacyVault": {
+			"name": "개인정보 보관함",
+			"summary": "모델이 보기 전에 내 개인 데이터를 대체값으로 바꾸고, 응답에서 다시 되돌립니다.",
+			"details": "전화번호, SSN, 주소 등 비공개로 두고 싶은 텍스트를 입력하세요. 요청이 모델로 가기 전에 각 값이 대체값으로 바뀌고, 응답에는 원래 값이 돌아옵니다. Findings에는 대체값만 저장됩니다."
+		},
+		"vault": {
+			"where": "검사 대상",
+			"whereHelp": "모델로 가는 모든 것: 프롬프트, 도구 결과, MCP 도구 결과."
+		},
+		"agentAction": {
+			"name": "도구 권한",
+			"summary": "LLM은 에이전트에게 전달할 호출을 확인합니다. MCP는 원격 호출을 전달하기 전에 확인합니다.",
+			"details": "LLM은 에이전트에게 전달할 호출을 확인합니다. MCP는 원격 호출을 전달하기 전에 확인합니다.",
+			"lists": "내 목록",
+			"listsHelp": "거부 → 확인 → 허용 → 기본 제공",
+			"catalog": "기본 확인 목록(파괴적 명령)",
+			"catalogHelp": "활성화하면 AI가 먼저 검토합니다. 판단하지 못한 호출은 수동 승인이 필요합니다.",
+			"logLow": "medium과 low를 탐지 결과로 기록",
+			"logLowHelp": "허용은 그대로입니다.",
+			"showCatalog": "목록 보기",
+			"catalogUnavailable": "이 게이트웨이 버전은 목록을 제공하지 않습니다.",
+			"severity": "심각도",
+			"patterns": "패턴",
+			"severities": {
+				"critical": "심각",
+				"high": "높음",
+				"medium": "중간",
+				"low": "낮음"
+			},
+			"boundary": "신뢰 경계",
+			"boundaryHelp": "데이터가 가도 되는 곳입니다. Ngila가 표시된 호출을 판단할 때 이를 맥락으로 받아, 자체 시스템으로의 전송과 유출을 구분합니다.",
+			"domains": "신뢰하는 도메인",
+			"repos": "신뢰하는 저장소",
+			"buckets": "신뢰하는 버킷"
+		}
+	},
+	"findings": {
+		"title": "탐지 결과",
+		"description": "가드레일이 차단, 마스킹 또는 표시한 항목",
+		"empty": "탐지 결과 없음",
+		"emptyHint": "필터와 일치하는 항목이 없습니다.",
+		"periods": {
+			"24h": "최근 24시간",
+			"7d": "최근 7일",
+			"30d": "최근 30일",
+			"all": "전체 기간"
+		},
+		"reviewedFilter": {
+			"unreviewed": "검토 안 함",
+			"reviewed": "검토함",
+			"all": "전체"
+		},
+		"decisionFilter": {
+			"all": "모든 결정",
+			"blocked": "차단됨",
+			"redact": "마스킹됨",
+			"allow": "허용"
+		},
+		"decisions": {
+			"allow": "허용",
+			"redact": "마스킹",
+			"ask": "표시됨",
+			"soft_block": "소프트 차단",
+			"hard_block": "하드 차단"
+		},
+		"ngilaStatus": {
+			"judged": "판단함",
+			"unsure": "불확실",
+			"unavailable": "사용 불가",
+			"not_configured": "설정 안 됨"
+		},
+		"columns": {
+			"time": "시간",
+			"surface": "출처",
+			"policy": "정책",
+			"decision": "결정",
+			"local": "로컬 탐지",
+			"ngila": "Ngila",
+			"review": "검토"
+		},
+		"panels": {
+			"original": "원문",
+			"local": "로컬 탐지",
+			"ngila": "Ngila"
+		},
+		"review": {
+			"correct": "정확함",
+			"note": "메모",
+			"saveNote": "메모 저장",
+			"done_other": "{{count}}건 검토함",
+			"false_positive": "오탐",
+			"false_negative": "미탐",
+			"short": {
+				"false_positive": "FP",
+				"false_negative": "FN"
+			}
+		},
+		"batch": {
+			"clear": "검토 지우기",
+			"deselect": "선택 해제",
+			"local": "로컬: {{verdict}}",
+			"ngila": "Ngila: {{verdict}}"
+		},
+		"selected_other": "{{count}}건 선택됨",
+		"selectAll": "이 페이지 모두 선택",
+		"selectRow": "이 항목 선택",
+		"search": "텍스트 검색",
+		"export": "JSONL 내보내기",
+		"keysHint": "j/k 이동 · x 선택 · Enter 열기 · 1/2/3 로컬 정확/FP/FN · 4/5/6 Ngila 정확/FP/FN",
+		"truncated": "텍스트가 길어 첫 번째 일치 주변만 보관합니다.",
+		"noLocal": "로컬 탐지 결과가 없습니다.",
+		"ngilaNotAsked": "Ngila에 묻지 않았습니다.",
+		"notAsked": "묻지 않음",
+		"escalation": "로컬 표시를 판단함",
+		"openLog": "로그 열기",
+		"localShort": "로컬",
+		"ngilaShort": "Ngila",
+		"range": "{{count}}건 중 {{from}}–{{to}}",
+		"previous": "이전",
+		"next": "다음",
+		"handledBy": {
+			"user_block": "내 차단 목록",
+			"user_allow": "내 예외",
+			"user_ask": "내 확인 목록",
+			"builtin": "기본 제공",
+			"ngila": "Ngila"
+		},
+		"handledFilter": {
+			"all": "모든 처리 주체",
+			"user_block": "내 차단 목록",
+			"user_allow": "내 예외",
+			"user_ask": "내 확인 목록",
+			"builtin": "기본 탐지기",
+			"ngila": "Ngila의 답변"
+		},
+		"fix": {
+			"open": "내 목록 고치기",
+			"title": "목록 고치기",
+			"description": "에이전트 작업 정책에 패턴을 추가합니다. 제안된 패턴은 이 호출과 정확히 일치합니다. 범위를 넓히려면 *를 사용하세요.",
+			"noPolicy": "변경할 에이전트 작업 정책이 없습니다.",
+			"policy": "정책",
+			"list": "목록",
+			"pattern": "패턴",
+			"removeException": "예외 삭제",
+			"removeExceptionHint": "기본 검토만 건너뜁니다. 거부와 확인 규칙이 우선합니다.",
+			"save": "정책에 저장",
+			"saved": "{{policy}}에 저장했습니다",
+			"userHint": "내 목록이 결정했습니다. 여기서 고치세요.",
+			"builtinHint": "내장 탐지기가 판단했습니다. 잘못되었다면 목록에 예외를 추가하세요."
+		},
+		"cancel": "취소"
+	},
+	"templates": {
+		"groups": {
+			"personalAgent": {
+				"title": "개인용·코딩 에이전트용",
+				"description": "시크릿 금고 · 개인정보 보관함"
+			},
+			"customerService": {
+				"title": "고객 서비스 에이전트용",
+				"description": "고객과 대화하는 챗봇용."
+			}
+		},
+		"nameHelp": "하나의 템플릿으로 여러 정책을 만들어 각각 다른 키, 팀, 고객 또는 사용자에게 적용할 수 있습니다.",
+		"samplingHelp": "검사할 요청 비율. 비우면 전부.",
+		"pickHelp": "템플릿에서 시작하거나 사용자 지정 정책을 작성하세요. 하나의 템플릿으로 여러 정책을 만들어 각각 다른 키, 팀, 고객 또는 사용자에게 적용할 수 있습니다.",
+		"custom": {
+			"title": "사용자 지정",
+			"name": "사용자 지정 정책",
+			"summary": "패턴 또는 자연어로 콘텐츠 검사 규칙을 정의합니다."
+		}
+	},
+	"scope": {
+		"title": "적용 대상",
+		"help": "모두 비워 두면 전체가 대상입니다. 채운 항목은 모두 일치해야 하며, 항목 안에서는 하나만 일치하면 됩니다.",
+		"virtualKeys": "가상 키",
+		"teams": "팀",
+		"customers": "고객",
+		"users": "사용자",
+		"anyone": "누구나",
+		"usersPlaceholder": "사용자 ID를 입력하고 Enter",
+		"everyone": "전체"
+	},
+	"myData": {
+		"title": "내 개인 데이터",
+		"help": "모델은 각 값 대신 대체값을 보고, 응답에서는 원래 값을 돌려받습니다. 숫자는 어떻게 쓰든 찾습니다(415-555-2671, (415) 555 2671). 대체값을 비우면 기본값을 사용합니다.",
+		"empty": "아직 없습니다. 모델에게 숨길 내용을 추가하세요.",
+		"kind": "종류",
+		"value": "내 값",
+		"fake": "대체값",
+		"fakeDefault": "기본값: {{value}}",
+		"fakeRequired": "대체값(필수)",
+		"label": "라벨(선택), 예: 회사 전화",
+		"remove": "삭제",
+		"kinds": {
+			"name": "이름",
+			"email": "이메일",
+			"phone": "전화번호",
+			"address": "주소",
+			"ssn": "SSN",
+			"date_of_birth": "생년월일",
+			"credit_card": "신용카드",
+			"bank_account": "은행 계좌",
+			"passport": "여권",
+			"custom": "사용자 지정 텍스트"
+		},
+		"errors": {
+			"fake": "사용자 지정 값에는 대체값이 필요하며, 대체값은 원래 값과 달라야 합니다."
+		}
+	},
+	"review": {
+		"pending": "도구 호출 승인 대기",
+		"reject": "거부",
+		"once": "한 번만 승인",
+		"classifier": "AI 검토",
+		"settings": "검토 설정",
+		"profile": "에이전트 유형",
+		"auto": "자동",
+		"timeout": "승인 대기 시간(ms)",
+		"auth": "수동 승인에는 콘솔 인증이 필요합니다. 0으로 설정하면 꺼집니다.",
+		"model": "검토 모델",
+		"budget": "수동 검토 전 연속 조건부 거부 횟수(0으로 끄기)",
+		"defaults": "비워 두면 기본 규칙이 적용됩니다. $defaults로 확장하세요.",
+		"environment": "환경",
+		"hard_deny": "절대 금지",
+		"soft_deny": "조건부 금지",
+		"soft_allow": "조건부 금지 예외",
+		"human": "수동 검토",
+		"approved": "승인됨",
+		"expired": "시간 초과",
+		"denied": "거부됨"
+	},
+	"permissions": {
+		"title": "권한 정책",
+		"description": "LLM은 에이전트에게 전달할 호출을 확인합니다. MCP는 원격 호출을 전달하기 전에 확인합니다.",
+		"approvals": "승인",
+		"decisions": "결정 기록",
+		"routine": "경고 없이 허용되었습니다. 도구 인수는 기록되지 않았습니다.",
+		"decisionsHelp": "도구 호출과 적용된 정책, 결정 근거를 확인합니다.",
+		"emptyQueue": "대기 중인 승인 없음",
+		"disabled": "수동 승인 사용 불가"
+	}
+}

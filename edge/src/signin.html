@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sign in to OpenGuardrails Edge</title>
+<style>
+:root{--bg:#0b0b0c;--panel:#161618;--line:#26262a;--text:#ececef;--muted:#9a9aa3;--accent:#2e5bff;--fail:#ef4444}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Ubuntu,sans-serif}
+main{padding:28px 32px}.logo svg{height:26px;width:auto;display:block;margin-bottom:22px}
+p{color:var(--muted);margin:0 0 18px;line-height:1.45}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:13px ui-monospace,monospace}
+input:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+button{border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.6;cursor:default}
+#err{color:var(--fail);margin-top:14px;min-height:20px;word-break:break-word}
+</style></head><body><main>
+<div class="logo">{{LOGO}}</div>
+<p>Connect this device to your organization's OpenGuardrails gateway. You sign in with your organization's single sign-on in the browser.</p>
+<form id="f">
+<label for="gw">Gateway URL</label><input id="gw" placeholder="https://openguardrails.example.com" autocomplete="off" spellcheck="false">
+<div id="tokrow" hidden><label for="tok">Enrollment token</label><input id="tok" type="password" autocomplete="off" spellcheck="false"></div>
+<a href="#" id="usetok" style="display:inline-block;margin-top:12px;color:var(--muted);font-size:13px">Use an enrollment token instead</a>
+<div id="err"></div>
+<div class="row"><button type="button" onclick="send('close')">Cancel</button><button class="primary" id="go" type="submit">Sign in</button></div>
+</form>
+</main>
+<script>
+// Scoped: the webview defines globals of its own (window.ipc is read-only).
+(()=>{
+function send(m){window.ipc.postMessage(m)}
+const f=document.getElementById("f"),go=document.getElementById("go"),err=document.getElementById("err");
+const tokrow=document.getElementById("tokrow"),usetok=document.getElementById("usetok");
+usetok.onclick=e=>{e.preventDefault();tokrow.hidden=false;usetok.hidden=true;document.getElementById("tok").focus()};
+f.onsubmit=e=>{e.preventDefault();err.style.color="";go.disabled=true;
+  const sso=tokrow.hidden;if(sso)document.getElementById("tok").value="";
+  go.textContent=sso?"Waiting for the browser…":"Signing in…";err.style.color="var(--muted)";err.textContent=sso?"Continue in your browser.":"";
+  send("enroll:"+JSON.stringify({gateway:document.getElementById("gw").value,token:document.getElementById("tok").value}))};
+function done(r){go.disabled=false;go.textContent="Sign in";if(r.ok){err.style.color="#22c55e";err.textContent="Signed in. You can close this window."}else{err.style.color="";err.textContent=r.error||"Sign in failed."}}
+function prefill(url){const g=document.getElementById("gw");if(url&&!g.value)g.value=url;(g.value?go:g).focus()}
+Object.assign(window,{send,done,prefill});
+})();
+</script></body></html>

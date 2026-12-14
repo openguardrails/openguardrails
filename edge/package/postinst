@@ -1,0 +1,11 @@
+#!/bin/sh
+# Debian maintainer script; the RPM uses the part after the marker.
+set -e
+[ "$1" = configure ] || [ -z "$1" ] || exit 0
+# --- body
+if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+  /usr/bin/ogr-edge service install || echo "ogr-edge: the service was not installed; run: sudo ogr-edge service install"
+else
+  echo "ogr-edge: no systemd here; run the agent with: sudo ogr-edge run"
+fi
+exit 0

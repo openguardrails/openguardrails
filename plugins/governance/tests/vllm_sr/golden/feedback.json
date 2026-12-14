@@ -1,0 +1,426 @@
+{
+  "losses": [
+    {
+      "item": "model local/omni",
+      "path": "recipes[default].decisions[omni]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model openai/gpt5.4",
+      "path": "recipes[default].decisions[feedback_verified_recovery]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model google/gemini-3.1-pro",
+      "path": "recipes[default].decisions[feedback_code_recovery]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model qwen/qwen3.5-rocm",
+      "path": "recipes[default].decisions[feedback_need_clarification]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    }
+  ],
+  "projections": [],
+  "routers": [],
+  "rules": [
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && has_image",
+      "description": "Image-bearing follow-ups go to the visual-language model.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.omni",
+      "name": "omni",
+      "priority": 1000,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "local/omni",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "add": [
+            {
+              "name": "X-Feedback-Lane",
+              "value": "verified-recovery"
+            }
+          ],
+          "type": "header_mutation",
+          "update": [
+            {
+              "name": "X-Route-Source",
+              "value": "feedback-recipe"
+            }
+          ]
+        },
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.wrong || (signals.turn_relation == \"reask\" && (assistant_turns >= 2.0))) && signals.sources && !(signals.code))",
+      "description": "A wrong answer or a question repeated after two answers (wrong, persistently_dissatisfied, two_prior_answers) that asks for sources (sources), outside code, goes to the verified recovery lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_verified_recovery",
+      "name": "feedback_verified_recovery",
+      "on_unknown": "no_match",
+      "priority": 1001,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "openai/gpt5.4",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "add": [
+            {
+              "name": "X-Feedback-Lane",
+              "value": "persistent-code-recovery"
+            }
+          ],
+          "type": "header_mutation",
+          "update": [
+            {
+              "name": "X-Route-Source",
+              "value": "feedback-recipe"
+            }
+          ]
+        },
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.code && signals.turn_relation == \"reask\" && (assistant_turns >= 2.0))",
+      "description": "A code question the user keeps repeating after two answers (code, persistently_dissatisfied, two_prior_answers) goes to the premium code-repair lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_persistent_code_recovery",
+      "name": "feedback_persistent_code_recovery",
+      "on_unknown": "no_match",
+      "priority": 1002,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "openai/gpt5.4",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "add": [
+            {
+              "name": "X-Feedback-Lane",
+              "value": "code-recovery"
+            }
+          ],
+          "type": "header_mutation",
+          "update": [
+            {
+              "name": "X-Route-Source",
+              "value": "feedback-recipe"
+            }
+          ]
+        },
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.code && signals.wrong && !((signals.turn_relation == \"reask\" && (assistant_turns >= 2.0))))",
+      "description": "A first report that code is still wrong (code, wrong) goes to the code-repair lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_code_recovery",
+      "name": "feedback_code_recovery",
+      "on_unknown": "no_match",
+      "priority": 1003,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-3.1-pro",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "add": [
+            {
+              "name": "X-Feedback-Lane",
+              "value": "persistent-recovery"
+            }
+          ],
+          "type": "header_mutation",
+          "update": [
+            {
+              "name": "X-Route-Source",
+              "value": "feedback-recipe"
+            }
+          ]
+        },
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.turn_relation == \"reask\" && (assistant_turns >= 2.0) && !(signals.code) && !(signals.sources))",
+      "description": "Any other question the user keeps repeating after two answers (persistently_dissatisfied, two_prior_answers) goes to the premium general recovery lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_persistent_recovery",
+      "name": "feedback_persistent_recovery",
+      "on_unknown": "no_match",
+      "priority": 1004,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "openai/gpt5.4",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "add": [
+            {
+              "name": "X-Feedback-Lane",
+              "value": "general-recovery"
+            }
+          ],
+          "type": "header_mutation",
+          "update": [
+            {
+              "name": "X-Route-Source",
+              "value": "feedback-recipe"
+            }
+          ]
+        },
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.wrong && !(signals.code) && !(signals.sources) && !((signals.turn_relation == \"reask\" && (assistant_turns >= 2.0))))",
+      "description": "Any other report that an answer was wrong (wrong) goes to the general recovery lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_general_recovery",
+      "name": "feedback_general_recovery",
+      "on_unknown": "no_match",
+      "priority": 1005,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-3.1-pro",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.clarify && !(signals.wrong) && !((signals.turn_relation == \"reask\" && (assistant_turns >= 2.0))))",
+      "description": "A request to explain an earlier answer again (clarify) that does not call it wrong stays on the low-cost lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_need_clarification",
+      "name": "feedback_need_clarification",
+      "on_unknown": "no_match",
+      "priority": 1006,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "Everything else, including requests the decision model cannot answer, stays on the low-cost default lane.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.feedback_default",
+      "name": "feedback_default",
+      "priority": 1007,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "The recipe's default model: every request no decision matched.",
+      "enabled": true,
+      "id": "vllm-sr.feedback.default.defaults",
+      "name": "defaults",
+      "priority": 1008,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "description": "The latest message says an earlier answer or fix was wrong.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "wrong",
+      "question": {
+        "instructions": "Does the latest message say that an earlier answer or fix was wrong, incorrect or did not work?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "The latest message asks for an earlier answer again, more clearly.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "clarify",
+      "question": {
+        "instructions": "Does the latest message ask to explain an earlier answer again, more clearly, more simply or with an example?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.6,
+      "timeout_ms": null
+    },
+    {
+      "description": "The request is about software.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "code",
+      "question": {
+        "instructions": "Is the request about software, such as code, a program error or exception, a failing test or a bug?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "The user asks for sources, citations or a fact check.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "sources",
+      "question": {
+        "instructions": "Does the user ask for sources, citations or a fact check of the answer?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.6,
+      "timeout_ms": null
+    },
+    {
+      "description": "How this turn relates to the conversation",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 3
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "turn_relation",
+      "preset": "turn_relation",
+      "question": {
+        "choices": [
+          {
+            "description": "it continues the current topic or task with something new: a follow-up question, a new detail or a reply to the assistant",
+            "key": "continue"
+          },
+          {
+            "description": "it repeats or rephrases what an earlier user turn already asked, usually because the answer did not satisfy",
+            "key": "reask"
+          },
+          {
+            "description": "it starts a topic or task unrelated to the conversation so far",
+            "key": "shift"
+          },
+          {
+            "description": "it goes back to a topic or task from earlier in the conversation, after a different one",
+            "key": "return"
+          }
+        ],
+        "instructions": "How does the current user turn relate to the conversation before it?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    }
+  ]
+}

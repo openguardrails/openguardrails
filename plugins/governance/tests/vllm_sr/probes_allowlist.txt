@@ -1,0 +1,4 @@
+# vLLM Semantic Router probes that differ after `ogr import vllm-sr`, run
+# offline (tests/vllm_sr.rs). One per line: `recipe/decision/variant reason`.
+# Probes that assert no signal at all are not listed: they rest on the
+# upstream decision model's answers and are counted separately.

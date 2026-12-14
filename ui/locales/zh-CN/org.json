@@ -1,0 +1,507 @@
+{
+	"actions": {
+		"close": "关闭",
+		"copy": "复制",
+		"create": "创建",
+		"delete": "删除",
+		"edit": "编辑",
+		"menu": "{{name}} 的操作",
+		"remove": "移除",
+		"removeNamed": "移除 {{name}}",
+		"save": "保存"
+	},
+	"pager": {
+		"range": "第 {{from}}–{{to}} 条，共 {{total}} 条",
+		"previous": "上一页",
+		"next": "下一页"
+	},
+	"pickers": {
+		"select": "请选择…",
+		"selectUser": "选择用户",
+		"selectBusinessUnit": "选择业务部门"
+	},
+	"source": {
+		"syncedHint": "从身份提供商同步：请在那里修改，而不是在这里。",
+		"role": "角色",
+		"mapping": "映射",
+		"claims": "声明",
+		"scim": "SCIM",
+		"scim_group": "SCIM 组",
+		"oidc": "SSO"
+	},
+	"kinds": {
+		"user": "用户",
+		"team": "团队",
+		"business_unit": "业务部门",
+		"customer": "客户"
+	},
+	"users": {
+		"title": "用户",
+		"description": "登录 OpenGuardrails 的人员，以及他们的角色、团队、业务部门和访问配置。",
+		"search": "按姓名或邮箱搜索",
+		"filterRole": "按角色筛选",
+		"allRoles": "所有角色",
+		"add": "添加用户",
+		"addDescription": "通过邮箱邀请用户。设置密码后可直接登录；否则通过 SSO 登录。",
+		"empty": "还没有用户。",
+		"noRole": "无角色",
+		"active": "启用",
+		"inactive": "停用",
+		"created": "用户已创建",
+		"saved": "用户已保存",
+		"deleted": "用户已删除",
+		"deleteTitle": "删除用户？",
+		"deleteDescription": "{{name}} 将失去访问权限，其虚拟密钥、API 密钥和访问配置副本都会被删除。",
+		"roleChanged": "角色已更改",
+		"roleHint": "角色决定该用户能做什么、能看到哪些记录。角色授予的访问配置会自动应用。",
+		"noTeams": "无团队",
+		"noBusinessUnits": "无业务部门",
+		"noCustomers": "未通过团队或业务部门关联任何客户",
+		"noProfiles": "无访问配置",
+		"addTeam": "加入团队",
+		"addBusinessUnit": "加入业务部门",
+		"assignProfile": "分配访问配置",
+		"profileAssigned": "访问配置已分配",
+		"profileRemoved": "访问配置已移除",
+		"syncedHint": "从身份提供商同步的成员关系会在下次登录时保留。",
+		"via": "来自 {{names}}",
+		"viewDetails": "查看用户",
+		"columns": {
+			"user": "用户",
+			"role": "角色",
+			"teams": "团队",
+			"businessUnits": "业务部门",
+			"accessProfiles": "访问配置",
+			"status": "状态"
+		},
+		"fields": {
+			"email": "邮箱",
+			"name": "姓名",
+			"password": "密码",
+			"passwordHint": "至少 8 个字符。仅使用 SSO 的用户请留空。",
+			"newPassword": "新密码",
+			"noPassword": "无密码（仅 SSO）",
+			"role": "角色",
+			"teams": "团队",
+			"businessUnits": "业务部门",
+			"active": "启用",
+			"source": "来源",
+			"lastLogin": "上次登录",
+			"created": "创建时间"
+		},
+		"sections": {
+			"details": "详情",
+			"role": "角色",
+			"customers": "客户"
+		},
+		"tabs": {
+			"profile": "资料",
+			"memberships": "成员关系",
+			"accessProfiles": "访问配置",
+			"limits": "限额"
+		}
+	},
+	"limits": {
+		"personal": "个人访问配置",
+		"groups": "团队、业务部门和客户",
+		"noGroups": "不属于任何团队或业务部门",
+		"own": "自身预算",
+		"tokenLimit": "Token 限额",
+		"requestLimit": "请求限额",
+		"calendarAligned": "按日历边界重置"
+	},
+	"teams": {
+		"members": "成员",
+		"noMembers": "无成员",
+		"addMember": "添加成员",
+		"customers": "客户",
+		"noCustomers": "未关联客户",
+		"addCustomer": "关联客户"
+	},
+	"businessUnits": {
+		"title": "业务部门",
+		"description": "跨团队组织人员，将业务部门关联到客户，并为每个部门设置预算或访问配置。",
+		"search": "搜索业务部门",
+		"add": "添加业务部门",
+		"empty": "还没有业务部门。",
+		"sheetDescription": "业务部门的预算和速率限制适用于其中的所有人。",
+		"noCustomers": "未关联客户",
+		"addCustomer": "关联客户",
+		"noUsers": "无用户",
+		"addUser": "添加用户",
+		"created": "业务部门已创建",
+		"saved": "业务部门已保存",
+		"deleted": "业务部门已删除",
+		"deleteTitle": "删除业务部门？",
+		"deleteDescription": "{{name}} 将被删除。其成员会保留，其虚拟密钥将失去所有者。",
+		"columns": {
+			"name": "名称",
+			"customers": "客户",
+			"users": "用户",
+			"virtualKeys": "虚拟密钥",
+			"limits": "限额"
+		},
+		"sections": {
+			"details": "详情",
+			"limits": "预算和速率限制"
+		}
+	},
+	"accessProfiles": {
+		"title": "访问配置",
+		"description": "可复用的提供商、模型、预算、速率限制、MCP 服务器和中继组合，可应用于用户、团队、业务部门和客户。",
+		"search": "搜索访问配置",
+		"add": "创建访问配置",
+		"empty": "还没有访问配置。",
+		"sheetDescription": "持有此配置的每个用户都会获得一份带独立计数器的副本；团队、业务部门或客户共享一份。",
+		"active": "启用",
+		"inactive": "停用",
+		"activate": "启用",
+		"deactivate": "停用",
+		"clone": "克隆",
+		"cloned": "访问配置已克隆",
+		"propagate": "下发变更",
+		"created": "访问配置已创建",
+		"saved": "访问配置已保存",
+		"deleted": "访问配置已删除",
+		"deleteTitle": "删除访问配置？",
+		"deleteDescription": "{{name}} 将被删除。仍被用户或实体持有的配置无法删除。",
+		"allProviders": "所有提供商",
+		"allModels": "所有模型",
+		"allowedModels": "允许的模型",
+		"blockedModels": "禁用的模型",
+		"providerBudgets": "提供商预算",
+		"addProvider": "添加提供商",
+		"selectProvider": "选择提供商",
+		"noProviders": "没有提供商：此配置不授予任何模型访问权限。",
+		"noMcp": "无 MCP 服务器",
+		"addMcp": "授予 MCP 服务器",
+		"noRelays": "无中继",
+		"addRelay": "授予中继",
+		"noRoles": "没有角色授予此配置",
+		"addRole": "授予角色",
+		"applyExisting": "同时授予已拥有该角色的人",
+		"rolesHint": "拥有这些角色之一的所有人都持有此配置。",
+		"roleAttached": "角色已关联",
+		"roleDetached": "角色已解除",
+		"noVersions": "无版本",
+		"noEntities": "没有团队、业务部门或客户持有此配置。",
+		"holdersHint": "在用户页面为用户分配配置，或在实体详情中为实体分配。",
+		"userCount_one": "{{count}} 个用户持有此配置",
+		"userCount_other": "{{count}} 个用户持有此配置",
+		"entitySection": "访问配置",
+		"entityGovernedHint": "此配置管控该实体的花费和访问；其自身的预算和速率限制不生效。",
+		"legacyHint": "该实体有自己的预算或速率限制。先将其迁移到访问配置，再关联配置。",
+		"noneAttached": "未关联访问配置",
+		"attach": "关联访问配置",
+		"attached": "访问配置已关联",
+		"detach": "解除",
+		"detached": "访问配置已解除",
+		"detachTitle": "解除访问配置？",
+		"detachDescription": "{{name}} 将不再受此配置管控。其虚拟密钥会保留。",
+		"migrate": "迁移限额",
+		"migrated": "限额已迁移到访问配置",
+		"migrateTitle": "迁移到访问配置",
+		"migrateDescription": "根据该实体的预算和速率限制创建访问配置，结转当前花费并关联。",
+		"preview": "预览",
+		"fields": {
+			"name": "名称",
+			"description": "描述",
+			"rotation": "密钥轮换周期",
+			"rotationHint": "例如 30d 或 12h。留空表示不轮换。"
+		},
+		"columns": {
+			"name": "名称",
+			"status": "状态",
+			"providers": "提供商",
+			"users": "用户",
+			"entities": "实体",
+			"roles": "角色",
+			"version": "版本"
+		},
+		"sections": {
+			"details": "详情",
+			"providers": "提供商和模型",
+			"limits": "预算和速率限制",
+			"mcp": "MCP 服务器",
+			"relays": "中继"
+		},
+		"tabs": {
+			"settings": "设置",
+			"roles": "角色",
+			"holders": "持有者",
+			"versions": "版本"
+		}
+	},
+	"propagate": {
+		"title": "下发 {{name}}",
+		"description": "将配置中选定的部分复制给所有持有者。请先试运行，查看谁会发生变化。",
+		"resetUsage": "重置用量计数器",
+		"dryRun": "试运行",
+		"apply": "应用",
+		"preview": "将有 {{users}} 个用户和 {{entities}} 个实体发生变化。",
+		"done": "已更新 {{users}} 个用户和 {{entities}} 个实体。",
+		"fields": {
+			"provider_configs": "提供商和模型",
+			"budgets": "预算",
+			"rate_limit": "速率限制",
+			"mcp_configs": "MCP 服务器",
+			"virtual_mcps": "虚拟 MCP",
+			"relay_grants": "中继"
+		}
+	},
+	"rbac": {
+		"title": "角色与权限",
+		"description": "每个角色可以做什么，以及能看到哪些记录。",
+		"add": "创建角色",
+		"system": "系统角色",
+		"duplicate": "复制",
+		"duplicated": "角色已复制",
+		"created": "角色已创建",
+		"saved": "角色已保存",
+		"deleted": "角色已删除",
+		"deleteTitle": "删除角色？",
+		"deleteDescription": "{{name}} 将被删除。仍有用户持有的角色无法删除。",
+		"userCount_one": "{{count}} 个用户",
+		"userCount_other": "{{count}} 个用户",
+		"allFor": "{{name}} 的所有操作",
+		"scopeFor": "{{name}} 的数据范围",
+		"inherit": "角色默认",
+		"dacHint": "拥有此角色的人能看到哪些记录；按资源的覆盖设置见下表。",
+		"fields": {
+			"name": "名称",
+			"description": "描述",
+			"dac": "数据访问",
+			"accessProfiles": "授予的访问配置"
+		},
+		"columns": {
+			"resource": "资源",
+			"scope": "数据范围"
+		},
+		"scopes": {
+			"own-data": "本人数据",
+			"team-data": "团队数据",
+			"business-unit-data": "业务部门数据",
+			"customer-data": "客户数据",
+			"all-data": "全部数据"
+		}
+	},
+	"orgChart": {
+		"title": "组织架构",
+		"description": "客户、其业务部门和团队，以及每个单位中的人员。",
+		"organization": "组织",
+		"unassigned": "不在任何团队或业务部门中"
+	},
+	"viewAs": {
+		"action": "以其身份查看",
+		"title": "以用户身份查看",
+		"description": "在新标签页中以所选用户的视角显示控制台。该标签页为只读，开始查看会记录在审计日志中。",
+		"start": "打开视图",
+		"banner": "正在以 {{name}} 的身份查看。此标签页为只读。",
+		"exit": "退出查看"
+	},
+	"audit": {
+		"title": "审计日志",
+		"description": "对用户、角色、访问配置和身份设置的变更，以及每次以他人身份查看的会话。",
+		"filterAction": "按操作筛选，例如 user.role_changed",
+		"empty": "没有审计事件。",
+		"columns": {
+			"time": "时间",
+			"action": "操作",
+			"actor": "操作者",
+			"resource": "资源"
+		}
+	},
+	"apiKeys": {
+		"title": "个人 API 密钥",
+		"description": "API 密钥以其用户身份运行，具有该用户的角色和数据范围。将其作为 Bearer 令牌发送给管理 API 和 ogr CLI。",
+		"name": "名称",
+		"expires": "过期时间",
+		"never": "永不",
+		"actsAs": "代表用户",
+		"create": "创建密钥",
+		"created": "API 密钥已创建",
+		"once": "请立即复制密钥：之后不会再显示。",
+		"prefix": "密钥",
+		"user": "用户",
+		"empty": "没有 API 密钥。",
+		"deleted": "API 密钥已删除",
+		"deleteTitle": "删除 API 密钥？",
+		"deleteDescription": "所有使用此密钥的程序都将停止工作。"
+	},
+	"identity": {
+		"title": "用户配置",
+		"description": "通过身份提供商登录，将其组和属性映射到角色、团队、业务部门和访问配置，并通过 SCIM 配置用户。",
+		"enableSso": "启用 SSO",
+		"enableScim": "启用 SCIM",
+		"callbackUrl": "回调 URL",
+		"issuer": "签发方：{{issuer}}",
+		"verify": "测试连接",
+		"verified": "身份提供商已响应",
+		"saved": "身份设置已保存",
+		"mappingsHint": "当用户的属性（或 SCIM 组）具有该值时，授予对应目标。使用 * 匹配任意值。",
+		"addRule": "添加规则",
+		"scimBaseUrl": "SCIM 基础 URL",
+		"tokenSet": "令牌 {{prefix}}…",
+		"noToken": "无令牌",
+		"createToken": "创建令牌",
+		"rotateToken": "轮换令牌",
+		"tokenOnce": "请立即复制令牌：之后不会再显示。之前的令牌将失效。",
+		"keepMissing": "属性缺失时保留成员关系",
+		"reconcileHint": "将当前映射规则应用到所有同步用户。请先预览。",
+		"preview": "预览",
+		"reconcile": "对账",
+		"reconciled": "用户已对账",
+		"previewSummary": "检查了 {{considered}} 个用户，{{changing}} 个将变化，{{skipped}} 个已跳过。",
+		"sections": {
+			"provider": "身份提供商",
+			"claims": "声明",
+			"mappings": "映射规则",
+			"scim": "SCIM 配置",
+			"reconcile": "对账",
+			"signIn": "登录",
+			"claimMapping": "组和角色声明"
+		},
+		"fields": {
+			"provider": "提供商",
+			"clientId": "客户端 ID",
+			"clientSecret": "客户端密钥",
+			"audience": "受众",
+			"issuerUrl": "签发方 URL",
+			"tenantId": "租户 ID",
+			"cloud": "云环境",
+			"serverUrl": "服务器 URL",
+			"realm": "Realm",
+			"domain": "域名",
+			"scopes": "作用域",
+			"userIdField": "用户 ID 声明",
+			"teamIdsField": "组声明",
+			"rolesField": "角色声明",
+			"roleResolutionStrategy": "多个角色匹配时",
+			"minSessionDuration": "最短会话时长",
+			"claimsSyncMode": "成员关系来源",
+			"defaultRole": "默认角色"
+		},
+		"providers": {
+			"okta": "Okta",
+			"entra": "Microsoft Entra ID",
+			"keycloak": "Keycloak",
+			"zitadel": "Zitadel",
+			"google": "Google Workspace",
+			"auth0": "Auth0",
+			"generic": "其他 OIDC 提供商"
+		},
+		"strategy": {
+			"highest": "权限最多者优先",
+			"order": "第一条匹配规则优先"
+		},
+		"syncMode": {
+			"both": "登录声明和 SCIM",
+			"scim": "仅 SCIM"
+		},
+		"mappings": {
+			"role": "角色",
+			"team": "团队",
+			"businessUnit": "业务部门",
+			"accessProfile": "访问配置"
+		},
+		"rule": {
+			"attribute": "属性",
+			"value": "值",
+			"target": {
+				"role": "角色名称",
+				"team": "团队名称",
+				"businessUnit": "业务部门名称",
+				"accessProfile": "访问配置名称"
+			}
+		},
+		"defaultRoleNone": "无 — 仅管理员添加的用户可以登录",
+		"defaultRoleHint": "已在 OpenGuardrails 中的用户以其自身角色登录。首次登录的用户将获得默认角色；若未设置默认角色则被拒绝。"
+	},
+	"managedKey": {
+		"aProfile": "某个访问配置",
+		"userManaged": "此密钥由 {{name}} 管理：其提供商、预算和限额来自该配置。",
+		"ownerGoverned": "此密钥的所有者受访问配置管控，由该配置设定其提供商、预算和限额。",
+		"viewProfiles": "访问配置",
+		"lockedHint": "由 {{name}} 管理：此处只能编辑名称和描述。"
+	},
+	"projects": {
+		"title": "项目",
+		"description": "把请求归到一项工作上：它能用什么、接纳谁、由谁的预算支付。请求通过 x-ogr-project-name 请求头加入。",
+		"search": "搜索项目",
+		"add": "添加项目",
+		"empty": "还没有项目。",
+		"sheetDescription": "指定此项目的请求获得项目的访问权限，并计入项目预算。",
+		"created": "项目已创建",
+		"saved": "项目已保存",
+		"deleted": "项目已删除",
+		"deleteTitle": "删除项目？",
+		"deleteDescription": "删除 {{name}} 及其成员、预算和花费？日志会保留项目名称。",
+		"permitsNothing": "此项目不允许任何提供商，因此会拒绝所有请求。",
+		"emptyRoster": "还没有成员：添加成员之前，没有人能使用此项目。",
+		"noProviders": "没有提供商：沿用调用方自己的访问权限。",
+		"pickProvider": "提供商",
+		"modelsPlaceholder": "* 表示所有模型，或用逗号分隔的列表（支持 regex:）",
+		"addProvider": "添加提供商",
+		"useDescription": "使用所有者是成员的虚拟密钥发送项目请求头。",
+		"copied": "已复制",
+		"noMembers": "没有成员",
+		"addMember": "添加成员",
+		"columns": {
+			"name": "名称",
+			"status": "状态",
+			"access": "访问",
+			"accounting": "计费",
+			"members": "成员",
+			"budget": "预算"
+		},
+		"status": {
+			"active": "启用",
+			"disabled": "已停用",
+			"expired": "已过期"
+		},
+		"accessRule": {
+			"intersect": "收窄（交集）",
+			"union": "扩展（并集）"
+		},
+		"accessRuleHelp": {
+			"intersect": "调用方只能使用自己和项目都允许的内容。",
+			"union": "调用方可以使用自己的访问权限，外加项目的提供商和模型。"
+		},
+		"accounting": {
+			"both": "调用方和项目",
+			"project_only": "仅项目",
+			"principal_only": "仅调用方"
+		},
+		"membership": {
+			"explicit": "仅成员",
+			"open": "对所有调用方开放"
+		},
+		"split": {
+			"none": "不拆分",
+			"equal": "按成员平均拆分"
+		},
+		"contentLogging": {
+			"inherit": "继承",
+			"off": "不记录内容",
+			"on": "记录内容"
+		},
+		"fields": {
+			"description": "描述",
+			"active": "启用",
+			"expiresAt": "到期日",
+			"membership": "成员资格",
+			"accessRule": "访问规则",
+			"providers": "提供商",
+			"models": "模型",
+			"accounting": "由谁支付",
+			"split": "成员拆分",
+			"contentLogging": "内容记录"
+		},
+		"sections": {
+			"details": "详情",
+			"access": "访问",
+			"spend": "花费",
+			"use": "使用项目"
+		}
+	}
+}

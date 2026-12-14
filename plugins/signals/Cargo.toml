@@ -1,0 +1,17 @@
+[package]
+name = "ogr-signals"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Signal building blocks ported from vLLM Semantic Router: presets, lexical keyword matching, conversation facts, routing input, scan windows"
+
+[dependencies]
+cel = "0.15.0"
+deunicode = "=1.6.2"
+ogr-schemas.workspace = true
+regex = "1.13.1"
+serde_json = "1.0.154"
+
+[dev-dependencies]
+flate2 = "1"

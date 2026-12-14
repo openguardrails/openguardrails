@@ -1,0 +1,11 @@
+{
+  "repo": "https://github.com/vllm-project/semantic-router",
+  "base": {
+    "commit": "42578dd5b925c178c6cf48dd0b0dd45f9db68dbb",
+    "tag": null,
+    "after_tag": "v0.5.0",
+    "ref": "main",
+    "note": "port baseline (main, 2026-12-04, 33 commits after v0.5.0); every commit up to here is decided: nothing before it is in ledger-vllm-sr.tsv, the port starts from this tree"
+  },
+  "target": null
+}

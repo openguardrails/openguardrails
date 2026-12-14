@@ -1,0 +1,66 @@
+[package]
+name = "ogr-http"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ogr-sandbox.workspace = true
+anyhow = "1.0.104"
+arc-swap = "1.9.5"
+async-stream = "0.3.6"
+async-trait = "0.1.92"
+axum = { version = "0.8.9", features = ["ws"] }
+base64 = "0.22.1"
+clap = { version = "4.6.7", features = ["derive", "env"] }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+futures = "0.3.34"
+mime_guess = "2.0.5"
+quick-xml = "0.37"
+rand = "0.10.3"
+url = "2.5.8"
+ogr-a2a.workspace = true
+ogr-core.workspace = true
+ogr-framework.workspace = true
+ogr-logging.workspace = true
+ogr-governance.workspace = true
+ogr-signals.workspace = true
+ogr-guardrails-gateway.workspace = true
+ogr-relays.workspace = true
+ogr-webhooks.workspace = true
+ogr-compat.workspace = true
+ogr-edge-control.workspace = true
+ogr-edge-proto.workspace = true
+ogr-jsonparser.workspace = true
+ogr-looper.workspace = true
+ogr-mocker.workspace = true
+ogr-semanticcache.workspace = true
+ogr-mcp.workspace = true
+ogr-modelcatalog.workspace = true
+ogr-providers.workspace = true
+ogr-schemas.workspace = true
+jsonwebtoken = { version = "10", default-features = false, features = ["rust_crypto"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "stream"] }
+rust-embed = "8.14.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["full"] }
+tower-http = { version = "0.7.1", features = ["trace", "cors"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+sha2 = "0.10.9"
+uuid = { version = "1.29.2", features = ["v4"] }
+mimalloc = "0.1.52"
+zstd = "0.13"
+http-body = "1.1.0"
+# Clustering (ee/cluster): peer auth and the cluster port's TLS.
+hmac = "0.12.1"
+hyper-util = { version = "0.1.21", features = ["server-auto", "http1", "http2", "tokio", "service"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+tower = { version = "0.5.3", features = ["util"] }
+
+[dev-dependencies]
+rcgen = "0.14.10"
+http-body-util = "0.1"

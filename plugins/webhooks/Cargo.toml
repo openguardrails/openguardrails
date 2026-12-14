@@ -1,0 +1,26 @@
+[package]
+name = "ogr-webhooks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Webhook endpoints, signed delivery with retries, and the async inference job store"
+
+[dependencies]
+anyhow = "1.0.104"
+base64 = "0.22.1"
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
+hmac = "0.13.0"
+ogr-framework.workspace = true
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.1"
+tokio = { version = "1.54.1", features = ["sync", "time", "rt", "macros"] }
+tracing = "0.1.44"
+url = "2.5.8"
+uuid = { version = "1.29.2", features = ["v4"] }
+
+[dev-dependencies]
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

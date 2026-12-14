@@ -1,0 +1,13 @@
+/target
+/references
+/internal_docs/
+/ui/node_modules
+/ui/dist
+.DS_Store
+*.db
+*.db-wal
+*.db-shm
+/data/
+/.claude/
+/ui/tsconfig.tsbuildinfo
+/ui/app/routeTree.gen.ts

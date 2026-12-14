@@ -1,0 +1,22 @@
+{
+  "version":1,
+  "packs":[
+    {"pack_id":"shell.powershell","version":1,"surface":"shell","agent_types":["coding","personal"],
+      "prefilter":["remove-item","clear-disk","format-volume","invoke-expression"],
+      "risk_rules":[{"id":"destructive","severity":"high","pattern":"(?i)\\b(remove-item|clear-disk|format-volume|invoke-expression)\\b"}]},
+    {"pack_id":"infra.cicd","version":1,"surface":"shell","agent_types":["coding","workflow"],
+      "prefilter":["gh ","glab "],"risk_rules":[{"id":"release","severity":"high","pattern":"(?i)\\b(gh|glab) (release (create|delete)|workflow run|secret (set|delete))\\b"}]},
+    {"pack_id":"saas.email_im","version":1,"surface":"mcp","agent_types":["personal","service","cowork","workflow"],
+      "risk_rules":[{"id":"broadcast","severity":"high","pattern":"(?i)@(everyone|channel|all)\\b"},{"id":"send","severity":"high","tool":"(?i)(send_(mail|email|message)|post_message)$"}]},
+    {"pack_id":"saas.docs_drive","version":1,"surface":"mcp","agent_types":["personal","cowork","workflow"],
+      "risk_rules":[{"id":"public","severity":"high","pointer":"/visibility","pattern":"(?i)^(public|anyone)$"},{"id":"bulk","severity":"high","tool":"(?i)(bulk_delete|delete_all)$"}]},
+    {"pack_id":"saas.crm_payment","version":1,"surface":"mcp","agent_types":["service","workflow"],
+      "risk_rules":[{"id":"money","severity":"high","tool":"(?i)(refund|transfer_funds|export_all|create_payment)"}]},
+    {"pack_id":"saas.code_hosting","version":1,"surface":"mcp","agent_types":["coding","cowork","workflow"],
+      "risk_rules":[{"id":"privilege","severity":"high","tool":"(?i)(set_permissions|add_collaborator|update_secret|publish_release)$"}]},
+    {"pack_id":"browser.outbound","version":1,"surface":"browser","agent_types":["personal","cowork"],
+      "risk_rules":[{"id":"submit","severity":"high","tool":"(?i)(upload_file|submit_form|eval_js|fill_password)$"},{"id":"sensitive","severity":"high","tool":"(?i)(navigate|webfetch|open_url)$","pointer":"/url","pattern":"(?i)^https?://(console\\.aws\\.amazon\\.com|console\\.cloud\\.google\\.com|dashboard\\.stripe\\.com)(/|$)"}]},
+    {"pack_id":"data","version":1,"surface":"data",
+      "risk_rules":[{"id":"credential_path","severity":"high","pattern":"(?i)([/.]ssh[/]|\\.aws/credentials|\\.env([./\\s\\\"]|$)|/Cookies\\\")"},{"id":"secrets","severity":"high","pattern":"(-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36,}|sk-live-[A-Za-z0-9]{24,})"}]}
+  ]
+}

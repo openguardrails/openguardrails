@@ -1,0 +1,107 @@
+# Upstream path -> what it is for OGR. First match wins; fnmatch globs (* crosses /).
+# class: noise = never ported; na = module OGR does not have; ours = look at it
+# pattern	class	area
+*_test.go	noise	tests
+*.test.ts	noise	tests
+*.test.tsx	noise	tests
+tests/*	noise	tests
+cmd/*	noise	tests
+*changelog.md	noise	release
+*/version	noise	release
+*/go.mod	noise	release
+*/go.sum	noise	release
+go.work*	noise	release
+.github/*	noise	ci
+.gitignore	noise	ci
+.claude/*	noise	ci
+AGENTS.md	noise	ci
+Makefile	noise	ci
+flake*	noise	ci
+nix/*	noise	ci
+scripts/*	noise	ci
+recipes/*	noise	ci
+docs/*	noise	docs
+README.md	noise	docs
+examples/*	noise	examples
+community/*	noise	examples
+cli/*	noise	cli (OGR has its own)
+npx/*	noise	release
+terraform/*	na	terraform
+transports/Dockerfile*	noise	release
+transports/config.schema.json	ours	contract
+core/providers/openai/*	ours	openai
+core/providers/azure/*	ours	openai
+core/providers/groq/*	ours	openai
+core/providers/deepseek/*	ours	openai
+core/providers/mistral/*	ours	openai
+core/providers/xai/*	ours	openai
+core/providers/cerebras/*	ours	openai
+core/providers/fireworks/*	ours	openai
+core/providers/perplexity/*	ours	openai
+core/providers/openrouter/*	ours	openai
+core/providers/nebius/*	ours	openai
+core/providers/parasail/*	ours	openai
+core/providers/ollama/*	ours	openai
+core/providers/vllm/*	ours	openai
+core/providers/sgl/*	ours	openai
+core/providers/baseten/*	ours	openai
+core/providers/typesafe/*	ours	decisions
+core/providers/anthropic/*	ours	anthropic
+core/providers/gemini/*	ours	gemini
+core/providers/bedrock/*	ours	bedrock
+core/providers/utils/*	ours	core
+core/providers/*	na	provider not ported
+core/mcp/*	ours	mcp
+core/relay/*	ours	relays
+core/agent/*	ours	a2a
+core/*	ours	core
+framework/configstore/*	ours	configstore
+framework/logstore/*	ours	logstore
+framework/vectorstore/*	ours	vectorstore
+framework/modelcatalog/*	ours	catalog
+framework/oauth2/*	ours	mcp
+framework/openapimcp/*	ours	mcp
+framework/mcp_headers/*	ours	mcp
+framework/mcpdiscovery/*	ours	mcp
+framework/webhooks/*	ours	webhooks
+framework/rssfeed/*	ours	webhooks
+framework/warp/*	na	warp (dropped from OGR, 2026-12)
+*warp*	na	warp (dropped from OGR, 2026-12)
+plugins/prompts/*	na	prompt repository (dropped from OGR, 2026-12)
+framework/configstore/prompts.go	na	prompt repository (dropped from OGR, 2026-12)
+framework/configstore/tables/prompt*	na	prompt repository (dropped from OGR, 2026-12)
+transports/bifrost-http/handlers/prompts*	na	prompt repository (dropped from OGR, 2026-12)
+ui/app/workspace/prompt-repo/*	na	prompt repository (dropped from OGR, 2026-12)
+ui/components/prompts/*	na	prompt repository (dropped from OGR, 2026-12)
+ui/app/_fallbacks/enterprise/components/prompt-deployments/*	na	prompt repository (dropped from OGR, 2026-12)
+ui/lib/store/apis/promptsApi.ts	na	prompt repository (dropped from OGR, 2026-12)
+ui/lib/types/prompts.ts	na	prompt repository (dropped from OGR, 2026-12)
+*phrase*sugg*	na	phrase suggestions (dropped from OGR, 2026-12)
+*/suggestions/*	na	phrase suggestions (dropped from OGR, 2026-12)
+*suggestion*.tsx	na	phrase suggestions (dropped from OGR, 2026-12)
+framework/jobaccounting/*	na	job accounting not ported
+framework/grant/*	na	access grants not ported
+framework/encrypt/*	na	FIPS / encryption not ported
+framework/objectstore/*	na	object store not ported
+framework/plugins/*	na	plugin downloads not ported
+framework/passthroughparse/*	na	passthrough routes not ported
+framework/*	ours	framework
+plugins/maxim/*	na	maxim plugin not ported
+plugins/otel/*	ours	logging
+plugins/telemetry/*	ours	logging
+plugins/logging/*	ours	logging
+plugins/governance/*	ours	governance
+plugins/routing/*	ours	governance
+plugins/modelcatalogresolver/*	ours	governance
+plugins/*	ours	plugins
+transports/bifrost-http/handlers/livemeter*	na	realtime not ported
+transports/bifrost-http/handlers/live*	na	realtime not ported
+transports/bifrost-http/handlers/relay*	ours	relays
+transports/bifrost-http/handlers/mcp*	ours	mcp
+transports/bifrost-http/handlers/agentgateway*	ours	a2a
+transports/bifrost-http/integrations/*	ours	integrations
+transports/bifrost-http/*	ours	http
+transports/*	noise	release
+helm-charts/*	ours	helm
+ui/*	ours	ui
+*	ours	other

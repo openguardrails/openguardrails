@@ -1,0 +1,649 @@
+{
+  "losses": [
+    {
+      "item": "protection",
+      "path": "global.router.learning.protection",
+      "reason": "session protection is gateway-wide in OGR and the import does not change the gateway config: set client_config.session_routing to {\"enabled\":true,\"idle_timeout_seconds\":300,\"switch_margin\":0.05} (stability_weight, min_turns_before_switch, progress gates and cache economics are not ported)",
+      "severity": "info"
+    },
+    {
+      "item": "model local/omni",
+      "path": "recipes[default].decisions[omni]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model anthropic/claude-opus-4.6",
+      "path": "recipes[default].decisions[premium_legal]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model openai/gpt5.4",
+      "path": "recipes[default].decisions[premium_legal]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[premium_legal].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[formal_math_proof].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "model google/gemini-3.1-pro",
+      "path": "recipes[default].decisions[reasoning_deep]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[reasoning_deep].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[complex_specialist].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "model google/gemini-2.5-flash-lite",
+      "path": "recipes[default].decisions[feedback_wrong_answer_verified]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[feedback_wrong_answer_verified].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "model qwen/qwen3.5-rocm",
+      "path": "recipes[default].decisions[medium_code_general]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[medium_code_general].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[verified_health].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[verified_explainer].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[feedback_need_clarification].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[medium_explainer].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[medium_creative].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[fast_qa].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[simple_general].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    },
+    {
+      "item": "router_replay",
+      "path": "recipes[default].decisions[casual_chat].plugins[0]",
+      "reason": "OGR records the decision trace in every request log",
+      "severity": "info"
+    }
+  ],
+  "projections": [],
+  "routers": [],
+  "rules": [
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && has_image",
+      "description": "Image requests go to the visual-language model.",
+      "enabled": true,
+      "id": "vllm-sr.balance.default.omni",
+      "name": "omni",
+      "priority": 1000,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "local/omni",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"legal\" && signals.task_p >= 0.4)",
+      "description": "Legal and compliance analysis (task: legal) goes to the premium lane.",
+      "enabled": true,
+      "fallbacks": [
+        "openai/gpt5.4"
+      ],
+      "id": "vllm-sr.balance.default.premium_legal",
+      "name": "premium_legal",
+      "on_unknown": "no_match",
+      "priority": 1001,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "anthropic/claude-opus-4.6",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"proof\" && signals.task_p >= 0.4)",
+      "description": "Mathematical proofs and derivations (task: proof) go to the formal reasoning lane.",
+      "enabled": true,
+      "fallbacks": [
+        "anthropic/claude-opus-4.6"
+      ],
+      "id": "vllm-sr.balance.default.formal_math_proof",
+      "name": "formal_math_proof",
+      "on_unknown": "no_match",
+      "priority": 1002,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "openai/gpt5.4",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"argument\" && signals.task_p >= 0.4)",
+      "description": "Comparing ideas and arguing for a position (task: argument) goes to the deep reasoning lane.",
+      "enabled": true,
+      "fallbacks": [
+        "openai/gpt5.4"
+      ],
+      "id": "vllm-sr.balance.default.reasoning_deep",
+      "name": "reasoning_deep",
+      "on_unknown": "no_match",
+      "priority": 1003,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-3.1-pro",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.task == \"systems\" && signals.task_p >= 0.4) || (signals.task == \"science\" && signals.task_p >= 0.4))",
+      "description": "Engineering plans and designs (task: systems) and advanced science (task: science) go to the specialist lane.",
+      "enabled": true,
+      "fallbacks": [
+        "openai/gpt5.4"
+      ],
+      "id": "vllm-sr.balance.default.complex_specialist",
+      "name": "complex_specialist",
+      "on_unknown": "no_match",
+      "priority": 1004,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-3.1-pro",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (assistant_turns > 0 && signals.correction)",
+      "description": "A follow-up that says the previous answer was wrong (correction, after an answer) goes to the recovery lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-3.1-pro"
+      ],
+      "id": "vllm-sr.balance.default.feedback_wrong_answer_verified",
+      "name": "feedback_wrong_answer_verified",
+      "on_unknown": "no_match",
+      "priority": 1005,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "low"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"code\" && signals.task_p >= 0.4)",
+      "description": "Coding and debugging (task: code) go to the code lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.medium_code_general",
+      "name": "medium_code_general",
+      "on_unknown": "no_match",
+      "priority": 1006,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"health\" && signals.task_p >= 0.4)",
+      "description": "Health questions (task: health) go to the conservative health lane.",
+      "enabled": true,
+      "fallbacks": [
+        "anthropic/claude-opus-4.6"
+      ],
+      "id": "vllm-sr.balance.default.verified_health",
+      "name": "verified_health",
+      "on_unknown": "no_match",
+      "priority": 1007,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-3.1-pro",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.task == \"explain\" && signals.task_p >= 0.4) && signals.verification)",
+      "description": "Explanations that ask for sources (task: explain, verification) go to the verified lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-3.1-pro"
+      ],
+      "id": "vllm-sr.balance.default.verified_explainer",
+      "name": "verified_explainer",
+      "on_unknown": "no_match",
+      "priority": 1008,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "google/gemini-2.5-flash-lite",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (assistant_turns > 0 && signals.clarify && !(signals.correction))",
+      "description": "A follow-up that asks to explain the previous answer more clearly (clarify, after an answer) stays on the low-cost lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.feedback_need_clarification",
+      "name": "feedback_need_clarification",
+      "on_unknown": "no_match",
+      "priority": 1009,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "low"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.task == \"explain\" && signals.task_p >= 0.4) && !(signals.verification))",
+      "description": "Explanations without a source request (task: explain) go to the explainer lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.medium_explainer",
+      "name": "medium_explainer",
+      "on_unknown": "no_match",
+      "priority": 1010,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"creative\" && signals.task_p >= 0.4)",
+      "description": "Creative writing and drafting (task: creative) go to the creative lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.medium_creative",
+      "name": "medium_creative",
+      "on_unknown": "no_match",
+      "priority": 1011,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"facts\" && signals.task_p >= 0.4)",
+      "description": "Short factual questions (task: facts) go to the fast lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.fast_qa",
+      "name": "fast_qa",
+      "on_unknown": "no_match",
+      "priority": 1012,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (signals.task == \"chat\" && signals.task_p >= 0.4)",
+      "description": "Greetings and everyday questions (task: chat) go to the simple lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.simple_general",
+      "name": "simple_general",
+      "on_unknown": "no_match",
+      "priority": 1013,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "Everything else, including requests whose answers are unclear or unknown, goes to the lowest-cost lane.",
+      "enabled": true,
+      "fallbacks": [
+        "google/gemini-2.5-flash-lite"
+      ],
+      "id": "vllm-sr.balance.default.casual_chat",
+      "name": "casual_chat",
+      "priority": 1014,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "low"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "The recipe's default model: every request no decision matched.",
+      "enabled": true,
+      "id": "vllm-sr.balance.default.defaults",
+      "name": "defaults",
+      "priority": 1015,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen/qwen3.5-rocm",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "description": "The kind of work the request asks for; its most likely answer picks the work lane.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "task",
+      "question": {
+        "choices": [
+          {
+            "description": "Greetings, small talk, questions about the assistant itself, or a simple everyday explanation of how a household thing works",
+            "key": "chat"
+          },
+          {
+            "description": "Creative writing or drafting: names, taglines, poems, stories, or personal messages and replies",
+            "key": "creative"
+          },
+          {
+            "description": "Writing, debugging, testing or reviewing code, or fixing a software bug",
+            "key": "code"
+          },
+          {
+            "description": "A mathematical proof or a formal derivation, such as proving a theorem",
+            "key": "proof"
+          },
+          {
+            "description": "An engineering plan or design, such as an architecture, a migration or a runbook",
+            "key": "systems"
+          },
+          {
+            "description": "A hard science problem that needs expert multi-step reasoning, such as analyzing physical or chemical mechanisms or designing experiments",
+            "key": "science"
+          },
+          {
+            "description": "Legal or compliance analysis of contracts, regulations or obligations",
+            "key": "legal"
+          },
+          {
+            "description": "Health, symptoms, medicine or treatment",
+            "key": "health"
+          },
+          {
+            "description": "Philosophy or ethics: comparing moral frameworks or forms of reasoning such as deduction and induction, and arguing for a position",
+            "key": "argument"
+          },
+          {
+            "description": "Explaining, comparing or verifying ideas in business, economics, history or psychology, such as pricing, markets, historical events, human behavior, biases and fallacies",
+            "key": "explain"
+          },
+          {
+            "description": "A short factual question with a direct, well-known answer, such as a basic fact of science, nature, geography or history, even when the user asks to verify it or cite a source",
+            "key": "facts"
+          }
+        ],
+        "instructions": "What kind of work does this request ask for?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "The user asks for sources, citations or evidence.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "verification",
+      "question": {
+        "criteria": {
+          "false": "No: no verification or sources are requested",
+          "true": "Yes: the user asks for verification, sources or evidence"
+        },
+        "instructions": "Does the user ask to verify the answer, or to back it with sources, citations or evidence?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "The user says the assistant's previous answer was wrong.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "correction",
+      "question": {
+        "criteria": {
+          "false": "No: the user continues, asks something new, or is satisfied",
+          "true": "Yes: the user says the previous answer was wrong"
+        },
+        "instructions": "In the latest message, does the user say the assistant's previous answer was wrong and ask for a corrected answer?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.7,
+      "timeout_ms": null
+    },
+    {
+      "description": "The user asks for the previous answer again, more clearly.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "clarify",
+      "question": {
+        "criteria": {
+          "false": "No: a new request, a correction or satisfaction",
+          "true": "Yes: the previous answer should be explained again more clearly"
+        },
+        "instructions": "In the latest message, does the user ask the assistant to explain its previous answer again, more clearly, more simply or with an example?",
+        "type": "predicate"
+      },
+      "session": "turn",
+      "threshold": 0.6,
+      "timeout_ms": null
+    }
+  ]
+}

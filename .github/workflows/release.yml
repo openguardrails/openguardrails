@@ -1,0 +1,241 @@
+name: release
+# On a version tag (v1.2.3, v1.2.3-rc.1):
+#   1. build the Console once (ui/dist),
+#   2. build ogr-http + ogr (Console embedded) for linux x86_64/arm64 and macOS arm64/x86_64,
+#   3. publish openguardrails-<target>.tar.gz + .sha256 + SHA256SUMS as a GitHub release,
+#   4. push ghcr.io/openguardrails/openguardrails:<version> (+ :latest for stable tags),
+#   5. publish the `openguardrails` npx launcher to npm when NPM_TOKEN is configured.
+# Archive names carry no version so `releases/latest/download/<name>` works for
+# npx and scripts/install.sh.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)build, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  RUST_VERSION: "1.99"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: ui
+      - run: npm run build
+        working-directory: ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-dist
+          path: ui/dist
+          if-no-files-found: error
+
+  # glibc 2.28 baseline (manylinux_2_28: AlmaLinux 8) so the binaries run on
+  # Debian 10+, Ubuntu 18.10+, RHEL 8+. Native runners per arch, no cross-compiling.
+  build-linux:
+    needs: ui
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+            image: quay.io/pypa/manylinux_2_28_x86_64
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+            image: quay.io/pypa/manylinux_2_28_aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: ui/dist
+      - name: Build in ${{ matrix.image }}
+        run: |
+          docker run --rm -v "$PWD":/src -w /src -e RUST_VERSION -e CARGO_TERM_COLOR "${{ matrix.image }}" bash -euo pipefail -c '
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_VERSION"
+            . "$HOME/.cargo/env"
+            cargo build --release --locked -p ogr-http -p ogr
+            chown -R '"$(id -u):$(id -g)"' target'
+      - name: Check glibc baseline
+        run: |
+          max=$(objdump -T target/release/ogr-http | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1)
+          echo "highest glibc symbol: $max"
+          [ "$(printf '%s\nGLIBC_2.28\n' "$max" | sort -V | tail -1)" = GLIBC_2.28 ]
+      - name: Smoke test
+        run: |
+          target/release/ogr-http --version && target/release/ogr --version
+          target/release/ogr-http --port 18080 --app-dir "$RUNNER_TEMP/data" &
+          for i in $(seq 1 40); do curl -fsS localhost:18080/health && break; sleep 0.5; done
+          curl -fsS localhost:18080/ | grep -q '<title>'
+          kill %1
+      - run: make package TARGET=${{ matrix.target }} BIN_DIR=target/release DIST=dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/openguardrails-${{ matrix.target }}.tar.gz*
+          if-no-files-found: error
+
+  build-macos:
+    needs: ui
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [aarch64-apple-darwin, x86_64-apple-darwin]
+    runs-on: macos-latest
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: ui/dist
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }} -p ogr-http -p ogr
+      - name: Smoke test (native arch only)
+        if: matrix.target == 'aarch64-apple-darwin'
+        run: |
+          target/${{ matrix.target }}/release/ogr-http --version
+          target/${{ matrix.target }}/release/ogr --version
+      - run: make package TARGET=${{ matrix.target }} BIN_DIR=target/${{ matrix.target }}/release DIST=dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/openguardrails-${{ matrix.target }}.tar.gz*
+          if-no-files-found: error
+
+  release:
+    needs: [build-linux, build-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: SHA256SUMS
+        run: |
+          cd dist
+          sha256sum -c openguardrails-*.tar.gz.sha256
+          cat openguardrails-*.tar.gz.sha256 > SHA256SUMS
+          cat SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 4
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          case "$TAG" in *-*) pre="--prerelease" ;; esac
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "OpenGuardrails $TAG" --generate-notes --verify-tag $pre
+          fi
+
+  docker:
+    needs: build-linux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*-linux-gnu
+          path: dist
+          merge-multiple: true
+      # The `prebuilt` Dockerfile target packages the binaries built above, so the
+      # arm64 image needs no Rust compile under emulation.
+      - name: Stage binaries per Docker arch
+        run: |
+          for pair in amd64:x86_64-unknown-linux-gnu arm64:aarch64-unknown-linux-gnu; do
+            arch=${pair%%:*}; target=${pair#*:}
+            mkdir -p release-bin/$arch
+            tar -xzf dist/openguardrails-$target.tar.gz -C dist
+            cp dist/openguardrails-$target/ogr-http dist/openguardrails-$target/ogr release-bin/$arch/
+          done
+          ls -l release-bin/*
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/openguardrails/openguardrails
+          tags: |
+            type=semver,pattern={{version}},value=${{ env.TAG }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ env.TAG }}
+            type=raw,value=latest,enable=${{ !contains(env.TAG, '-') }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: prebuilt
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm test
+        working-directory: npx
+      - name: Publish (skipped without NPM_TOKEN)
+        working-directory: npx
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "NPM_TOKEN not set; skipping npm publish"; exit 0; fi
+          npm version --no-git-tag-version --allow-same-version "${TAG#v}"
+          tag=latest; case "$TAG" in *-*) tag=next ;; esac
+          npm publish --provenance --access public --tag "$tag"

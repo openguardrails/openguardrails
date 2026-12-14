@@ -1,0 +1,18 @@
+# Keep the build context small: sources only (release-bin/ is used by the `prebuilt` target).
+**/target
+**/node_modules
+ui/dist
+.git
+.github
+.claude
+references
+website
+docs/*
+!docs/openapi
+deploy
+npx
+helm-charts
+**/*.db
+**/*.db-*
+data
+dist

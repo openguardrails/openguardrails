@@ -1,0 +1,507 @@
+{
+	"actions": {
+		"close": "Schließen",
+		"copy": "Kopieren",
+		"create": "Erstellen",
+		"delete": "Löschen",
+		"edit": "Bearbeiten",
+		"menu": "Aktionen für {{name}}",
+		"remove": "Entfernen",
+		"removeNamed": "{{name}} entfernen",
+		"save": "Speichern"
+	},
+	"pager": {
+		"range": "{{from}}–{{to}} von {{total}}",
+		"previous": "Vorherige Seite",
+		"next": "Nächste Seite"
+	},
+	"pickers": {
+		"select": "Auswählen…",
+		"selectUser": "Benutzer auswählen",
+		"selectBusinessUnit": "Geschäftsbereich auswählen"
+	},
+	"source": {
+		"syncedHint": "Vom Identitätsanbieter synchronisiert: Änderungen erfolgen dort, nicht hier.",
+		"role": "Rolle",
+		"mapping": "Zuordnung",
+		"claims": "Claims",
+		"scim": "SCIM",
+		"scim_group": "SCIM-Gruppe",
+		"oidc": "SSO"
+	},
+	"kinds": {
+		"user": "Benutzer",
+		"team": "Team",
+		"business_unit": "Geschäftsbereich",
+		"customer": "Kunde"
+	},
+	"users": {
+		"title": "Benutzer",
+		"description": "Personen, die sich bei OpenGuardrails anmelden, mit ihren Rollen, Teams, Geschäftsbereichen und Zugriffsprofilen.",
+		"search": "Nach Name oder E-Mail suchen",
+		"filterRole": "Nach Rolle filtern",
+		"allRoles": "Alle Rollen",
+		"add": "Benutzer hinzufügen",
+		"addDescription": "Laden Sie jemanden per E-Mail ein. Mit Passwort kann er sich direkt anmelden, sonst über SSO.",
+		"empty": "Noch keine Benutzer.",
+		"noRole": "Keine Rolle",
+		"active": "Aktiv",
+		"inactive": "Inaktiv",
+		"created": "Benutzer erstellt",
+		"saved": "Benutzer gespeichert",
+		"deleted": "Benutzer gelöscht",
+		"deleteTitle": "Benutzer löschen?",
+		"deleteDescription": "{{name}} verliert den Zugang, und die virtuellen Schlüssel, API-Schlüssel und Zugriffsprofil-Kopien werden gelöscht.",
+		"roleChanged": "Rolle geändert",
+		"roleHint": "Die Rolle bestimmt, was dieser Benutzer tun darf und welche Datensätze er sieht. Zugriffsprofile, die die Rolle gewährt, gelten automatisch.",
+		"noTeams": "Keine Teams",
+		"noBusinessUnits": "Keine Geschäftsbereiche",
+		"noCustomers": "Keine Kunden über Teams oder Geschäftsbereiche",
+		"noProfiles": "Keine Zugriffsprofile",
+		"addTeam": "Zu einem Team hinzufügen",
+		"addBusinessUnit": "Zu einem Geschäftsbereich hinzufügen",
+		"assignProfile": "Zugriffsprofil zuweisen",
+		"profileAssigned": "Zugriffsprofil zugewiesen",
+		"profileRemoved": "Zugriffsprofil entfernt",
+		"syncedHint": "Vom Identitätsanbieter synchronisierte Mitgliedschaften bleiben bei der nächsten Anmeldung erhalten.",
+		"via": "über {{names}}",
+		"viewDetails": "Benutzer anzeigen",
+		"columns": {
+			"user": "Benutzer",
+			"role": "Rolle",
+			"teams": "Teams",
+			"businessUnits": "Geschäftsbereiche",
+			"accessProfiles": "Zugriffsprofile",
+			"status": "Status"
+		},
+		"fields": {
+			"email": "E-Mail",
+			"name": "Name",
+			"password": "Passwort",
+			"passwordHint": "Mindestens 8 Zeichen. Für reine SSO-Benutzer leer lassen.",
+			"newPassword": "Neues Passwort",
+			"noPassword": "Kein Passwort (nur SSO)",
+			"role": "Rolle",
+			"teams": "Teams",
+			"businessUnits": "Geschäftsbereiche",
+			"active": "Aktiv",
+			"source": "Quelle",
+			"lastLogin": "Letzte Anmeldung",
+			"created": "Erstellt"
+		},
+		"sections": {
+			"details": "Details",
+			"role": "Rolle",
+			"customers": "Kunden"
+		},
+		"tabs": {
+			"profile": "Profil",
+			"memberships": "Mitgliedschaften",
+			"accessProfiles": "Zugriffsprofile",
+			"limits": "Limits"
+		}
+	},
+	"limits": {
+		"personal": "Persönliche Zugriffsprofile",
+		"groups": "Teams, Geschäftsbereiche und Kunden",
+		"noGroups": "In keinem Team oder Geschäftsbereich",
+		"own": "Eigenes Budget",
+		"tokenLimit": "Token-Limit",
+		"requestLimit": "Anfragelimit",
+		"calendarAligned": "Zurücksetzungen am Kalender ausrichten"
+	},
+	"teams": {
+		"members": "Mitglieder",
+		"noMembers": "Keine Mitglieder",
+		"addMember": "Mitglied hinzufügen",
+		"customers": "Kunden",
+		"noCustomers": "Mit keinem Kunden verknüpft",
+		"addCustomer": "Kunden verknüpfen"
+	},
+	"businessUnits": {
+		"title": "Geschäftsbereiche",
+		"description": "Fassen Sie Personen teamübergreifend zusammen, verknüpfen Sie Geschäftsbereiche mit Kunden und geben Sie jedem ein eigenes Budget oder Zugriffsprofil.",
+		"search": "Geschäftsbereiche suchen",
+		"add": "Geschäftsbereich hinzufügen",
+		"empty": "Noch keine Geschäftsbereiche.",
+		"sheetDescription": "Budget und Ratenlimit eines Geschäftsbereichs gelten für alle seine Mitglieder.",
+		"noCustomers": "Mit keinem Kunden verknüpft",
+		"addCustomer": "Kunden verknüpfen",
+		"noUsers": "Keine Benutzer",
+		"addUser": "Benutzer hinzufügen",
+		"created": "Geschäftsbereich erstellt",
+		"saved": "Geschäftsbereich gespeichert",
+		"deleted": "Geschäftsbereich gelöscht",
+		"deleteTitle": "Geschäftsbereich löschen?",
+		"deleteDescription": "{{name}} wird gelöscht. Die Mitglieder bleiben, die virtuellen Schlüssel verlieren ihren Eigentümer.",
+		"columns": {
+			"name": "Name",
+			"customers": "Kunden",
+			"users": "Benutzer",
+			"virtualKeys": "Virtuelle Schlüssel",
+			"limits": "Limits"
+		},
+		"sections": {
+			"details": "Details",
+			"limits": "Budgets und Ratenlimit"
+		}
+	},
+	"accessProfiles": {
+		"title": "Zugriffsprofile",
+		"description": "Wiederverwendbare Bündel aus Anbietern, Modellen, Budgets, Ratenlimits, MCP-Servern und Relays für Benutzer, Teams, Geschäftsbereiche und Kunden.",
+		"search": "Zugriffsprofile suchen",
+		"add": "Zugriffsprofil erstellen",
+		"empty": "Noch keine Zugriffsprofile.",
+		"sheetDescription": "Jeder Benutzer mit diesem Profil erhält eine eigene Kopie mit eigenen Zählern; ein Team, Geschäftsbereich oder Kunde teilt sich eine.",
+		"active": "Aktiv",
+		"inactive": "Inaktiv",
+		"activate": "Aktivieren",
+		"deactivate": "Deaktivieren",
+		"clone": "Klonen",
+		"cloned": "Zugriffsprofil geklont",
+		"propagate": "Änderungen verteilen",
+		"created": "Zugriffsprofil erstellt",
+		"saved": "Zugriffsprofil gespeichert",
+		"deleted": "Zugriffsprofil gelöscht",
+		"deleteTitle": "Zugriffsprofil löschen?",
+		"deleteDescription": "{{name}} wird gelöscht. Ein Profil, das noch Benutzer oder Entitäten halten, kann nicht gelöscht werden.",
+		"allProviders": "Alle Anbieter",
+		"allModels": "Alle Modelle",
+		"allowedModels": "Erlaubte Modelle",
+		"blockedModels": "Gesperrte Modelle",
+		"providerBudgets": "Anbieterbudgets",
+		"addProvider": "Anbieter hinzufügen",
+		"selectProvider": "Anbieter auswählen",
+		"noProviders": "Keine Anbieter: Das Profil gewährt keinen Modellzugriff.",
+		"noMcp": "Keine MCP-Server",
+		"addMcp": "MCP-Server gewähren",
+		"noRelays": "Keine Relays",
+		"addRelay": "Relay gewähren",
+		"noRoles": "Keine Rolle gewährt dieses Profil",
+		"addRole": "Einer Rolle gewähren",
+		"applyExisting": "Auch Personen geben, die die Rolle bereits haben",
+		"rolesHint": "Alle mit einer dieser Rollen halten dieses Profil.",
+		"roleAttached": "Rolle verknüpft",
+		"roleDetached": "Rolle gelöst",
+		"noVersions": "Keine Versionen",
+		"noEntities": "Kein Team, Geschäftsbereich oder Kunde hält dieses Profil.",
+		"holdersHint": "Weisen Sie ein Profil einem Benutzer auf seiner Seite oder einer Entität in ihrem Detailbereich zu.",
+		"userCount_one": "{{count}} Benutzer hält dieses Profil",
+		"userCount_other": "{{count}} Benutzer halten dieses Profil",
+		"entitySection": "Zugriffsprofil",
+		"entityGovernedHint": "Dieses Profil steuert Ausgaben und Zugriff der Entität; ihre eigenen Budgets und ihr Ratenlimit gelten nicht.",
+		"legacyHint": "Diese Entität hat eigene Budgets oder ein eigenes Ratenlimit. Migrieren Sie sie in ein Zugriffsprofil, um eines zu verknüpfen.",
+		"noneAttached": "Kein Zugriffsprofil verknüpft",
+		"attach": "Zugriffsprofil verknüpfen",
+		"attached": "Zugriffsprofil verknüpft",
+		"detach": "Lösen",
+		"detached": "Zugriffsprofil gelöst",
+		"detachTitle": "Zugriffsprofil lösen?",
+		"detachDescription": "{{name}} wird nicht mehr vom Profil gesteuert. Die virtuellen Schlüssel bleiben erhalten.",
+		"migrate": "Limits migrieren",
+		"migrated": "Limits in ein Zugriffsprofil migriert",
+		"migrateTitle": "In ein Zugriffsprofil migrieren",
+		"migrateDescription": "Erstellt aus den Budgets und dem Ratenlimit dieser Entität ein Zugriffsprofil, übernimmt die bisherigen Ausgaben und verknüpft es.",
+		"preview": "Vorschau",
+		"fields": {
+			"name": "Name",
+			"description": "Beschreibung",
+			"rotation": "Schlüssel rotieren alle",
+			"rotationHint": "Zum Beispiel 30d oder 12h. Leer lassen, um nie zu rotieren."
+		},
+		"columns": {
+			"name": "Name",
+			"status": "Status",
+			"providers": "Anbieter",
+			"users": "Benutzer",
+			"entities": "Entitäten",
+			"roles": "Rollen",
+			"version": "Version"
+		},
+		"sections": {
+			"details": "Details",
+			"providers": "Anbieter und Modelle",
+			"limits": "Budgets und Ratenlimit",
+			"mcp": "MCP-Server",
+			"relays": "Relays"
+		},
+		"tabs": {
+			"settings": "Einstellungen",
+			"roles": "Rollen",
+			"holders": "Inhaber",
+			"versions": "Versionen"
+		}
+	},
+	"propagate": {
+		"title": "{{name}} verteilen",
+		"description": "Kopiert die gewählten Teile des Profils zu allen Inhabern. Führen Sie zuerst einen Probelauf aus, um zu sehen, wer sich ändert.",
+		"resetUsage": "Nutzungszähler zurücksetzen",
+		"dryRun": "Probelauf",
+		"apply": "Anwenden",
+		"preview": "{{users}} Benutzer und {{entities}} Entitäten würden sich ändern.",
+		"done": "{{users}} Benutzer und {{entities}} Entitäten aktualisiert.",
+		"fields": {
+			"provider_configs": "Anbieter und Modelle",
+			"budgets": "Budgets",
+			"rate_limit": "Ratenlimit",
+			"mcp_configs": "MCP-Server",
+			"virtual_mcps": "Virtuelle MCPs",
+			"relay_grants": "Relays"
+		}
+	},
+	"rbac": {
+		"title": "Rollen & Berechtigungen",
+		"description": "Was jede Rolle tun darf und welche Datensätze sie sieht.",
+		"add": "Rolle erstellen",
+		"system": "Systemrolle",
+		"duplicate": "Duplizieren",
+		"duplicated": "Rolle dupliziert",
+		"created": "Rolle erstellt",
+		"saved": "Rolle gespeichert",
+		"deleted": "Rolle gelöscht",
+		"deleteTitle": "Rolle löschen?",
+		"deleteDescription": "{{name}} wird gelöscht. Eine Rolle, die noch Benutzer haben, kann nicht gelöscht werden.",
+		"userCount_one": "{{count}} Benutzer",
+		"userCount_other": "{{count}} Benutzer",
+		"allFor": "Alle Operationen auf {{name}}",
+		"scopeFor": "Datenbereich für {{name}}",
+		"inherit": "Rollenstandard",
+		"dacHint": "Welche Datensätze Personen mit dieser Rolle sehen; Ausnahmen pro Ressource stehen in der Tabelle.",
+		"fields": {
+			"name": "Name",
+			"description": "Beschreibung",
+			"dac": "Datenzugriff",
+			"accessProfiles": "Gewährte Zugriffsprofile"
+		},
+		"columns": {
+			"resource": "Ressource",
+			"scope": "Datenbereich"
+		},
+		"scopes": {
+			"own-data": "Eigene Daten",
+			"team-data": "Teamdaten",
+			"business-unit-data": "Daten des Geschäftsbereichs",
+			"customer-data": "Kundendaten",
+			"all-data": "Alle Daten"
+		}
+	},
+	"orgChart": {
+		"title": "Organigramm",
+		"description": "Kunden, ihre Geschäftsbereiche und Teams und die Personen darin.",
+		"organization": "Organisation",
+		"unassigned": "In keinem Team oder Geschäftsbereich"
+	},
+	"viewAs": {
+		"action": "Anzeigen als",
+		"title": "Als Benutzer anzeigen",
+		"description": "Öffnet einen neuen Tab, der das Dashboard so zeigt, wie der gewählte Benutzer es sieht. Der Tab ist schreibgeschützt, und der Start wird im Audit-Log festgehalten.",
+		"start": "Ansicht öffnen",
+		"banner": "Ansicht als {{name}}. Dieser Tab ist schreibgeschützt.",
+		"exit": "Ansicht beenden"
+	},
+	"audit": {
+		"title": "Audit-Logs",
+		"description": "Änderungen an Benutzern, Rollen, Zugriffsprofilen und Identitätseinstellungen sowie jede Anzeigen-als-Sitzung.",
+		"filterAction": "Nach Aktion filtern, z. B. user.role_changed",
+		"empty": "Keine Audit-Ereignisse.",
+		"columns": {
+			"time": "Zeit",
+			"action": "Aktion",
+			"actor": "Akteur",
+			"resource": "Ressource"
+		}
+	},
+	"apiKeys": {
+		"title": "Persönliche API-Schlüssel",
+		"description": "Ein API-Schlüssel handelt als sein Benutzer, mit dessen Rolle und Datenbereich. Senden Sie ihn als Bearer-Token an die Management-API und die ogr-CLI.",
+		"name": "Name",
+		"expires": "Läuft ab",
+		"never": "Nie",
+		"actsAs": "Handelt als",
+		"create": "Schlüssel erstellen",
+		"created": "API-Schlüssel erstellt",
+		"once": "Kopieren Sie den Schlüssel jetzt: Er wird nicht erneut angezeigt.",
+		"prefix": "Schlüssel",
+		"user": "Benutzer",
+		"empty": "Keine API-Schlüssel.",
+		"deleted": "API-Schlüssel gelöscht",
+		"deleteTitle": "API-Schlüssel löschen?",
+		"deleteDescription": "Alles, was diesen Schlüssel verwendet, funktioniert nicht mehr."
+	},
+	"identity": {
+		"title": "Benutzerbereitstellung",
+		"description": "Melden Sie sich mit Ihrem Identitätsanbieter an, ordnen Sie dessen Gruppen und Attribute Rollen, Teams, Geschäftsbereichen und Zugriffsprofilen zu und stellen Sie Benutzer über SCIM bereit.",
+		"enableSso": "SSO aktivieren",
+		"enableScim": "SCIM aktivieren",
+		"callbackUrl": "Callback-URL",
+		"issuer": "Aussteller: {{issuer}}",
+		"verify": "Verbindung testen",
+		"verified": "Der Identitätsanbieter hat geantwortet",
+		"saved": "Identitätseinstellungen gespeichert",
+		"mappingsHint": "Hat ein Attribut des Benutzers (oder eine SCIM-Gruppe) den Wert, erhält er das Ziel. * passt auf jeden Wert.",
+		"addRule": "Regel hinzufügen",
+		"scimBaseUrl": "SCIM-Basis-URL",
+		"tokenSet": "Token {{prefix}}…",
+		"noToken": "Kein Token",
+		"createToken": "Token erstellen",
+		"rotateToken": "Token rotieren",
+		"tokenOnce": "Kopieren Sie das Token jetzt: Es wird nicht erneut angezeigt. Das bisherige Token funktioniert nicht mehr.",
+		"keepMissing": "Mitgliedschaften behalten, wenn ein Attribut fehlt",
+		"reconcileHint": "Wendet die aktuellen Zuordnungsregeln auf alle synchronisierten Benutzer an. Zuerst die Vorschau ansehen.",
+		"preview": "Vorschau",
+		"reconcile": "Abgleichen",
+		"reconciled": "Benutzer abgeglichen",
+		"previewSummary": "{{considered}} Benutzer geprüft, {{changing}} würden sich ändern, {{skipped}} übersprungen.",
+		"sections": {
+			"provider": "Identitätsanbieter",
+			"claims": "Claims",
+			"mappings": "Zuordnungsregeln",
+			"scim": "SCIM-Bereitstellung",
+			"reconcile": "Abgleichen",
+			"signIn": "Anmeldung",
+			"claimMapping": "Gruppen- und Rollen-Claims"
+		},
+		"fields": {
+			"provider": "Anbieter",
+			"clientId": "Client-ID",
+			"clientSecret": "Client-Secret",
+			"audience": "Audience",
+			"issuerUrl": "Aussteller-URL",
+			"tenantId": "Mandanten-ID",
+			"cloud": "Cloud",
+			"serverUrl": "Server-URL",
+			"realm": "Realm",
+			"domain": "Domain",
+			"scopes": "Scopes",
+			"userIdField": "Claim für Benutzer-ID",
+			"teamIdsField": "Claim für Gruppen",
+			"rolesField": "Claim für Rollen",
+			"roleResolutionStrategy": "Wenn mehrere Rollen passen",
+			"minSessionDuration": "Minimale Sitzungsdauer",
+			"claimsSyncMode": "Quelle der Mitgliedschaften",
+			"defaultRole": "Standardrolle"
+		},
+		"providers": {
+			"okta": "Okta",
+			"entra": "Microsoft Entra ID",
+			"keycloak": "Keycloak",
+			"zitadel": "Zitadel",
+			"google": "Google Workspace",
+			"auth0": "Auth0",
+			"generic": "Anderer OIDC-Anbieter"
+		},
+		"strategy": {
+			"highest": "Meiste Berechtigungen gewinnen",
+			"order": "Erste passende Regel gewinnt"
+		},
+		"syncMode": {
+			"both": "Anmelde-Claims und SCIM",
+			"scim": "Nur SCIM"
+		},
+		"mappings": {
+			"role": "Rollen",
+			"team": "Teams",
+			"businessUnit": "Geschäftsbereiche",
+			"accessProfile": "Zugriffsprofile"
+		},
+		"rule": {
+			"attribute": "Attribut",
+			"value": "Wert",
+			"target": {
+				"role": "Rollenname",
+				"team": "Teamname",
+				"businessUnit": "Name des Geschäftsbereichs",
+				"accessProfile": "Name des Zugriffsprofils"
+			}
+		},
+		"defaultRoleNone": "Keine – nur von einem Admin angelegte Benutzer können sich anmelden",
+		"defaultRoleHint": "Benutzer, die es in OpenGuardrails schon gibt, melden sich mit ihrer eigenen Rolle an. Wer sich zum ersten Mal anmeldet, erhält die Standardrolle oder wird abgewiesen, wenn keine festgelegt ist."
+	},
+	"managedKey": {
+		"aProfile": "einem Zugriffsprofil",
+		"userManaged": "Dieser Schlüssel wird von {{name}} verwaltet: Anbieter, Budgets und Limits stammen aus dem Profil.",
+		"ownerGoverned": "Der Eigentümer dieses Schlüssels wird von einem Zugriffsprofil gesteuert, das Anbieter, Budgets und Limits festlegt.",
+		"viewProfiles": "Zugriffsprofile",
+		"lockedHint": "Von {{name}} verwaltet: Hier lassen sich nur Name und Beschreibung bearbeiten."
+	},
+	"projects": {
+		"title": "Projekte",
+		"description": "Ordnen Sie Anfragen einem Vorhaben zu: was es nutzen darf, wen es zulässt und wessen Budget zahlt. Eine Anfrage nimmt mit dem Header x-ogr-project-name teil.",
+		"search": "Projekte suchen",
+		"add": "Projekt hinzufügen",
+		"empty": "Noch keine Projekte.",
+		"sheetDescription": "Anfragen, die dieses Projekt nennen, erhalten seinen Zugriff und werden seinen Budgets belastet.",
+		"created": "Projekt erstellt",
+		"saved": "Projekt gespeichert",
+		"deleted": "Projekt gelöscht",
+		"deleteTitle": "Projekt löschen?",
+		"deleteDescription": "{{name}} mit Mitgliedern, Budgets und Ausgaben löschen? Logs behalten den Projektnamen.",
+		"permitsNothing": "Dieses Projekt erlaubt keinen Anbieter und lehnt daher jede Anfrage ab.",
+		"emptyRoster": "Noch keine Mitglieder: Niemand kann dieses Projekt nutzen, bis Sie jemanden hinzufügen.",
+		"noProviders": "Keine Anbieter: Es gilt der eigene Zugriff des Aufrufers.",
+		"pickProvider": "Anbieter",
+		"modelsPlaceholder": "* für alle Modelle oder eine kommagetrennte Liste (regex: erlaubt)",
+		"addProvider": "Anbieter hinzufügen",
+		"useDescription": "Senden Sie den Projekt-Header mit einem virtuellen Schlüssel, dessen Besitzer Mitglied ist.",
+		"copied": "Kopiert",
+		"noMembers": "Keine Mitglieder",
+		"addMember": "Mitglied hinzufügen",
+		"columns": {
+			"name": "Name",
+			"status": "Status",
+			"access": "Zugriff",
+			"accounting": "Abrechnung",
+			"members": "Mitglieder",
+			"budget": "Budget"
+		},
+		"status": {
+			"active": "Aktiv",
+			"disabled": "Deaktiviert",
+			"expired": "Abgelaufen"
+		},
+		"accessRule": {
+			"intersect": "Einschränken (Schnittmenge)",
+			"union": "Erweitern (Vereinigung)"
+		},
+		"accessRuleHelp": {
+			"intersect": "Aufrufer dürfen nur nutzen, was sowohl sie als auch das Projekt erlauben.",
+			"union": "Aufrufer dürfen ihren eigenen Zugriff plus die Anbieter und Modelle des Projekts nutzen."
+		},
+		"accounting": {
+			"both": "Aufrufer und Projekt",
+			"project_only": "Nur Projekt",
+			"principal_only": "Nur Aufrufer"
+		},
+		"membership": {
+			"explicit": "Nur Mitglieder",
+			"open": "Offen für alle Aufrufer"
+		},
+		"split": {
+			"none": "Keine Aufteilung",
+			"equal": "Gleiche Aufteilung pro Mitglied"
+		},
+		"contentLogging": {
+			"inherit": "Übernehmen",
+			"off": "Inhalte nicht protokollieren",
+			"on": "Inhalte protokollieren"
+		},
+		"fields": {
+			"description": "Beschreibung",
+			"active": "Aktiviert",
+			"expiresAt": "Läuft ab am",
+			"membership": "Mitgliedschaft",
+			"accessRule": "Zugriffsregel",
+			"providers": "Anbieter",
+			"models": "Modelle",
+			"accounting": "Wer zahlt",
+			"split": "Aufteilung",
+			"contentLogging": "Inhaltsprotokollierung"
+		},
+		"sections": {
+			"details": "Details",
+			"access": "Zugriff",
+			"spend": "Ausgaben",
+			"use": "Projekt verwenden"
+		}
+	}
+}

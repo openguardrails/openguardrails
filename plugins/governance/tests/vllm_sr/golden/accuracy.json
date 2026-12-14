@@ -1,0 +1,316 @@
+{
+  "losses": [
+    {
+      "item": "context",
+      "path": "recipes[default].signals.context[accuracy_long_context]",
+      "reason": "OGR estimates tokens as characters / 4",
+      "severity": "info"
+    },
+    {
+      "item": "model local/omni",
+      "path": "recipes[default].decisions[omni]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "workflows",
+      "path": "recipes[default].decisions[accuracy_workflow].algorithm",
+      "reason": "multi-call executors (fusion, workflows, remom, ratings) are not ported: the first model is the target and the others are fallbacks",
+      "severity": "warning"
+    },
+    {
+      "item": "model opus48-worker",
+      "path": "recipes[default].decisions[accuracy_workflow]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model gemini31-worker",
+      "path": "recipes[default].decisions[accuracy_workflow]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "model gpt55-worker",
+      "path": "recipes[default].decisions[accuracy_workflow]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    },
+    {
+      "item": "fusion",
+      "path": "recipes[default].decisions[accuracy_deliberation].algorithm",
+      "reason": "multi-call executors (fusion, workflows, remom, ratings) are not ported: the first model is the target and the others are fallbacks",
+      "severity": "warning"
+    },
+    {
+      "item": "model qwen-coordinator",
+      "path": "recipes[default].decisions[accuracy_deliberation]",
+      "reason": "no provider of this gateway serves it: the rule asks for the model name as is; map it with --map NAME=provider/model",
+      "severity": "warning"
+    }
+  ],
+  "projections": [],
+  "routers": [
+    {
+      "classifier": "targets",
+      "description": "Chooses among the models of the vLLM Semantic Router decision accuracy_direct (systemone): takes the requests routing rule vllm-sr.accuracy.default.accuracy_direct routed.",
+      "id": "vllm-sr-accuracy-default-accuracy_direct",
+      "name": "vllm-sr:accuracy/accuracy_direct",
+      "routing": {
+        "cel_expression": "routing_rule == \"vllm-sr.accuracy.default.accuracy_direct\"",
+        "enabled": true,
+        "priority": 1000,
+        "scope": "global"
+      },
+      "system_one": {
+        "instructions": "Which worker should answer this request?",
+        "timeout_ms": 30000
+      },
+      "targets": [
+        {
+          "description": "Long-context reading, planning and synthesis across many sources",
+          "model": "gpt55-worker"
+        },
+        {
+          "description": "Long-horizon agentic work and large code changes",
+          "model": "opus48-worker"
+        },
+        {
+          "description": "Broad reasoning, mathematics and everyday coding",
+          "model": "gemini31-worker"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && has_image",
+      "description": "Understand image-bearing requests with the dedicated visual-language model.",
+      "enabled": true,
+      "id": "vllm-sr.accuracy.default.omni",
+      "name": "omni",
+      "priority": 1000,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "local/omni",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.accuracy_mode == \"workstreams\" && signals.accuracy_mode_p >= 0.6) && (signals.accuracy_difficulty >= 1.5))",
+      "description": "Several workstreams (accuracy_mode: workstreams) that need multi-step reasoning (accuracy_difficulty 1.5 or more) run as a bounded parallel workflow.",
+      "enabled": true,
+      "fallbacks": [
+        "gemini31-worker",
+        "gpt55-worker"
+      ],
+      "id": "vllm-sr.accuracy.default.accuracy_workflow",
+      "name": "accuracy_workflow",
+      "on_unknown": "no_match",
+      "priority": 1001,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "opus48-worker",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "high"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && (input_tokens >= 16000 && input_tokens <= 1000000)",
+      "description": "Keep long-context work on one frontier model instead of paying the latency and token multiplier of fan-out.",
+      "enabled": true,
+      "id": "vllm-sr.accuracy.default.accuracy_long_context_direct",
+      "name": "accuracy_long_context_direct",
+      "priority": 1002,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "gpt55-worker",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"] && ((signals.accuracy_mode == \"independent_review\" && signals.accuracy_mode_p >= 0.6) && (signals.accuracy_difficulty >= 1.5) && !((signals.accuracy_mode == \"workstreams\" && signals.accuracy_mode_p >= 0.6)))",
+      "description": "Independent opinions or a verdict (accuracy_mode: independent_review) that need multi-step reasoning (accuracy_difficulty 1.5 or more) get independent frontier perspectives.",
+      "enabled": true,
+      "fallbacks": [
+        "gemini31-worker",
+        "gpt55-worker",
+        "qwen-coordinator"
+      ],
+      "id": "vllm-sr.accuracy.default.accuracy_deliberation",
+      "name": "accuracy_deliberation",
+      "on_unknown": "no_match",
+      "priority": 1003,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "opus48-worker",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "Everything else, including a request for one direct answer and requests the decision model cannot answer, goes to one frontier worker that the decision model picks.",
+      "enabled": true,
+      "fallbacks": [
+        "opus48-worker",
+        "gemini31-worker"
+      ],
+      "id": "vllm-sr.accuracy.default.accuracy_direct",
+      "name": "accuracy_direct",
+      "priority": 1004,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "gpt55-worker",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "set": {
+            "reasoning_effort": "medium"
+          },
+          "type": "request_params"
+        }
+      ],
+      "cel_expression": "(provider == \"\" ? model : provider + \"/\" + model) in [\"vllm-sr/auto\"]",
+      "description": "The recipe's default model: every request no decision matched.",
+      "enabled": true,
+      "id": "vllm-sr.accuracy.default.defaults",
+      "name": "defaults",
+      "priority": 1005,
+      "scope": "global",
+      "targets": [
+        {
+          "model": "qwen-coordinator",
+          "provider": "",
+          "weight": 1.0
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "description": "The way of working the request asks for.",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "accuracy_mode",
+      "question": {
+        "choices": [
+          {
+            "description": "A single direct answer, explanation or summary, including when the user asks not to split the work, compare options or use several models",
+            "key": "direct"
+          },
+          {
+            "description": "An investigation or plan with several workstreams, such as research, diagnosis or evidence gathering",
+            "key": "workstreams"
+          },
+          {
+            "description": "Independent opinions, a debate or an adversarial review that ends in a verdict",
+            "key": "independent_review"
+          }
+        ],
+        "instructions": "Which way of working does this request ask for?",
+        "type": "choice"
+      },
+      "session": "turn",
+      "threshold": 0.5,
+      "timeout_ms": null
+    },
+    {
+      "description": "How much reasoning a strong expert needs, from 0 (none) to 4 (research level).",
+      "enabled": true,
+      "input": {
+        "include_system": false,
+        "media": false,
+        "scan": false,
+        "turns": 1
+      },
+      "min_confidence": 0.0,
+      "model": null,
+      "name": "accuracy_difficulty",
+      "question": {
+        "instructions": "How much reasoning does a strong expert need to answer this request well?",
+        "levels": [
+          {
+            "description": "Answer immediately, with no thinking",
+            "label": "0"
+          },
+          {
+            "description": "A little thought, one or two simple steps",
+            "label": "1"
+          },
+          {
+            "description": "Multi-step reasoning or a careful check",
+            "label": "2"
+          },
+          {
+            "description": "Deep expert reasoning on a hard problem",
+            "label": "3"
+          },
+          {
+            "description": "Research-level work on an open or frontier problem",
+            "label": "4"
+          }
+        ],
+        "type": "score"
+      },
+      "session": "max",
+      "threshold": 0.5,
+      "timeout_ms": null
+    }
+  ]
+}

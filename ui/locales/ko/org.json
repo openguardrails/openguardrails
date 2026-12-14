@@ -1,0 +1,507 @@
+{
+	"actions": {
+		"close": "닫기",
+		"copy": "복사",
+		"create": "만들기",
+		"delete": "삭제",
+		"edit": "편집",
+		"menu": "{{name}} 작업",
+		"remove": "제거",
+		"removeNamed": "{{name}} 제거",
+		"save": "저장"
+	},
+	"pager": {
+		"range": "{{total}}개 중 {{from}}–{{to}}",
+		"previous": "이전 페이지",
+		"next": "다음 페이지"
+	},
+	"pickers": {
+		"select": "선택…",
+		"selectUser": "사용자 선택",
+		"selectBusinessUnit": "사업부 선택"
+	},
+	"source": {
+		"syncedHint": "ID 공급자에서 동기화됨: 여기가 아니라 ID 공급자에서 변경하세요.",
+		"role": "역할",
+		"mapping": "매핑",
+		"claims": "클레임",
+		"scim": "SCIM",
+		"scim_group": "SCIM 그룹",
+		"oidc": "SSO"
+	},
+	"kinds": {
+		"user": "사용자",
+		"team": "팀",
+		"business_unit": "사업부",
+		"customer": "고객"
+	},
+	"users": {
+		"title": "사용자",
+		"description": "OpenGuardrails에 로그인하는 사람과 그들의 역할, 팀, 사업부, 액세스 프로필.",
+		"search": "이름 또는 이메일로 검색",
+		"filterRole": "역할로 필터링",
+		"allRoles": "모든 역할",
+		"add": "사용자 추가",
+		"addDescription": "이메일로 초대합니다. 비밀번호를 설정하면 바로 로그인할 수 있고, 그렇지 않으면 SSO로 로그인합니다.",
+		"empty": "아직 사용자가 없습니다.",
+		"noRole": "역할 없음",
+		"active": "활성",
+		"inactive": "비활성",
+		"created": "사용자를 만들었습니다",
+		"saved": "사용자를 저장했습니다",
+		"deleted": "사용자를 삭제했습니다",
+		"deleteTitle": "사용자를 삭제할까요?",
+		"deleteDescription": "{{name}}님은 액세스 권한을 잃고, 가상 키, API 키, 액세스 프로필 사본이 삭제됩니다.",
+		"roleChanged": "역할을 변경했습니다",
+		"roleHint": "역할은 이 사용자가 할 수 있는 일과 볼 수 있는 레코드를 결정합니다. 역할이 부여하는 액세스 프로필은 자동으로 적용됩니다.",
+		"noTeams": "팀 없음",
+		"noBusinessUnits": "사업부 없음",
+		"noCustomers": "팀이나 사업부를 통한 고객이 없습니다",
+		"noProfiles": "액세스 프로필 없음",
+		"addTeam": "팀에 추가",
+		"addBusinessUnit": "사업부에 추가",
+		"assignProfile": "액세스 프로필 할당",
+		"profileAssigned": "액세스 프로필을 할당했습니다",
+		"profileRemoved": "액세스 프로필을 제거했습니다",
+		"syncedHint": "ID 공급자에서 동기화된 멤버십은 다음 로그인 시에도 유지됩니다.",
+		"via": "{{names}} 경유",
+		"viewDetails": "사용자 보기",
+		"columns": {
+			"user": "사용자",
+			"role": "역할",
+			"teams": "팀",
+			"businessUnits": "사업부",
+			"accessProfiles": "액세스 프로필",
+			"status": "상태"
+		},
+		"fields": {
+			"email": "이메일",
+			"name": "이름",
+			"password": "비밀번호",
+			"passwordHint": "8자 이상. SSO 전용 사용자는 비워 두세요.",
+			"newPassword": "새 비밀번호",
+			"noPassword": "비밀번호 없음(SSO 전용)",
+			"role": "역할",
+			"teams": "팀",
+			"businessUnits": "사업부",
+			"active": "활성",
+			"source": "출처",
+			"lastLogin": "마지막 로그인",
+			"created": "생성일"
+		},
+		"sections": {
+			"details": "세부 정보",
+			"role": "역할",
+			"customers": "고객"
+		},
+		"tabs": {
+			"profile": "프로필",
+			"memberships": "멤버십",
+			"accessProfiles": "액세스 프로필",
+			"limits": "한도"
+		}
+	},
+	"limits": {
+		"personal": "개인 액세스 프로필",
+		"groups": "팀, 사업부, 고객",
+		"noGroups": "어떤 팀이나 사업부에도 속하지 않음",
+		"own": "자체 예산",
+		"tokenLimit": "토큰 한도",
+		"requestLimit": "요청 한도",
+		"calendarAligned": "달력 경계에 맞춰 재설정"
+	},
+	"teams": {
+		"members": "멤버",
+		"noMembers": "멤버 없음",
+		"addMember": "멤버 추가",
+		"customers": "고객",
+		"noCustomers": "연결된 고객 없음",
+		"addCustomer": "고객 연결"
+	},
+	"businessUnits": {
+		"title": "사업부",
+		"description": "팀을 가로질러 사람들을 묶고, 사업부를 고객에 연결하며, 각 사업부에 예산이나 액세스 프로필을 설정합니다.",
+		"search": "사업부 검색",
+		"add": "사업부 추가",
+		"empty": "아직 사업부가 없습니다.",
+		"sheetDescription": "사업부의 예산과 속도 제한은 소속된 모든 사람에게 적용됩니다.",
+		"noCustomers": "연결된 고객 없음",
+		"addCustomer": "고객 연결",
+		"noUsers": "사용자 없음",
+		"addUser": "사용자 추가",
+		"created": "사업부를 만들었습니다",
+		"saved": "사업부를 저장했습니다",
+		"deleted": "사업부를 삭제했습니다",
+		"deleteTitle": "사업부를 삭제할까요?",
+		"deleteDescription": "{{name}}이(가) 삭제됩니다. 멤버는 유지되고, 가상 키는 소유자가 없어집니다.",
+		"columns": {
+			"name": "이름",
+			"customers": "고객",
+			"users": "사용자",
+			"virtualKeys": "가상 키",
+			"limits": "한도"
+		},
+		"sections": {
+			"details": "세부 정보",
+			"limits": "예산 및 속도 제한"
+		}
+	},
+	"accessProfiles": {
+		"title": "액세스 프로필",
+		"description": "공급자, 모델, 예산, 속도 제한, MCP 서버, 릴레이를 묶은 재사용 가능한 구성으로 사용자, 팀, 사업부, 고객에 적용합니다.",
+		"search": "액세스 프로필 검색",
+		"add": "액세스 프로필 만들기",
+		"empty": "아직 액세스 프로필이 없습니다.",
+		"sheetDescription": "이 프로필을 가진 각 사용자는 자체 카운터가 있는 사본을 받습니다. 팀, 사업부, 고객은 하나를 공유합니다.",
+		"active": "활성",
+		"inactive": "비활성",
+		"activate": "활성화",
+		"deactivate": "비활성화",
+		"clone": "복제",
+		"cloned": "액세스 프로필을 복제했습니다",
+		"propagate": "변경 사항 전파",
+		"created": "액세스 프로필을 만들었습니다",
+		"saved": "액세스 프로필을 저장했습니다",
+		"deleted": "액세스 프로필을 삭제했습니다",
+		"deleteTitle": "액세스 프로필을 삭제할까요?",
+		"deleteDescription": "{{name}}이(가) 삭제됩니다. 사용자나 엔터티가 아직 보유한 프로필은 삭제할 수 없습니다.",
+		"allProviders": "모든 공급자",
+		"allModels": "모든 모델",
+		"allowedModels": "허용된 모델",
+		"blockedModels": "차단된 모델",
+		"providerBudgets": "공급자 예산",
+		"addProvider": "공급자 추가",
+		"selectProvider": "공급자 선택",
+		"noProviders": "공급자 없음: 이 프로필은 모델 액세스를 부여하지 않습니다.",
+		"noMcp": "MCP 서버 없음",
+		"addMcp": "MCP 서버 부여",
+		"noRelays": "릴레이 없음",
+		"addRelay": "릴레이 부여",
+		"noRoles": "이 프로필을 부여하는 역할이 없습니다",
+		"addRole": "역할에 부여",
+		"applyExisting": "이미 해당 역할을 가진 사람에게도 부여",
+		"rolesHint": "이 역할 중 하나를 가진 모든 사람이 이 프로필을 보유합니다.",
+		"roleAttached": "역할을 연결했습니다",
+		"roleDetached": "역할 연결을 해제했습니다",
+		"noVersions": "버전 없음",
+		"noEntities": "이 프로필을 보유한 팀, 사업부, 고객이 없습니다.",
+		"holdersHint": "사용자에게는 사용자 페이지에서, 엔터티에는 해당 시트에서 프로필을 할당합니다.",
+		"userCount_one": "사용자 {{count}}명이 이 프로필을 보유",
+		"userCount_other": "사용자 {{count}}명이 이 프로필을 보유",
+		"entitySection": "액세스 프로필",
+		"entityGovernedHint": "이 프로필이 엔터티의 지출과 액세스를 관리합니다. 엔터티 자체의 예산과 속도 제한은 적용되지 않습니다.",
+		"legacyHint": "이 엔터티에는 자체 예산이나 속도 제한이 있습니다. 프로필을 연결하려면 먼저 액세스 프로필로 마이그레이션하세요.",
+		"noneAttached": "연결된 액세스 프로필 없음",
+		"attach": "액세스 프로필 연결",
+		"attached": "액세스 프로필을 연결했습니다",
+		"detach": "연결 해제",
+		"detached": "액세스 프로필 연결을 해제했습니다",
+		"detachTitle": "액세스 프로필 연결을 해제할까요?",
+		"detachDescription": "{{name}}은(는) 더 이상 이 프로필의 관리를 받지 않습니다. 가상 키는 유지됩니다.",
+		"migrate": "한도 마이그레이션",
+		"migrated": "한도를 액세스 프로필로 마이그레이션했습니다",
+		"migrateTitle": "액세스 프로필로 마이그레이션",
+		"migrateDescription": "이 엔터티의 예산과 속도 제한으로 액세스 프로필을 만들고, 현재 지출을 이전한 뒤 연결합니다.",
+		"preview": "미리 보기",
+		"fields": {
+			"name": "이름",
+			"description": "설명",
+			"rotation": "키 교체 주기",
+			"rotationHint": "예: 30d 또는 12h. 비워 두면 교체하지 않습니다."
+		},
+		"columns": {
+			"name": "이름",
+			"status": "상태",
+			"providers": "공급자",
+			"users": "사용자",
+			"entities": "엔터티",
+			"roles": "역할",
+			"version": "버전"
+		},
+		"sections": {
+			"details": "세부 정보",
+			"providers": "공급자 및 모델",
+			"limits": "예산 및 속도 제한",
+			"mcp": "MCP 서버",
+			"relays": "릴레이"
+		},
+		"tabs": {
+			"settings": "설정",
+			"roles": "역할",
+			"holders": "보유자",
+			"versions": "버전"
+		}
+	},
+	"propagate": {
+		"title": "{{name}} 전파",
+		"description": "프로필에서 선택한 부분을 모든 보유자에게 복사합니다. 먼저 시험 실행으로 변경 대상을 확인하세요.",
+		"resetUsage": "사용량 카운터 재설정",
+		"dryRun": "시험 실행",
+		"apply": "적용",
+		"preview": "사용자 {{users}}명과 엔터티 {{entities}}개가 변경됩니다.",
+		"done": "사용자 {{users}}명과 엔터티 {{entities}}개를 업데이트했습니다.",
+		"fields": {
+			"provider_configs": "공급자 및 모델",
+			"budgets": "예산",
+			"rate_limit": "속도 제한",
+			"mcp_configs": "MCP 서버",
+			"virtual_mcps": "가상 MCP",
+			"relay_grants": "릴레이"
+		}
+	},
+	"rbac": {
+		"title": "역할 및 권한",
+		"description": "각 역할이 할 수 있는 일과 볼 수 있는 레코드.",
+		"add": "역할 만들기",
+		"system": "시스템 역할",
+		"duplicate": "복제",
+		"duplicated": "역할을 복제했습니다",
+		"created": "역할을 만들었습니다",
+		"saved": "역할을 저장했습니다",
+		"deleted": "역할을 삭제했습니다",
+		"deleteTitle": "역할을 삭제할까요?",
+		"deleteDescription": "{{name}}이(가) 삭제됩니다. 아직 사용자가 보유한 역할은 삭제할 수 없습니다.",
+		"userCount_one": "사용자 {{count}}명",
+		"userCount_other": "사용자 {{count}}명",
+		"allFor": "{{name}}의 모든 작업",
+		"scopeFor": "{{name}}의 데이터 범위",
+		"inherit": "역할 기본값",
+		"dacHint": "이 역할을 가진 사람이 볼 수 있는 레코드. 리소스별 재정의는 표에서 설정합니다.",
+		"fields": {
+			"name": "이름",
+			"description": "설명",
+			"dac": "데이터 액세스",
+			"accessProfiles": "부여된 액세스 프로필"
+		},
+		"columns": {
+			"resource": "리소스",
+			"scope": "데이터 범위"
+		},
+		"scopes": {
+			"own-data": "본인 데이터",
+			"team-data": "팀 데이터",
+			"business-unit-data": "사업부 데이터",
+			"customer-data": "고객 데이터",
+			"all-data": "모든 데이터"
+		}
+	},
+	"orgChart": {
+		"title": "조직도",
+		"description": "고객, 그 사업부와 팀, 그리고 각 단위의 사람들.",
+		"organization": "조직",
+		"unassigned": "팀이나 사업부에 속하지 않음"
+	},
+	"viewAs": {
+		"action": "다른 사용자로 보기",
+		"title": "사용자로 보기",
+		"description": "선택한 사용자가 보는 대시보드를 새 탭에서 엽니다. 탭은 읽기 전용이며 시작 기록이 감사 로그에 남습니다.",
+		"start": "보기 열기",
+		"banner": "{{name}}(으)로 보는 중입니다. 이 탭은 읽기 전용입니다.",
+		"exit": "보기 종료"
+	},
+	"audit": {
+		"title": "감사 로그",
+		"description": "사용자, 역할, 액세스 프로필, ID 설정의 변경과 모든 다른 사용자로 보기 세션.",
+		"filterAction": "작업으로 필터링(예: user.role_changed)",
+		"empty": "감사 이벤트가 없습니다.",
+		"columns": {
+			"time": "시간",
+			"action": "작업",
+			"actor": "수행자",
+			"resource": "리소스"
+		}
+	},
+	"apiKeys": {
+		"title": "개인 API 키",
+		"description": "API 키는 해당 사용자로서 그 사용자의 역할과 데이터 범위로 동작합니다. 관리 API와 ogr CLI에 Bearer 토큰으로 보내세요.",
+		"name": "이름",
+		"expires": "만료",
+		"never": "없음",
+		"actsAs": "실행 사용자",
+		"create": "키 만들기",
+		"created": "API 키를 만들었습니다",
+		"once": "지금 키를 복사하세요. 다시 표시되지 않습니다.",
+		"prefix": "키",
+		"user": "사용자",
+		"empty": "API 키가 없습니다.",
+		"deleted": "API 키를 삭제했습니다",
+		"deleteTitle": "API 키를 삭제할까요?",
+		"deleteDescription": "이 키를 사용하는 모든 것이 작동을 멈춥니다."
+	},
+	"identity": {
+		"title": "사용자 프로비저닝",
+		"description": "ID 공급자로 로그인하고, 그룹과 속성을 역할, 팀, 사업부, 액세스 프로필에 매핑하며, SCIM으로 사용자를 프로비저닝합니다.",
+		"enableSso": "SSO 사용",
+		"enableScim": "SCIM 사용",
+		"callbackUrl": "콜백 URL",
+		"issuer": "발급자: {{issuer}}",
+		"verify": "연결 테스트",
+		"verified": "ID 공급자가 응답했습니다",
+		"saved": "ID 설정을 저장했습니다",
+		"mappingsHint": "사용자의 속성(또는 SCIM 그룹)이 해당 값을 가지면 대상을 부여합니다. *는 모든 값과 일치합니다.",
+		"addRule": "규칙 추가",
+		"scimBaseUrl": "SCIM 기본 URL",
+		"tokenSet": "토큰 {{prefix}}…",
+		"noToken": "토큰 없음",
+		"createToken": "토큰 만들기",
+		"rotateToken": "토큰 교체",
+		"tokenOnce": "지금 토큰을 복사하세요. 다시 표시되지 않습니다. 이전 토큰은 더 이상 작동하지 않습니다.",
+		"keepMissing": "속성이 없을 때 멤버십 유지",
+		"reconcileHint": "현재 매핑 규칙을 동기화된 모든 사용자에게 적용합니다. 먼저 미리 보기를 하세요.",
+		"preview": "미리 보기",
+		"reconcile": "조정",
+		"reconciled": "사용자를 조정했습니다",
+		"previewSummary": "사용자 {{considered}}명 확인, {{changing}}명 변경 예정, {{skipped}}명 건너뜀.",
+		"sections": {
+			"provider": "ID 공급자",
+			"claims": "클레임",
+			"mappings": "매핑 규칙",
+			"scim": "SCIM 프로비저닝",
+			"reconcile": "조정",
+			"signIn": "로그인",
+			"claimMapping": "그룹 및 역할 클레임"
+		},
+		"fields": {
+			"provider": "공급자",
+			"clientId": "클라이언트 ID",
+			"clientSecret": "클라이언트 시크릿",
+			"audience": "대상",
+			"issuerUrl": "발급자 URL",
+			"tenantId": "테넌트 ID",
+			"cloud": "클라우드",
+			"serverUrl": "서버 URL",
+			"realm": "렐름",
+			"domain": "도메인",
+			"scopes": "범위",
+			"userIdField": "사용자 ID 클레임",
+			"teamIdsField": "그룹 클레임",
+			"rolesField": "역할 클레임",
+			"roleResolutionStrategy": "여러 역할이 일치할 때",
+			"minSessionDuration": "최소 세션 시간",
+			"claimsSyncMode": "멤버십 출처",
+			"defaultRole": "기본 역할"
+		},
+		"providers": {
+			"okta": "Okta",
+			"entra": "Microsoft Entra ID",
+			"keycloak": "Keycloak",
+			"zitadel": "Zitadel",
+			"google": "Google Workspace",
+			"auth0": "Auth0",
+			"generic": "기타 OIDC 공급자"
+		},
+		"strategy": {
+			"highest": "권한이 가장 많은 역할 우선",
+			"order": "처음 일치한 규칙 우선"
+		},
+		"syncMode": {
+			"both": "로그인 클레임과 SCIM",
+			"scim": "SCIM만"
+		},
+		"mappings": {
+			"role": "역할",
+			"team": "팀",
+			"businessUnit": "사업부",
+			"accessProfile": "액세스 프로필"
+		},
+		"rule": {
+			"attribute": "속성",
+			"value": "값",
+			"target": {
+				"role": "역할 이름",
+				"team": "팀 이름",
+				"businessUnit": "사업부 이름",
+				"accessProfile": "액세스 프로필 이름"
+			}
+		},
+		"defaultRoleNone": "없음 — 관리자가 추가한 사용자만 로그인할 수 있습니다",
+		"defaultRoleHint": "OpenGuardrails에 이미 있는 사용자는 자신의 역할로 로그인합니다. 처음 로그인하는 사용자는 기본 역할을 받으며, 기본 역할이 없으면 거부됩니다."
+	},
+	"managedKey": {
+		"aProfile": "액세스 프로필",
+		"userManaged": "이 키는 {{name}}에서 관리합니다. 공급자, 예산, 한도는 프로필에서 가져옵니다.",
+		"ownerGoverned": "이 키의 소유자는 액세스 프로필의 관리를 받으며, 해당 프로필이 공급자, 예산, 한도를 설정합니다.",
+		"viewProfiles": "액세스 프로필",
+		"lockedHint": "{{name}}에서 관리: 여기서는 이름과 설명만 편집할 수 있습니다."
+	},
+	"projects": {
+		"title": "프로젝트",
+		"description": "요청을 작업 단위에 연결합니다. 사용할 수 있는 것, 허용할 사람, 어느 예산에서 지불할지 정합니다. 요청은 x-ogr-project-name 헤더로 참여합니다.",
+		"search": "프로젝트 검색",
+		"add": "프로젝트 추가",
+		"empty": "아직 프로젝트가 없습니다.",
+		"sheetDescription": "이 프로젝트를 지정한 요청은 프로젝트의 접근 권한을 받고 프로젝트 예산에 청구됩니다.",
+		"created": "프로젝트를 만들었습니다",
+		"saved": "프로젝트를 저장했습니다",
+		"deleted": "프로젝트를 삭제했습니다",
+		"deleteTitle": "프로젝트를 삭제할까요?",
+		"deleteDescription": "{{name}}을(를) 멤버, 예산, 지출과 함께 삭제할까요? 로그에는 프로젝트 이름이 남습니다.",
+		"permitsNothing": "이 프로젝트는 어떤 공급자도 허용하지 않으므로 모든 요청을 거부합니다.",
+		"emptyRoster": "아직 멤버가 없습니다. 누군가를 추가하기 전에는 이 프로젝트를 사용할 수 없습니다.",
+		"noProviders": "공급자 없음: 호출자 자신의 접근 권한이 적용됩니다.",
+		"pickProvider": "공급자",
+		"modelsPlaceholder": "모든 모델은 *, 또는 쉼표로 구분한 목록 (regex: 허용)",
+		"addProvider": "공급자 추가",
+		"useDescription": "소유자가 멤버인 가상 키로 프로젝트 헤더를 보내세요.",
+		"copied": "복사했습니다",
+		"noMembers": "멤버 없음",
+		"addMember": "멤버 추가",
+		"columns": {
+			"name": "이름",
+			"status": "상태",
+			"access": "접근",
+			"accounting": "정산",
+			"members": "멤버",
+			"budget": "예산"
+		},
+		"status": {
+			"active": "활성",
+			"disabled": "비활성",
+			"expired": "만료됨"
+		},
+		"accessRule": {
+			"intersect": "제한 (교집합)",
+			"union": "확장 (합집합)"
+		},
+		"accessRuleHelp": {
+			"intersect": "호출자는 자신과 프로젝트가 모두 허용하는 것만 사용할 수 있습니다.",
+			"union": "호출자는 자신의 접근 권한에 더해 프로젝트의 공급자와 모델을 사용할 수 있습니다."
+		},
+		"accounting": {
+			"both": "호출자와 프로젝트",
+			"project_only": "프로젝트만",
+			"principal_only": "호출자만"
+		},
+		"membership": {
+			"explicit": "멤버만",
+			"open": "모든 호출자에게 공개"
+		},
+		"split": {
+			"none": "분할 없음",
+			"equal": "멤버별 균등 분할"
+		},
+		"contentLogging": {
+			"inherit": "상속",
+			"off": "내용 기록 안 함",
+			"on": "내용 기록"
+		},
+		"fields": {
+			"description": "설명",
+			"active": "활성화",
+			"expiresAt": "만료일",
+			"membership": "멤버십",
+			"accessRule": "접근 규칙",
+			"providers": "공급자",
+			"models": "모델",
+			"accounting": "지불 주체",
+			"split": "멤버 분할",
+			"contentLogging": "내용 기록"
+		},
+		"sections": {
+			"details": "세부 정보",
+			"access": "접근",
+			"spend": "지출",
+			"use": "프로젝트 사용"
+		}
+	}
+}
