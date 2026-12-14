@@ -18,7 +18,7 @@ exceeds the limit, the agent gets an explanation and can continue helping the cu
 | [Guardrails](https://openguardrails.com/docs/policies/) | Redact secrets before they reach a model and check prompts, responses and tool results for unsafe content. |
 | [Permissions](https://openguardrails.com/docs/permissions/) | Allow, deny or require one-time approval for tool calls from any connected agent. Set separate rules for agent proposals and MCP execution. |
 | [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Limit resources and execution time for commands in local microVMs or Kubernetes with Kata (Enterprise). |
-| [Edge](https://openguardrails.com/docs/edge/) · In development | Control which AI apps and MCP servers can connect on enrolled devices and route selected traffic through the gateway. |
+| [Edge](https://openguardrails.com/docs/edge/) | Control which AI apps and MCP servers can connect on enrolled devices and route selected traffic through the gateway. |
 
 ## How policies work
 
@@ -105,7 +105,7 @@ say what you see, get back what to do. Everything below is a way to make that ca
 | Several models or providers, or models you host | **LLM Gateway**: one OpenAI-compatible endpoint, policies on every request and answer | available |
 | MCP servers | **MCP Gateway**: policies on every tool call and result | available |
 | Agents that talk to agents | **Agent Gateway** (A2A) | available |
-| Laptops with desktop agents (Cursor, Codex, …) | **Edge**: an endpoint agent that sends local AI traffic through the guardrails | in development |
+| Laptops with desktop agents (Cursor, Codex, …) | [**Edge**](edge/): manage AI apps and MCP servers, and route selected traffic through the gateway | [Build from source](edge/package/) for Linux or Apple Silicon macOS |
 | An agent you wrote | **API**: `POST /api/guardrails/evaluate`; in Rust, the `ogr-guardrails` crate in your process | available |
 | | **SDKs** for Python and TypeScript | planned |
 | A gateway already (Bifrost, Higress, LiteLLM, …) | **Gateway plugins** that call the guardrails from it | planned |
