@@ -1,12 +1,14 @@
 # openguardrails (npx launcher)
 
-Runs the [OpenGuardrails](https://openguardrails.com) gateway with one command:
+Use the launcher attached to the [OpenGuardrails release](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0) on Linux or macOS. Pin both the launcher and the gateway when testing an upgrade.
 
 ```bash
-npx -y openguardrails                       # gateway + Console on http://localhost:8080
-npx -y openguardrails --port 9000           # flags go to ogr-http
-npx -y openguardrails ogr init --guardrails recommended   # run the ogr CLI
-npx -y openguardrails --install-only        # just install; prints JSON with the binary paths
+export OGR_VERSION=v7.0.0
+LAUNCHER=https://github.com/openguardrails/openguardrails/releases/download/v7.0.0/openguardrails-7.0.0.tgz
+npx -y "$LAUNCHER"                       # gateway + Console on http://localhost:8080
+npx -y "$LAUNCHER" --port 9000           # flags go to ogr-http
+npx -y "$LAUNCHER" ogr init --guardrails recommended   # run the ogr CLI
+npx -y "$LAUNCHER" --install-only        # just install; prints JSON with the binary paths
 ```
 
 The launcher downloads the release archive for your platform (Linux x86_64/arm64, macOS arm64/x86_64), verifies
