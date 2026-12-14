@@ -13,7 +13,7 @@ out.mkdir(parents=True, exist_ok=True)
 rows = [json.loads(l) for l in src.read_text().splitlines()]
 
 GW = {  # name -> (label, version, color)
-    "ogr-refresh": ("OpenGuardrails", "main @ 4fdf2ec", "#16856b"),
+    "ogr-refresh": ("OpenGuardrails", "7.0.0", "#16856b"),
     "agentgateway": ("agentgateway", "1.7.0", "#2877c8"),
     "higress226": ("Higress", "2.2.6 + AI Proxy 2.0.4", "#8b48c9"),
     "bifrost": ("Bifrost", "2.4.0", "#dc8a24"),

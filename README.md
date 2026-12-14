@@ -251,7 +251,7 @@ number is the mean of 3 interleaved rounds. Full test conditions:
 
 | # | Gateway (version) | RPS | Latency P50 | Latency P99 | Gateway CPU / req | Errors |
 |---|---|---:|---:|---:|---:|---:|
-| **1** | **OpenGuardrails** main @ 4fdf2ec | **50,382** | **1.2 ms** | **2.2 ms** | **79 µs** | 0 |
+| **1** | **OpenGuardrails** 7.0.0 | **50,382** | **1.2 ms** | **2.2 ms** | **79 µs** | 0 |
 | 2 | agentgateway 1.7.0 | 38,669 | 1.6 ms | 2.7 ms | 103 µs | 0 |
 | 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 9,872 | 5.6 ms | 18.9 ms | 405 µs | 0 |
 | 4 | Bifrost 2.4.0 | 8,804 | 6.0 ms | 25.6 ms | 453 µs | 0 |
@@ -268,7 +268,7 @@ Bifrost, while using the least CPU per request.
 
 | # | Gateway (version) | RPS | TTFT P50 | TTFT P99 | End-to-end P99 | Gateway CPU / req | Errors |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **1** | **OpenGuardrails** main @ 4fdf2ec | **4,376** | **53.8 ms** | **67.3 ms** | 300.4 ms | **787 µs** | 0 |
+| **1** | **OpenGuardrails** 7.0.0 | **4,376** | **53.8 ms** | **67.3 ms** | 300.4 ms | **787 µs** | 0 |
 | 2 | agentgateway 1.7.0 | 4,311 | 54.5 ms | 67.6 ms | 297.9 ms | 815 µs | 0 |
 | 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 3,974 | 80.5 ms | 129.6 ms | 352.7 ms | 996 µs | 0 |
 | 4 | Bifrost 2.4.0 | 2,410 | 272.3 ms | 612.4 ms | 724.1 ms | 1,629 µs | 0 |

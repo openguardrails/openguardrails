@@ -26,7 +26,7 @@ in all 3 rounds.
 
 | Gateway | Version | Configuration |
 |---|---|---|
-| OpenGuardrails | `main` @ 4fdf2ec (pre-release, release build) | One OpenAI provider pointing at the mock; request logging and metrics off |
+| OpenGuardrails | 7.0.0 (pre-release benchmark build) | One OpenAI provider pointing at the mock; request logging and metrics off |
 | agentgateway | 1.7.0 | `llm.models`: one `openAI` model with `baseUrl` = mock |
 | Higress | 2.2.6 all-in-one + official AI Proxy plugin 2.0.4 | AI Proxy only (OpenAI provider, custom URL = mock); access log off; no other plugins |
 | Bifrost | 2.4.0 | One OpenAI provider with base URL = mock |
