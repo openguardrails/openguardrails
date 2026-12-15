@@ -1,6 +1,6 @@
 # OpenGuardrails
 
-**Open source guardrails for any AI agent.**
+**Open-source guardrails for any AI agent.**
 
 **Write a policy once. Enforce it across your agents, tools, and workflows.**
 
