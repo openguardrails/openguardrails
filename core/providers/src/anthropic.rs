@@ -194,6 +194,8 @@ impl Provider for AnthropicProvider {
                     return;
                 }
             }
+            // An EOF after message_delta can already carry partial usage.
+            yield Err(OgrError::upstream(502, "Anthropic stream ended before message_stop", None));
         }
         .boxed())
     }
@@ -547,6 +549,14 @@ pub fn to_anthropic_request(req: &ChatRequest, stream: bool) -> Result<Value, Og
                 json!({"type":"enabled","budget_tokens": b}),
             );
         }
+    }
+    if thinking_on
+        && let Some(binding) = x
+            .get("reasoning_block_binding")
+            .or_else(|| x.get("reasoning").and_then(|r| r.get("block_binding")))
+            .filter(|b| b.is_object())
+    {
+        body.get_mut("thinking").unwrap()["block_binding"] = binding.clone();
     }
     body.insert("max_tokens".into(), json!(max_tokens));
 
@@ -1854,4 +1864,24 @@ mod tests {
         assert_eq!(schema["properties"]["a"]["type"], "string");
         assert_eq!(schema["properties"]["b"]["type"], "string");
     }
+}
+
+// Bifrost #11067: preserve the caller's prefix mismatch policy.
+#[test]
+fn bifrost_reasoning_binding() {
+    let req = crate::responses::responses_to_chat(&serde_json::json!({
+        "model":"anthropic/claude","input":"hi",
+        "reasoning":{"effort":"high","block_binding":{"prefix_mismatch_behavior":"drop_block"}}
+    }))
+    .unwrap();
+    let body = to_anthropic_request(&req, false).unwrap();
+    assert_eq!(
+        body["thinking"]["block_binding"]["prefix_mismatch_behavior"],
+        "drop_block"
+    );
+    assert!(
+        crate::openai::chat_body(&req, "m", false)
+            .get("reasoning")
+            .is_none()
+    );
 }

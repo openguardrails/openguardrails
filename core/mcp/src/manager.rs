@@ -562,7 +562,10 @@ fn spawn_worker(entry: &Arc<ClientEntry>, settings: Arc<RwLock<McpSettings>>) {
 
 // ------------------------------------------------------------ manager
 
+type ClientConfigSource = Arc<dyn Fn() -> Arc<Value> + Send + Sync>;
+
 pub struct McpManager {
+    client_config: RwLock<Option<ClientConfigSource>>,
     engine: Arc<Engine>,
     pub(crate) store: Option<McpStore>,
     settings: Arc<RwLock<McpSettings>>,
@@ -598,6 +601,7 @@ impl McpManager {
         Self {
             engine,
             store,
+            client_config: RwLock::new(None),
             settings: Arc::new(RwLock::new(McpSettings::default())),
             clients: RwLock::new(Vec::new()),
             access: RwLock::new(None),
@@ -611,6 +615,89 @@ impl McpManager {
 
     pub fn engine(&self) -> &Arc<Engine> {
         &self.engine
+    }
+
+    /// Read the live gateway policy so a config update affects the next call.
+    pub fn set_client_config_source(
+        &self,
+        source: impl Fn() -> Arc<Value> + Send + Sync + 'static,
+    ) {
+        *self.client_config.write().unwrap() = Some(Arc::new(source));
+    }
+
+    pub(crate) fn tool_headers(
+        &self,
+        ctx: &Context,
+        cfg: &McpClientConfig,
+    ) -> Vec<(String, String)> {
+        let Some(names) = cfg.allowed_extra_headers.as_ref().filter(|a| !a.is_empty()) else {
+            return Vec::new();
+        };
+        let Some(source) = self.client_config.read().unwrap().clone() else {
+            return Vec::new();
+        };
+        let config = source();
+        let filter = &config["header_filter_config"];
+        let matches = |list: &str, key: &str| {
+            filter[list]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .any(|pattern| {
+                    let p = pattern.trim().to_ascii_lowercase();
+                    p.strip_suffix('*')
+                        .map_or_else(|| p == key, |prefix| key.starts_with(prefix))
+                })
+        };
+        ctx.headers
+            .iter()
+            .filter(|(k, _)| {
+                let key = k.as_str();
+                // Never replace gateway, transport, or configured authentication headers.
+                key.bytes().all(|b| !b.is_ascii_uppercase())
+                    && !matches!(
+                        key,
+                        "authorization"
+                            | "proxy-authorization"
+                            | "cookie"
+                            | "set-cookie"
+                            | "x-api-key"
+                            | "api-key"
+                            | "x-goog-api-key"
+                            | "x-auth-token"
+                            | "x-amz-security-token"
+                            | "x-amz-credential"
+                            | "host"
+                            | "content-length"
+                            | "content-type"
+                            | "connection"
+                            | "transfer-encoding"
+                            | "te"
+                            | "trailer"
+                            | "upgrade"
+                            | "accept"
+                            | "forwarded"
+                            | "keep-alive"
+                            | "proxy-authenticate"
+                            | "expect"
+                    )
+                    && !["x-ogr-", "x-bf-", "mcp-", "x-forwarded-", "x-mcp-"]
+                        .iter()
+                        .any(|p| key.starts_with(p))
+                    && !cfg
+                        .headers
+                        .iter()
+                        .flat_map(|h| h.keys())
+                        .any(|name| name.eq_ignore_ascii_case(key))
+                    && names
+                        .iter()
+                        .any(|name| name == "*" || name.eq_ignore_ascii_case(key))
+                    && matches("allowlist", key)
+                    && !matches("denylist", key)
+            })
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect()
     }
 
     pub fn settings(&self) -> McpSettings {
@@ -1097,7 +1184,15 @@ impl McpManager {
             None if is_per_user(&entry.config()) => {
                 self.invoke_per_user(ctx, &entry.config(), &call).await
             }
-            None => self.invoke(&entry, &call, progress::sink(ctx)).await,
+            None => {
+                self.invoke(
+                    &entry,
+                    &call,
+                    progress::sink(ctx),
+                    self.tool_headers(ctx, &cfg),
+                )
+                .await
+            }
         };
         for p in plugins[..ran].iter().rev() {
             if let Err(err) = p.post_mcp_hook(ctx, &call, &mut result).await {
@@ -1139,6 +1234,7 @@ impl McpManager {
         entry: &Arc<ClientEntry>,
         call: &McpToolCall,
         progress: Option<progress::ProgressSink>,
+        headers: Vec<(String, String)>,
     ) -> Result<McpToolResult, OgrError> {
         let settings = self.settings();
         let cfg = entry.config();
@@ -1154,7 +1250,7 @@ impl McpManager {
             .tool_execution_timeout
             .unwrap_or(settings.tool_execution_timeout);
         match session
-            .call_tool(&call.tool, &call.arguments, timeout, progress)
+            .call_tool_with_headers(&call.tool, &call.arguments, timeout, progress, &headers)
             .await
         {
             Ok(r) => Ok(r),

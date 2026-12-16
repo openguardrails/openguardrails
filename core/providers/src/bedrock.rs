@@ -191,7 +191,10 @@ impl Provider for BedrockProvider {
                 match next {
                     Some(Ok(b)) => buf.extend_from_slice(&b),
                     Some(Err(e)) => { yield Err(network_error(e)); return; }
-                    None => return,
+                    None => {
+                        if let Err(e) = dec.check_end(&buf) { yield Err(e); }
+                        return;
+                    }
                 }
                 while let Some(frame) = next_frame(&mut buf) {
                     match frame {
@@ -729,6 +732,17 @@ impl ConverseStreamDecoder {
         }
     }
 
+    fn check_end(&self, pending: &[u8]) -> Result<(), OgrError> {
+        if self.finish.is_none() || !pending.is_empty() {
+            return Err(OgrError::upstream(
+                502,
+                "Incomplete Bedrock Converse stream",
+                None,
+            ));
+        }
+        Ok(())
+    }
+
     pub fn decode(&mut self, f: &Frame) -> Result<Vec<ChatChunk>, OgrError> {
         let mtype = f
             .headers
@@ -958,6 +972,8 @@ mod tests {
         ));
         let mut buf = BytesMut::new();
         let mut dec = ConverseStreamDecoder::new("m");
+        // Bifrost #10823: incomplete provider streams must not be billed.
+        assert!(dec.check_end(&[]).is_err());
         let mut acc = ChunkAccumulator::default();
         // feed in two pieces to exercise partial frames
         let (a, b) = bytes.split_at(30);
@@ -969,6 +985,8 @@ mod tests {
                 }
             }
         }
+        assert!(dec.check_end(&buf).is_ok());
+        assert!(dec.check_end(&[1]).is_err());
         let r = acc.finish();
         assert_eq!(r.choices[0].message.text_content(), "Hi");
         assert_eq!(r.choices[0].finish_reason.as_deref(), Some("tool_calls"));

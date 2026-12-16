@@ -206,7 +206,7 @@ async fn mock_anthropic(headers: axum::http::HeaderMap, body: Bytes) -> Response
         .to_string();
     if req["stream"] == true {
         let ev = |name: &str, v: Value| format!("event: {name}\ndata: {v}\n\n");
-        return sse(vec![
+        let mut frames = vec![
             ev(
                 "message_start",
                 json!({"type":"message_start","message":{"id":"msg_1","model":req["model"],"usage":{"input_tokens":5,"output_tokens":1}}}),
@@ -229,7 +229,11 @@ async fn mock_anthropic(headers: axum::http::HeaderMap, body: Bytes) -> Response
                 json!({"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":3}}),
             ),
             ev("message_stop", json!({"type":"message_stop"})),
-        ]);
+        ];
+        if text == "truncate-after-usage" {
+            frames.pop();
+        }
+        return sse(frames);
     }
     Json(
         json!({"id":"msg_1","type":"message","role":"assistant","model":req["model"],
@@ -1139,4 +1143,16 @@ async fn claude_subscription_token_is_the_upstream_credential() {
     let (h, b) = seen.lock().unwrap().pop().unwrap();
     assert_eq!(h["authorization"], "Bearer sk-ant-oat01-mine");
     assert!(b.to_string().contains("[REDACTED]") && !b.to_string().contains("secret"));
+}
+
+// Bifrost #10823: a clean EOF is still a provider failure without message_stop.
+#[tokio::test]
+async fn bifrost_anthropic_missing_stop() {
+    let gw = gateway().await;
+    let (_, body) = post_json(
+        &format!("{gw}/v1/chat/completions"),
+        json!({"model":"claude/claude-x","stream":true,"messages":[{"role":"user","content":"truncate-after-usage"}]}),
+    )
+    .await;
+    assert!(body.contains("ended before message_stop"), "{body}");
 }

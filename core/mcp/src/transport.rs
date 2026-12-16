@@ -171,6 +171,13 @@ impl Router {
 pub trait Transport: Send + Sync {
     /// Send one message. Responses arrive through the [`Router`].
     async fn send(&self, msg: Value) -> Result<(), McpError>;
+    async fn send_with_headers(
+        &self,
+        msg: Value,
+        _headers: &[(String, String)],
+    ) -> Result<(), McpError> {
+        self.send(msg).await
+    }
     /// Called after a successful `initialize` with the negotiated protocol version.
     fn set_protocol_version(&self, _version: &str) {}
     async fn close(&self);
@@ -220,21 +227,12 @@ impl RpcClient {
     pub async fn request_with_progress(
         &self,
         method: &str,
-        mut params: Value,
+        params: Value,
         timeout: Duration,
         sink: ProgressSink,
     ) -> Result<Value, McpError> {
-        let route = ProgressRoute {
-            router: self.router.clone(),
-            token: uuid::Uuid::new_v4().to_string(),
-        };
-        self.router
-            .progress
-            .lock()
-            .unwrap()
-            .insert(route.token.clone(), sink);
-        params["_meta"]["progressToken"] = json!(route.token);
-        self.request(method, params, timeout).await
+        self.request_with_headers(method, params, timeout, Some(sink), &[])
+            .await
     }
 
     pub async fn request(
@@ -243,6 +241,31 @@ impl RpcClient {
         params: Value,
         timeout: Duration,
     ) -> Result<Value, McpError> {
+        self.request_with_headers(method, params, timeout, None, &[])
+            .await
+    }
+
+    pub(crate) async fn request_with_headers(
+        &self,
+        method: &str,
+        mut params: Value,
+        timeout: Duration,
+        sink: Option<ProgressSink>,
+        headers: &[(String, String)],
+    ) -> Result<Value, McpError> {
+        let _route = sink.map(|sink| {
+            let route = ProgressRoute {
+                router: self.router.clone(),
+                token: uuid::Uuid::new_v4().to_string(),
+            };
+            self.router
+                .progress
+                .lock()
+                .unwrap()
+                .insert(route.token.clone(), sink);
+            params["_meta"]["progressToken"] = json!(route.token);
+            route
+        });
         if !self.router.is_alive() {
             return Err(McpError::Closed);
         }
@@ -253,7 +276,7 @@ impl RpcClient {
             msg["params"] = params;
         }
         let fut = async {
-            self.transport.send(msg).await?;
+            self.transport.send_with_headers(msg, headers).await?;
             rx.await.map_err(|_| McpError::Closed)
         };
         let resp = match tokio::time::timeout(timeout, fut).await {
@@ -446,7 +469,7 @@ impl HttpTransport {
         tokio::spawn(async move {
             while let Some(msg) = rx.recv().await {
                 let Some(inner) = weak.upgrade() else { break };
-                if let Err(e) = inner.post(msg).await {
+                if let Err(e) = inner.post(msg, &[]).await {
                     tracing::debug!(error = %e, "failed to answer MCP server request");
                 }
             }
@@ -456,13 +479,17 @@ impl HttpTransport {
 }
 
 impl HttpInner {
-    async fn post(&self, msg: Value) -> Result<(), McpError> {
+    async fn post(&self, msg: Value, extra: &[(String, String)]) -> Result<(), McpError> {
         let mut req = self
             .client
             .post(&self.url)
             .header("content-type", "application/json")
             .header("accept", "application/json, text/event-stream");
-        for (k, v) in &self.headers {
+        for (k, v) in self.headers.iter().chain(
+            extra
+                .iter()
+                .filter(|(k, _)| !self.headers.iter().any(|(n, _)| n.eq_ignore_ascii_case(k))),
+        ) {
             req = req.header(k, v);
         }
         if let Some(s) = self.session_id.lock().unwrap().clone() {
@@ -538,7 +565,14 @@ impl HttpInner {
 #[async_trait]
 impl Transport for HttpTransport {
     async fn send(&self, msg: Value) -> Result<(), McpError> {
-        self.inner.post(msg).await
+        self.inner.post(msg, &[]).await
+    }
+    async fn send_with_headers(
+        &self,
+        msg: Value,
+        headers: &[(String, String)],
+    ) -> Result<(), McpError> {
+        self.inner.post(msg, headers).await
     }
 
     fn set_protocol_version(&self, version: &str) {
@@ -678,6 +712,20 @@ async fn sse_post(
 impl Transport for SseTransport {
     async fn send(&self, msg: Value) -> Result<(), McpError> {
         sse_post(&self.client, &self.endpoint, &self.headers, msg).await
+    }
+    async fn send_with_headers(
+        &self,
+        msg: Value,
+        extra: &[(String, String)],
+    ) -> Result<(), McpError> {
+        let mut headers = self.headers.clone();
+        headers.extend(
+            extra
+                .iter()
+                .filter(|(k, _)| !self.headers.iter().any(|(n, _)| n.eq_ignore_ascii_case(k)))
+                .cloned(),
+        );
+        sse_post(&self.client, &self.endpoint, &headers, msg).await
     }
 
     async fn close(&self) {

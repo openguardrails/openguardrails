@@ -316,7 +316,9 @@ ogr import vllm-sr config.yaml --name balance   # importing again under the name
 ```
 
 MCP: register servers with `ogr mcp-clients create` (stdio/http/sse/openapi; `auth_type` none,
-headers, oauth, per_user_oauth, per_user_headers). A virtual key reaches only the MCP clients in its
+headers, oauth, per_user_oauth, per_user_headers, client_credentials). For Auth0, set
+`client_credentials.audience` to the API identifier. Set `client_credentials.resource` to
+`""` to omit the resource parameter if the issuer requires that. A virtual key reaches only the MCP clients in its
 `mcp_configs` (`[{"mcp_client_name":"github","tools_to_execute":["get_issue"]}]`), clients with
 `allow_by_default`, and Virtual MCPs attached to it:
 

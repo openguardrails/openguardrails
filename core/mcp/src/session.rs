@@ -121,10 +121,22 @@ impl McpSession {
         timeout: Duration,
         progress: Option<ProgressSink>,
     ) -> Result<McpToolResult, McpError> {
+        self.call_tool_with_headers(name, arguments, timeout, progress, &[])
+            .await
+    }
+
+    pub(crate) async fn call_tool_with_headers(
+        &self,
+        name: &str,
+        arguments: &serde_json::Map<String, Value>,
+        timeout: Duration,
+        progress: Option<ProgressSink>,
+        headers: &[(String, String)],
+    ) -> Result<McpToolResult, McpError> {
         let params = json!({"name": name, "arguments": arguments});
         let r = match (&self.rpc, progress) {
-            (Backend::Rpc(rpc), Some(sink)) => {
-                rpc.request_with_progress("tools/call", params, timeout, sink)
+            (Backend::Rpc(rpc), sink) => {
+                rpc.request_with_headers("tools/call", params, timeout, sink, headers)
                     .await?
             }
             (rpc, _) => rpc.request("tools/call", params, timeout).await?,

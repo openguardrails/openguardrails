@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-use tokio::sync::{broadcast, mpsc, oneshot};
+use tokio::sync::{OwnedSemaphorePermit, Semaphore, broadcast, mpsc, oneshot};
 
 use super::model::{Log, McpToolLog};
 use super::store::LogStore;
@@ -20,6 +20,8 @@ use super::store::LogStore;
 pub struct WriterConfig {
     /// Bounded queue capacity (rows waiting to be written).
     pub queue_capacity: usize,
+    /// Shared serialized byte limit for pending LLM and MCP rows, including the current batch.
+    pub queue_bytes: u32,
     /// Max rows per transaction.
     pub batch_size: usize,
     /// Max time a row waits in a partial batch.
@@ -30,6 +32,7 @@ impl Default for WriterConfig {
     fn default() -> Self {
         Self {
             queue_capacity: 10_000,
+            queue_bytes: 64 * 1024 * 1024,
             batch_size: 256,
             flush_interval: Duration::from_millis(250),
         }
@@ -43,9 +46,14 @@ pub enum LogEvent {
     Mcp(Arc<McpToolLog>),
 }
 
-enum Op {
+#[derive(serde::Serialize, serde::Deserialize)]
+enum Row {
     Log(Box<Log>),
     Mcp(Box<McpToolLog>),
+}
+
+enum Op {
+    Row(Box<[u8]>, OwnedSemaphorePermit),
     Flush(oneshot::Sender<()>),
 }
 
@@ -53,6 +61,7 @@ enum Op {
 #[derive(Clone)]
 pub struct LogWriter {
     tx: mpsc::Sender<Op>,
+    bytes: Arc<Semaphore>,
     dropped: Arc<AtomicU64>,
     events: broadcast::Sender<LogEvent>,
 }
@@ -63,9 +72,11 @@ impl LogWriter {
         let (tx, rx) = mpsc::channel(cfg.queue_capacity.max(1));
         let (events, _) = broadcast::channel(1024);
         let dropped = Arc::new(AtomicU64::new(0));
+        let bytes = Arc::new(Semaphore::new(cfg.queue_bytes as usize));
         tokio::spawn(run(store, cfg, rx, events.clone(), dropped.clone()));
         Self {
             tx,
+            bytes,
             dropped,
             events,
         }
@@ -73,14 +84,22 @@ impl LogWriter {
 
     /// Queue a log row. Never blocks; drops (and counts) when the queue is full.
     pub fn enqueue(&self, log: Log) {
-        if self.tx.try_send(Op::Log(Box::new(log))).is_err() {
-            self.dropped.fetch_add(1, Ordering::Relaxed);
-        }
+        self.enqueue_row(Row::Log(Box::new(log)));
     }
 
-    /// Queue an MCP tool log row.
     pub fn enqueue_mcp(&self, log: McpToolLog) {
-        if self.tx.try_send(Op::Mcp(Box::new(log))).is_err() {
+        self.enqueue_row(Row::Mcp(Box::new(log)));
+    }
+
+    fn enqueue_row(&self, row: Row) {
+        // Reserve a slot first so a full queue never pays serialization cost.
+        if let Ok(slot) = self.tx.try_reserve()
+            && let Ok(data) = serde_json::to_vec(&row)
+            && let Ok(size) = u32::try_from(data.len())
+            && let Ok(permit) = self.bytes.clone().try_acquire_many_owned(size)
+        {
+            slot.send(Op::Row(data.into_boxed_slice(), permit));
+        } else {
             self.dropped.fetch_add(1, Ordering::Relaxed);
         }
     }
@@ -111,20 +130,18 @@ async fn run(
     events: broadcast::Sender<LogEvent>,
     dropped: Arc<AtomicU64>,
 ) {
-    let mut logs: Vec<Log> = Vec::new();
-    let mut mcp: Vec<McpToolLog> = Vec::new();
-    let mut waiters: Vec<oneshot::Sender<()>> = Vec::new();
+    let mut batch = Batch::default();
     loop {
         // Wait for the first item of a batch.
         let Some(first) = rx.recv().await else {
             break;
         };
         let mut closed = false;
-        push(first, &mut logs, &mut mcp, &mut waiters);
+        batch.push(first, &dropped);
         let deadline = tokio::time::Instant::now() + cfg.flush_interval;
-        while waiters.is_empty() && logs.len() + mcp.len() < cfg.batch_size {
+        while batch.waiters.is_empty() && batch.logs.len() + batch.mcp.len() < cfg.batch_size {
             match tokio::time::timeout_at(deadline, rx.recv()).await {
-                Ok(Some(op)) => push(op, &mut logs, &mut mcp, &mut waiters),
+                Ok(Some(op)) => batch.push(op, &dropped),
                 Ok(None) => {
                     closed = true;
                     break;
@@ -133,33 +150,47 @@ async fn run(
             }
         }
         // Drain whatever else is immediately available, up to the batch size.
-        while logs.len() + mcp.len() < cfg.batch_size {
+        while batch.logs.len() + batch.mcp.len() < cfg.batch_size {
             match rx.try_recv() {
-                Ok(op) => push(op, &mut logs, &mut mcp, &mut waiters),
+                Ok(op) => batch.push(op, &dropped),
                 Err(_) => break,
             }
         }
-        commit(&store, &mut logs, &mut mcp, &events, &dropped).await;
-        for w in waiters.drain(..) {
+        commit(&store, &mut batch.logs, &mut batch.mcp, &events, &dropped).await;
+        batch.permits.clear();
+        for w in batch.waiters.drain(..) {
             let _ = w.send(());
         }
         if closed {
             break;
         }
     }
-    commit(&store, &mut logs, &mut mcp, &events, &dropped).await;
 }
 
-fn push(
-    op: Op,
-    logs: &mut Vec<Log>,
-    mcp: &mut Vec<McpToolLog>,
-    waiters: &mut Vec<oneshot::Sender<()>>,
-) {
-    match op {
-        Op::Log(l) => logs.push(*l),
-        Op::Mcp(m) => mcp.push(*m),
-        Op::Flush(w) => waiters.push(w),
+#[derive(Default)]
+struct Batch {
+    logs: Vec<Log>,
+    mcp: Vec<McpToolLog>,
+    permits: Vec<OwnedSemaphorePermit>,
+    waiters: Vec<oneshot::Sender<()>>,
+}
+
+impl Batch {
+    fn push(&mut self, op: Op, dropped: &AtomicU64) {
+        match op {
+            Op::Row(bytes, permit) => {
+                match serde_json::from_slice(&bytes) {
+                    Ok(Row::Log(l)) => self.logs.push(*l),
+                    Ok(Row::Mcp(m)) => self.mcp.push(*m),
+                    Err(_) => {
+                        dropped.fetch_add(1, Ordering::Relaxed);
+                        return;
+                    }
+                }
+                self.permits.push(permit);
+            }
+            Op::Flush(w) => self.waiters.push(w),
+        }
     }
 }
 
@@ -214,4 +245,36 @@ pub fn spawn_retention(store: LogStore, days: u32, every: Duration) -> tokio::ta
             }
         }
     })
+}
+
+// Bifrost #11068: a handful of large rows can exhaust the byte budget.
+#[tokio::test]
+async fn bifrost_writer_byte_limit() {
+    let w = LogWriter::spawn(
+        LogStore::open_memory().await.unwrap(),
+        WriterConfig {
+            queue_bytes: 4096,
+            ..Default::default()
+        },
+    );
+    let row = Log {
+        id: "a".into(),
+        raw_request: "x".repeat(2400),
+        ..Default::default()
+    };
+    let mcp = McpToolLog {
+        id: "b".into(),
+        tool_name: "y".repeat(2000),
+        ..Default::default()
+    };
+    let mut events = w.subscribe();
+    w.enqueue(row);
+    w.enqueue_mcp(mcp.clone());
+    assert_eq!(w.dropped(), 1);
+    w.flush().await;
+    assert!(matches!(events.try_recv(), Ok(LogEvent::Log(_))));
+    w.enqueue_mcp(mcp);
+    w.flush().await;
+    assert!(matches!(events.try_recv(), Ok(LogEvent::Mcp(_))));
+    assert_eq!(w.dropped(), 1);
 }

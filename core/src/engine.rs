@@ -1879,6 +1879,31 @@ mod tests {
         assert!(chunks.iter().all(|c| c.raw.is_none()));
     }
 
+    // Bifrost #10823: upstream failure must not promote partial usage to a billable response.
+    #[tokio::test]
+    async fn bifrost_partial_usage_on_upstream_error() {
+        let (rec, seen, _) = recorder(false);
+        let chunk = ChatChunk {
+            usage: Some(ogr_schemas::Usage {
+                total_tokens: 17,
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        let state = PassThrough {
+            upstream: futures::stream::iter([Ok(chunk), Err(OgrError::bad_request("interrupted"))])
+                .boxed(),
+            acc: ChunkAccumulator::default(),
+            active: vec![rec],
+            ctx: Context::new(ogr_schemas::RequestType::ChatCompletionStream),
+            req: req("r/m", None),
+            transforms: false,
+            failure: None,
+        };
+        state.drain().await;
+        assert_eq!(seen.lock().unwrap().as_deref(), Some("err:interrupted"));
+    }
+
     #[tokio::test]
     async fn client_disconnect_still_drains_and_runs_end_hooks() {
         let e = raw_engine();

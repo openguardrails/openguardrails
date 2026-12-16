@@ -1269,3 +1269,37 @@ async fn shared_usage_between_nodes() {
     b.reset_usage_local(&[], &["rl".into()]);
     assert!(ok(&b));
 }
+
+// Bifrost #10082 and #10142: exhaust each scope before descending to the next.
+#[tokio::test]
+async fn bifrost_secondary_memberships() {
+    let (s, g) = setup().await;
+    for (scope, id) in [
+        ("team", "other"),
+        ("customer", "secondary"),
+        ("team", "primary"),
+    ] {
+        put_rule(
+            &s,
+            id,
+            json!({"name":id,"scope":scope,"scope_id":id,
+            "cel_expression":"true","targets":[{"provider":"openai","model":"gpt-4o","weight":1}]}),
+        )
+        .await;
+    }
+    g.reload().await.unwrap();
+    for (primary, teams, expected) in [
+        ("first", json!(["", "first", "other"]), "other"),
+        ("primary", json!(["other", "primary"]), "primary"),
+        ("first", json!([]), "secondary"),
+    ] {
+        let mut c = ctx(None);
+        c.team = Some(primary.into());
+        c.customer = Some("direct".into());
+        c.values.insert("team_ids".into(), teams);
+        c.values
+            .insert("customer_ids".into(), json!(["direct", "secondary"]));
+        g.evaluate(&mut c, &mut req("fast")).unwrap();
+        assert_eq!(c.values.get("routing_rule_name"), Some(&json!(expected)));
+    }
+}

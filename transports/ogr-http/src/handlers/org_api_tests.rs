@@ -1368,3 +1368,44 @@ async fn adaptive_routing_api() {
     assert_eq!(s, StatusCode::OK, "{v}");
     assert_eq!(v["released"], 2);
 }
+
+// Bifrost #10739: scoped managers only see registrations their role can reach.
+#[tokio::test]
+async fn bifrost_agent_registration_scope() {
+    let (app, state) = app_with(Some(
+        json!({"auth_config":{"admin_username":ADMIN,"admin_password":PW,"is_enabled":true}}),
+    ))
+    .await;
+    let (_, role) = as_admin(&app,"POST","/api/governance/rbac/roles",json!({
+        "name":"Agent viewer","dac":"own-data","permissions":[{"resource":"AgentGateway","operation":"View"}]
+    })).await;
+    create_user(
+        &app,
+        json!({"email":"agent@example.com","role_id":role["role"]["id"],"password":"viewer-123"}),
+    )
+    .await;
+    let token = login(&app, "agent@example.com", "viewer-123").await;
+    let gw = crate::handlers::agents::gateway(&state).await.unwrap();
+    for (name, public) in [("shared", true), ("private", false)] {
+        let req: ogr_a2a::CreateRequest = serde_json::from_value(json!({
+            "name":name,"agent_card_url":"https://agent.example.com/card","allow_by_default":public
+        }))
+        .unwrap();
+        gw.store()
+            .insert(&req.into_registration().unwrap())
+            .await
+            .unwrap();
+    }
+    let (s, v) = with_token(&app, &token, "GET", "/api/agents", Value::Null, &[]).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(v["count"], 1, "{v}");
+    assert_eq!(v["agents"][0]["name"], "shared");
+    let (s, _) = with_token(&app, &token, "GET", "/api/agents/private", Value::Null, &[]).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    assert_eq!(
+        as_admin(&app, "GET", "/api/agents/private", Value::Null)
+            .await
+            .0,
+        StatusCode::OK
+    );
+}

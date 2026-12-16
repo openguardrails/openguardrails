@@ -33,7 +33,9 @@ Only `transports/v*` tags are followed, never upstream `dev`.
 6. A ported feature is done when it works through the API and the CLI and is in the OpenAPI spec and the skill.
 7. UI: see below.
 8. `upstream.py verify`, then `advance` once nothing is `todo`, then `python3 scripts/gen_openapi.py` (it reads upstream's
-   spec at the new base).
+   spec at the new base). When `openapi_base` is pinned, only the reviewed MCP client operations and schema
+   follow the new base. Review the generated diff before moving the pin or removing it. The v2.9.1 pin
+   keeps deferred relay grants, sorting options and log filters out of the public API.
 
 Deferred rows stay in the ledger: `upstream.py list deferred` is the backlog.
 

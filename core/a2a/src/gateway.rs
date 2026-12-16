@@ -457,8 +457,17 @@ impl AgentGateway {
     }
 
     pub async fn create(&self, req: CreateRequest) -> Result<AgentRegistration, ManageError> {
+        self.create_as(req, None).await
+    }
+
+    pub async fn create_as(
+        &self,
+        req: CreateRequest,
+        creator: Option<String>,
+    ) -> Result<AgentRegistration, ManageError> {
         let _w = self.write_lock.lock().await;
-        let reg = req.into_registration().map_err(ManageError::bad)?;
+        let mut reg = req.into_registration().map_err(ManageError::bad)?;
+        reg.created_by = creator;
         if self
             .store
             .get(&reg.name)
@@ -493,8 +502,20 @@ impl AgentGateway {
         name: &str,
         req: UpdateRequest,
     ) -> Result<(AgentRegistration, AgentRegistration), ManageError> {
+        self.update_if(name, req, |_| true).await
+    }
+
+    pub async fn update_if(
+        &self,
+        name: &str,
+        req: UpdateRequest,
+        visible: impl FnOnce(&AgentRegistration) -> bool,
+    ) -> Result<(AgentRegistration, AgentRegistration), ManageError> {
         let _w = self.write_lock.lock().await;
         let prev = self.get(name).await?;
+        if !visible(&prev) {
+            return Err(ManageError::new(404, "agent not found"));
+        }
         let reg = req.apply(&prev).map_err(ManageError::bad)?;
         let rt = Runtime::new(reg.clone()).map_err(ManageError::bad)?;
         self.validate_upstream(&rt).await?;
@@ -511,8 +532,19 @@ impl AgentGateway {
     }
 
     pub async fn delete(&self, name: &str) -> Result<AgentRegistration, ManageError> {
+        self.delete_if(name, |_| true).await
+    }
+
+    pub async fn delete_if(
+        &self,
+        name: &str,
+        visible: impl FnOnce(&AgentRegistration) -> bool,
+    ) -> Result<AgentRegistration, ManageError> {
         let _w = self.write_lock.lock().await;
         let prev = self.get(name).await?;
+        if !visible(&prev) {
+            return Err(ManageError::new(404, "agent not found"));
+        }
         self.store
             .delete(name)
             .await

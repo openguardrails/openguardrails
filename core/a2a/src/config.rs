@@ -251,6 +251,8 @@ pub struct AgentRegistration {
     pub credential_origins: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub virtual_key_ids: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_by: Option<String>,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -259,6 +261,7 @@ impl AgentRegistration {
     /// Management-API view (`AgentRegistrationView`): secrets fully masked.
     pub fn view(&self) -> serde_json::Value {
         let mut r = self.clone();
+        r.created_by = None;
         r.discovery_auth = self.discovery_auth.as_ref().map(UpstreamAuth::redacted);
         r.runtime_auth = self.runtime_auth.as_ref().map(UpstreamAuth::redacted);
         serde_json::to_value(r).unwrap_or_default()
@@ -433,6 +436,7 @@ impl CreateRequest {
             runtime_auth: self.runtime_auth,
             credential_origins: normalize_origins(&self.credential_origins)?,
             virtual_key_ids: dedup(self.virtual_key_ids),
+            created_by: None,
             created_at: now,
             updated_at: now,
         })
@@ -469,6 +473,7 @@ impl UpdateRequest {
             runtime_auth: runtime,
             credential_origins: normalize_origins(&self.credential_origins)?,
             virtual_key_ids: dedup(self.virtual_key_ids),
+            created_by: stored.created_by.clone(),
             created_at: stored.created_at,
             updated_at: Utc::now(),
         })

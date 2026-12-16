@@ -350,6 +350,7 @@ impl OpenAiCompatProvider {
 pub const NON_OPENAI_PARAMS: &[&str] = &[
     "thinking",
     "reasoning_max_tokens",
+    "reasoning_block_binding",
     "context_management",
     "container",
     "mcp_servers",

@@ -296,6 +296,10 @@ pub(crate) fn wire_system_one(state: &AppState) {
 }
 
 pub fn router(state: SharedState) -> Router {
+    let store = state.store.clone();
+    state
+        .mcp
+        .set_client_config_source(move || store.client_config());
     handlers::routes()
         .fallback(ui::serve)
         .layer(axum::middleware::from_fn_with_state(

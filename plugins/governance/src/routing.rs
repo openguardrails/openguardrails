@@ -776,8 +776,10 @@ pub struct EvalInput {
     pub virtual_key_name: String,
     pub user_id: String,
     pub team_id: String,
+    pub team_ids: Vec<String>,
     pub team_name: String,
     pub customer_id: String,
+    pub customer_ids: Vec<String>,
     pub customer_name: String,
     pub complexity_tier: Option<String>,
     /// The id of the routing rule that routed the request (`routing_rule`;
@@ -796,14 +798,18 @@ pub struct EvalInput {
 impl EvalInput {
     pub fn scope_chain(&self) -> Vec<(String, String)> {
         let mut out = Vec::new();
-        for (scope, id) in [
-            ("virtual_key", &self.virtual_key_id),
-            ("user", &self.user_id),
-            ("team", &self.team_id),
-            ("customer", &self.customer_id),
+        // Primary first. Keep the scalar CEL identity stable while expanding eligibility.
+        for (scope, primary, others) in [
+            ("virtual_key", &self.virtual_key_id, &[][..]),
+            ("user", &self.user_id, &[][..]),
+            ("team", &self.team_id, self.team_ids.as_slice()),
+            ("customer", &self.customer_id, self.customer_ids.as_slice()),
         ] {
-            if !id.is_empty() {
-                out.push((scope.to_string(), id.clone()));
+            let mut seen = BTreeSet::new();
+            for id in std::iter::once(primary).chain(others) {
+                if !id.is_empty() && seen.insert(id) {
+                    out.push((scope.to_string(), id.clone()));
+                }
             }
         }
         out.push(("global".into(), String::new()));

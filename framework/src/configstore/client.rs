@@ -200,7 +200,15 @@ mod tests {
         )
         .await
         .unwrap();
+        // Bifrost #11103: an unrelated patch must preserve required headers.
+        s.update_client_config(&json!({"required_headers":["x-tenant"]}))
+            .await
+            .unwrap();
+        s.update_client_config(&json!({"initial_pool_size":50}))
+            .await
+            .unwrap();
         let c = s.client_config();
+        assert_eq!(c["required_headers"], json!(["x-tenant"]));
         assert_eq!(c["initial_pool_size"], 50);
         assert_eq!(c["compat"]["should_drop_params"], true);
         assert_eq!(

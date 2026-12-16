@@ -21,6 +21,7 @@ struct Server {
     expires_in: AtomicUsize,
     refuse: std::sync::atomic::AtomicBool,
     form: std::sync::Mutex<String>,
+    seen: std::sync::Mutex<Vec<HeaderMap>>,
 }
 
 /// Mint `tok-<n>`, for the right client only.
@@ -52,6 +53,9 @@ async fn mcp(State(s): State<Arc<Server>>, headers: HeaderMap, body: String) -> 
         return StatusCode::UNAUTHORIZED.into_response();
     }
     let msg: Value = serde_json::from_str(&body).unwrap();
+    if msg["method"] == "tools/call" {
+        s.seen.lock().unwrap().push(headers);
+    }
     match upstream::handle(&msg) {
         Some(reply) => Json(reply).into_response(),
         None => StatusCode::ACCEPTED.into_response(),
@@ -163,4 +167,50 @@ fn validates_redacts_and_keeps_secrets() {
     let mut c = cfg.clone();
     c.client_credentials = None;
     assert!(c.validate().is_err());
+}
+
+// Bifrost #10643: Auth0 audience is independent of RFC 8707 resource.
+#[tokio::test]
+async fn bifrost_auth0_audience() {
+    let (base, s) = start(3600).await;
+    let mut v = serde_json::to_value(config(&base)).unwrap();
+    v["client_credentials"]["audience"] = json!("api one");
+    v["client_credentials"]["resource"] = json!("");
+    let m = McpManager::new(Arc::new(Engine::default()), None);
+    m.add_client(serde_json::from_value(v).unwrap())
+        .await
+        .unwrap();
+    let form = s.form.lock().unwrap().clone();
+    assert!(form.contains("audience=api+one") && !form.contains("resource="));
+}
+
+// Bifrost #11059: headers are scoped to one call on a shared session.
+#[tokio::test]
+async fn bifrost_tool_header_filter() {
+    let (base, s) = start(3600).await;
+    let m = McpManager::new(Arc::new(Engine::default()), None);
+    let mut cfg = config(&base);
+    cfg.allowed_extra_headers = Some(vec![
+        "X-Agent-Token".into(),
+        "x-denied".into(),
+        "authorization".into(),
+    ]);
+    m.set_client_config_source(|| {
+        Arc::new(json!({"header_filter_config":{"allowlist":["*"],"denylist":["X-Den*"]}}))
+    });
+    m.add_client(cfg).await.unwrap();
+    let mut ctx = Context::new(RequestType::ChatCompletion);
+    for name in ["x-agent-token", "x-denied", "x-other", "authorization"] {
+        ctx.headers.insert(name.into(), "caller".into());
+    }
+    let tc = serde_json::from_value(
+        json!({"id":"1","type":"function","function":{"name":"svc-echo","arguments":"{}"}}),
+    )
+    .unwrap();
+    m.execute_chat_tool(&mut ctx, &tc).await.unwrap();
+    assert!(call(&m).await);
+    let seen = s.seen.lock().unwrap();
+    assert_eq!(seen[0]["x-agent-token"], "caller");
+    assert!(!seen[0].contains_key("x-other") && !seen[0].contains_key("x-denied"));
+    assert!(!seen[1].contains_key("x-agent-token"));
 }

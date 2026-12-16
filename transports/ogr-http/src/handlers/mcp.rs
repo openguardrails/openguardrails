@@ -1590,6 +1590,7 @@ mod tests {
     }
 
     #[tokio::test]
+    // Bifrost #11036: configured and submitted header casing may differ.
     async fn oauth_and_per_user_headers_flows() {
         use ogr_framework::configstore::VirtualKey;
         let base = protected_upstream().await;
@@ -1700,7 +1701,7 @@ mod tests {
             json!({"name": "perkey", "connection_type": "http",
                    "connection_string": format!("{base}/mcp"),
                    "auth_type": "per_user_headers", "per_user_header_keys": ["X-API-Key"],
-                   "user_headers": {"X-API-Key": "admin-k"}, "tools_to_execute": ["*"]}),
+                   "user_headers": {"x-api-key": "admin-k"}, "tools_to_execute": ["*"]}),
         )
         .await;
         assert_eq!(s, StatusCode::OK, "{v}");
@@ -1769,7 +1770,7 @@ mod tests {
             &app,
             "PUT",
             &format!("/api/mcp/per-user-headers/flows/{flow}"),
-            json!({"headers": {"X-API-Key": "k1"}}),
+            json!({"headers": {"x-api-key": "k1"}}),
         )
         .await;
         assert_eq!(s, StatusCode::OK, "{v}");

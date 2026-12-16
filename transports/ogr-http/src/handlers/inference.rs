@@ -272,7 +272,18 @@ pub async fn handle_responses(
     // Local previous_response_id: the stored chain becomes the history.
     let prepared = super::responses::prepare(state, headers, &v).await?;
     let mut req = responses_to_chat(prepared.body.as_ref().unwrap_or(&v))?;
-    let meta = meta_for(&v, &req.model);
+    let mut meta = meta_for(&v, &req.model);
+    let mut routed_wire = |ctx: &Context| {
+        let provider = ctx.provider.as_deref().unwrap_or_default();
+        let registry = state.engine.providers();
+        let base = registry
+            .get(provider)
+            .and_then(|entry| entry.config.custom_provider_config.as_ref())
+            .map(|custom| custom.base_provider_type.as_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or(provider);
+        meta.set_wire(base, ctx.model.as_deref().unwrap_or_default());
+    };
     if let Some(dp) = default_provider {
         resolve_request_models(&state.engine, headers, &mut req, dp);
     }
@@ -281,6 +292,7 @@ pub async fn handle_responses(
         let mut ctx = context(RequestType::Responses, headers, integration);
         prepared.mark(&mut ctx);
         let resp = state.engine.chat(&mut ctx, req).await?;
+        routed_wire(&ctx);
         let out = chat_to_responses_response(&resp, &meta);
         if let Some(s) = prepared.saver(&ctx, &model) {
             s.save(&out);
@@ -292,6 +304,7 @@ pub async fn handle_responses(
     let mut ctx = context(RequestType::ResponsesStream, headers, integration);
     prepared.mark(&mut ctx);
     let stream = state.engine.chat_stream(&mut ctx, req).await?;
+    routed_wire(&ctx);
     let saver = prepared.saver(&ctx, &model);
     let mut r = sse_response(async_stream::stream! {
         let mut stream = stream;

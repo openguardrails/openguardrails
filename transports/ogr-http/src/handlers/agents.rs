@@ -31,6 +31,7 @@ use ogr_a2a::{
 };
 use serde_json::{Value, json};
 
+use crate::handlers::identity::{Caller as Manager, Visibility};
 use crate::handlers::util::mgmt_error;
 use crate::state::{AppState, SharedState};
 
@@ -219,26 +220,59 @@ fn parse_body<T: serde::de::DeserializeOwned>(body: &Bytes, what: &str) -> Resul
 
 // ------------------------------------------------------- management
 
-async fn list_agents(State(state): State<SharedState>) -> Response {
+fn visible(vis: &Visibility, agent: &ogr_a2a::AgentRegistration) -> bool {
+    vis.all
+        || agent.allow_by_default
+        || agent
+            .created_by
+            .as_ref()
+            .is_some_and(|id| vis.creators.contains(id))
+        || agent
+            .virtual_key_ids
+            .iter()
+            .any(|id| vis.virtual_keys.contains(id))
+}
+
+macro_rules! agent_scope {
+    ($state:expr, $caller:expr) => {
+        match super::org::scoped(&$state, &$caller, "AgentGateway").await {
+            Ok((_, _, _, vis)) => vis,
+            Err(e) => return e.into_response(),
+        }
+    };
+}
+
+async fn list_agents(State(state): State<SharedState>, caller: Manager) -> Response {
+    let vis = agent_scope!(state, caller);
     let gw = gw!(state);
     match gw.list().await {
         Ok(list) => {
-            let agents: Vec<Value> = list.iter().map(|r| r.view()).collect();
+            let agents: Vec<Value> = list
+                .iter()
+                .filter(|r| visible(&vis, r))
+                .map(|r| r.view())
+                .collect();
             Json(json!({"count": agents.len(), "agents": agents})).into_response()
         }
         Err(e) => manage(e),
     }
 }
 
-async fn get_agent(State(state): State<SharedState>, Path(name): Path<String>) -> Response {
+async fn get_agent(
+    State(state): State<SharedState>,
+    Path(name): Path<String>,
+    caller: Manager,
+) -> Response {
+    let vis = agent_scope!(state, caller);
     let gw = gw!(state);
     match gw.get(&name).await {
-        Ok(r) => Json(r.view()).into_response(),
+        Ok(r) if visible(&vis, &r) => Json(r.view()).into_response(),
+        Ok(_) => manage(ManageError::new(404, "agent not found")),
         Err(e) => manage(e),
     }
 }
 
-async fn create_agent(State(state): State<SharedState>, body: Bytes) -> Response {
+async fn create_agent(State(state): State<SharedState>, caller: Manager, body: Bytes) -> Response {
     let req: CreateRequest = match parse_body(&body, "registration") {
         Ok(r) => r,
         Err(r) => return r,
@@ -247,7 +281,7 @@ async fn create_agent(State(state): State<SharedState>, body: Bytes) -> Response
         return r;
     }
     let gw = gw!(state);
-    match gw.create(req).await {
+    match gw.create_as(req, Some(caller.actor_id())).await {
         Ok(r) => (StatusCode::CREATED, Json(r.view())).into_response(),
         Err(e) => manage(e),
     }
@@ -256,6 +290,7 @@ async fn create_agent(State(state): State<SharedState>, body: Bytes) -> Response
 async fn update_agent(
     State(state): State<SharedState>,
     Path(name): Path<String>,
+    caller: Manager,
     body: Bytes,
 ) -> Response {
     let req: UpdateRequest = match parse_body(&body, "replacement") {
@@ -266,15 +301,21 @@ async fn update_agent(
         return r;
     }
     let gw = gw!(state);
-    match gw.update(&name, req).await {
+    let vis = agent_scope!(state, caller);
+    match gw.update_if(&name, req, |r| visible(&vis, r)).await {
         Ok((_, r)) => Json(r.view()).into_response(),
         Err(e) => manage(e),
     }
 }
 
-async fn delete_agent(State(state): State<SharedState>, Path(name): Path<String>) -> Response {
+async fn delete_agent(
+    State(state): State<SharedState>,
+    Path(name): Path<String>,
+    caller: Manager,
+) -> Response {
+    let vis = agent_scope!(state, caller);
     let gw = gw!(state);
-    match gw.delete(&name).await {
+    match gw.delete_if(&name, |r| visible(&vis, r)).await {
         Ok(_) => StatusCode::NO_CONTENT.into_response(),
         Err(e) => manage(e),
     }

@@ -995,6 +995,9 @@ impl OAuthService {
         if !cfg.scopes.is_empty() {
             form.push(("scope", cfg.scopes.join(" ")));
         }
+        if !cfg.audience.is_empty() {
+            form.push(("audience", cfg.audience.clone()));
+        }
         match cfg.resource.as_deref() {
             Some("") => {}
             Some(r) => form.push(("resource", r.to_string())),

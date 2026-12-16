@@ -45,6 +45,11 @@ pub fn per_user_header_keys(cfg: &McpClientConfig) -> Vec<String> {
         .unwrap_or_default()
 }
 
+// Existing credentials retain the header spelling used when they were saved.
+fn has_header(values: &BTreeMap<String, String>, key: &str) -> bool {
+    values.keys().any(|name| name.eq_ignore_ascii_case(key))
+}
+
 fn err500(e: impl std::fmt::Display) -> ManageError {
     ManageError::new(500, e.to_string())
 }
@@ -467,11 +472,12 @@ impl McpManager {
             OgrError::gateway(502, "mcp_tool_error", format!("Tool execution failed: {e}"))
         })?;
         let r = session
-            .call_tool(
+            .call_tool_with_headers(
                 &call.tool,
                 &call.arguments,
                 timeout,
                 crate::progress::sink(ctx),
+                &self.tool_headers(ctx, &conn),
             )
             .await;
         session.close().await;
@@ -505,7 +511,7 @@ impl McpManager {
             let required = per_user_header_keys(cfg);
             if let Some(c) = self.oauth.get::<HeaderCredential>(&key).await
                 && c.status == "active"
-                && required.iter().all(|k| c.headers.contains_key(k))
+                && required.iter().all(|k| has_header(&c.headers, k))
             {
                 let pairs: Vec<(String, String)> = c.headers.into_iter().collect();
                 return Ok(with_headers(cfg, &pairs));
@@ -608,7 +614,7 @@ impl McpManager {
     ) -> Result<usize, ManageError> {
         let missing: Vec<String> = per_user_header_keys(cfg)
             .into_iter()
-            .filter(|k| !values.contains_key(k))
+            .filter(|k| !has_header(&values, k))
             .collect();
         if !missing.is_empty() {
             return Err(ManageError::bad_request(format!(
@@ -665,11 +671,13 @@ impl McpManager {
         let required = per_user_header_keys(&snap.config);
         let values: BTreeMap<String, String> = values
             .into_iter()
-            .filter(|(k, v)| required.contains(k) && !v.is_empty())
+            .filter(|(k, v)| {
+                required.iter().any(|name| name.eq_ignore_ascii_case(k)) && !v.is_empty()
+            })
             .collect();
         let missing: Vec<String> = required
             .iter()
-            .filter(|k| !values.contains_key(*k))
+            .filter(|k| !has_header(&values, k))
             .cloned()
             .collect();
         if !missing.is_empty() {
@@ -778,7 +786,7 @@ impl McpManager {
                 .map(|x| per_user_header_keys(&x.config))
                 .unwrap_or_default();
             let status =
-                if c.status == "active" && !required.iter().all(|k| c.headers.contains_key(k)) {
+                if c.status == "active" && !required.iter().all(|k| has_header(&c.headers, k)) {
                     "needs_update"
                 } else {
                     c.status.as_str()

@@ -30,11 +30,19 @@ pub struct ResponsesMeta {
     pub created_at: u64,
     pub model: String,
     pub tool_kinds: HashMap<String, ToolKind>,
+    namespaces: HashMap<String, (String, String)>,
+    plaintext_args: bool,
     /// Request fields echoed on the response object.
     pub echo: Map<String, Value>,
 }
 
 impl ResponsesMeta {
+    /// Use the routed provider, including fallbacks, for the Codex plaintext marker.
+    pub fn set_wire(&mut self, base: &str, model: &str) {
+        self.plaintext_args = matches!(base, "anthropic" | "gemini")
+            || (base == "bedrock" && !model.contains("openai."));
+    }
+
     fn kind(&self, name: &str) -> ToolKind {
         self.tool_kinds
             .get(name)
@@ -144,6 +152,46 @@ fn output_to_text(o: Option<&Value>) -> String {
     }
 }
 
+// Chat tools share one name space. Use the same stable name in declarations,
+// forced choices and replay, even when history refers to a retired tool.
+fn flat_name(namespace: &str, name: &str) -> String {
+    use sha2::{Digest, Sha256};
+    let full = format!("{namespace}__{name}");
+    if full.len() <= 64
+        && full
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
+    {
+        full
+    } else {
+        format!(
+            "ns_{:.48}",
+            format!("{:x}", Sha256::digest(full.as_bytes()))
+        )
+    }
+}
+
+fn namespaced_tools(v: &Value) -> impl Iterator<Item = (&str, &str, &Value)> {
+    v["tools"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|t| t["type"] == "namespace")
+        .flat_map(|t| {
+            t["tools"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(move |f| {
+                    (f["type"] == "function").then_some((
+                        t["name"].as_str()?,
+                        f["name"].as_str()?,
+                        f,
+                    ))
+                })
+        })
+}
+
 /// Collects the tool kinds declared by a Responses request.
 pub fn tool_kinds(v: &Value) -> HashMap<String, ToolKind> {
     let mut out = HashMap::new();
@@ -210,13 +258,21 @@ pub fn meta_for(v: &Value, model: &str) -> ResponsesMeta {
     if echo["metadata"].is_null() {
         echo.insert("metadata".into(), json!({}));
     }
-    ResponsesMeta {
+    let mut meta = ResponsesMeta {
+        namespaces: namespaced_tools(v)
+            .map(|(ns, name, _)| (flat_name(ns, name), (ns.to_owned(), name.to_owned())))
+            .collect(),
+        plaintext_args: false,
         id: gen_id("resp_"),
         created_at: now_secs(),
         model: model.to_string(),
         tool_kinds: tool_kinds(v),
         echo,
+    };
+    if let Some((base, model)) = model.split_once('/') {
+        meta.set_wire(base, model);
     }
+    meta
 }
 
 /// OpenAI Responses request → canonical chat request.
@@ -325,7 +381,10 @@ pub fn responses_to_chat(v: &Value) -> Result<ChatRequest, OgrError> {
                     .to_string();
                 let (name, args) = match ty {
                     "function_call" => (
-                        item.get("name").and_then(Value::as_str).unwrap_or_default().to_string(),
+                        {
+                            let name = item["name"].as_str().unwrap_or_default();
+                            item["namespace"].as_str().map_or_else(|| name.to_owned(), |ns| flat_name(ns, name))
+                        },
                         item.get("arguments")
                             .and_then(Value::as_str)
                             .unwrap_or("{}")
@@ -407,11 +466,22 @@ pub fn responses_to_chat(v: &Value) -> Result<ChatRequest, OgrError> {
 
     // Tools.
     let mut tools = Vec::new();
-    for t in obj
-        .get("tools")
-        .and_then(Value::as_array)
+    let mut names = tool_kinds(v);
+    let mut flattened = Vec::new();
+    for (ns, name, f) in namespaced_tools(v) {
+        let flat = flat_name(ns, name);
+        if names.insert(flat.clone(), ToolKind::Function).is_some() {
+            return Err(OgrError::bad_request("ambiguous namespaced function name"));
+        }
+        let mut def = f.clone();
+        def["name"] = json!(flat);
+        flattened.push(def);
+    }
+    for t in v["tools"]
+        .as_array()
         .into_iter()
         .flatten()
+        .chain(&flattened)
     {
         let ty = t.get("type").and_then(Value::as_str).unwrap_or("function");
         let def = match ty {
@@ -512,7 +582,7 @@ pub fn responses_to_chat(v: &Value) -> Result<ChatRequest, OgrError> {
                 (Some("function" | "custom"), Some(n)) => {
                     extra.insert(
                         "tool_choice".into(),
-                        json!({"type":"function","function":{"name": n}}),
+                        json!({"type":"function","function":{"name": o.get("namespace").and_then(Value::as_str).map_or_else(|| n.to_owned(), |ns| flat_name(ns,n))}}),
                     );
                 }
                 (Some("local_shell"), _) => {
@@ -532,6 +602,12 @@ pub fn responses_to_chat(v: &Value) -> Result<ChatRequest, OgrError> {
         .and_then(Value::as_str)
     {
         extra.insert("reasoning_effort".into(), Value::String(e.into()));
+    }
+    if let Some(binding) = v
+        .pointer("/reasoning/block_binding")
+        .filter(|b| b.is_object())
+    {
+        extra.insert("reasoning_block_binding".into(), binding.clone());
     }
     if let Some(f) = obj.get("text").and_then(|t| t.get("format")) {
         match f.get("type").and_then(Value::as_str) {
@@ -647,10 +723,20 @@ fn call_item(meta: &ResponsesMeta, id: &str, call_id: &str, name: &str, args: &s
                               "timeout_ms": a.get("timeout_ms").cloned().unwrap_or(Value::Null),
                               "env": {}}})
         }
-        ToolKind::Function => json!({
-            "id": id, "type":"function_call","status":"completed",
-            "call_id": call_id, "name": name, "arguments": args,
-        }),
+        ToolKind::Function => {
+            let mut item = json!({
+                "id": id, "type":"function_call","status":"completed",
+                "call_id": call_id, "name": name, "arguments": args,
+            });
+            if let Some((ns, original)) = meta.namespaces.get(name) {
+                item["namespace"] = json!(ns);
+                item["name"] = json!(original);
+                if meta.plaintext_args {
+                    item["encrypted_function_args"] = json!([]);
+                }
+            }
+            item
+        }
     }
 }
 
@@ -992,9 +1078,11 @@ impl ResponsesStreamEncoder {
                     let name = tc.function.name.clone().unwrap_or_default();
                     if self.meta.kind(&name) == ToolKind::Function {
                         let oi = self.output_index();
+                        let mut item = call_item(&self.meta, &id, &call_id, &name, "");
+                        item["status"] = json!("in_progress");
                         out.push(self.ev(
                             "response.output_item.added",
-                            json!({"output_index": oi, "item": {"id": id, "type":"function_call","status":"in_progress","call_id": call_id,"name": name,"arguments": ""}}),
+                            json!({"output_index": oi, "item": item}),
                         ));
                     }
                     self.open = Some(Open::Call {
@@ -1293,4 +1381,39 @@ mod tests {
         let req = responses_to_chat(&json!({"model":"m","input":"x"})).unwrap();
         assert!(!req.extra.contains_key("logprobs"));
     }
+}
+
+// Bifrost #10925, #11001: translated collaboration calls contain plaintext.
+#[test]
+fn bifrost_codex_namespaces() {
+    let v = json!({"model":"gemini/m","input":[{"type":"function_call","name":"spawn_agent","namespace":"collaboration",
+        "call_id":"a","arguments":"{}","encrypted_function_args":["sealed"]}],
+        "tools":[{"type":"namespace","name":"collaboration","tools":[{"type":"function","name":"spawn_agent","parameters":{"type":"object"}}]}]});
+    let req = responses_to_chat(&v).unwrap();
+    let body = serde_json::to_value(&req).unwrap();
+    let flat = body["tools"][0]["function"]["name"].as_str().unwrap();
+    assert_eq!(
+        body["messages"][0]["tool_calls"][0]["function"]["name"],
+        flat
+    );
+    assert!(!body.to_string().contains("sealed"));
+    let meta = meta_for(&v, "gemini/m");
+    let item = call_item(&meta, "fc_a", "a", flat, "{}");
+    assert_eq!(item["name"], "spawn_agent");
+    assert_eq!(item["namespace"], "collaboration");
+    assert_eq!(item["encrypted_function_args"], json!([]));
+    let mut encoder = ResponsesStreamEncoder::new(meta);
+    let chunk = serde_json::from_value(json!({"id":"c","model":"m","choices":[{"index":0,"delta":{"tool_calls":[{"id":"a","index":0,"type":"function","function":{"name":flat,"arguments":"{}"}}]}}]})).unwrap();
+    let mut events = encoder.push(&chunk);
+    events.extend(encoder.finish());
+    for ty in ["response.output_item.added", "response.output_item.done"] {
+        let event = events.iter().find(|e| e["type"] == ty).unwrap();
+        assert_eq!(event["item"]["namespace"], "collaboration");
+        assert_eq!(event["item"]["encrypted_function_args"], json!([]));
+    }
+    assert!(
+        call_item(&meta_for(&v, "deepseek/m"), "fc_a", "a", flat, "{}")
+            .get("encrypted_function_args")
+            .is_none()
+    );
 }

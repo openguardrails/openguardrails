@@ -373,3 +373,209 @@ ebc2e80308fa	2026-11-27	na	release	plugins/prompts: bump core to v1.17.0 and fra
 c4cf74388f15	2026-11-27	na	release	plugins/semanticcache: bump core to v1.17.0 and framework to v1.14.0 --skip-ci		auto: version bump / generated file
 155e04a58d7e	2026-11-27	na	release	plugins/telemetry: bump core to v1.17.0 and framework to v1.14.0 --skip-ci		auto: version bump / generated file
 d979e72f205e	2026-11-27	na	release	transports: update dependencies --skip-ci		auto: version bump / generated file
+1761bbe66f41	2026-11-27	na	docs,release	Adds changelog for v2.7.0 --skip-ci		auto: only docs, release
+ba74b6484f08	2026-11-27	na	tests	test(warp): accept count_logs for the topics drill-down case (#10590)		auto: only tests
+f4bc6c8e0200	2026-11-27	na	docs	enterprise changelog		auto: only docs
+b437a23dfbed	2026-11-27	na	helm	docs(helm): add relay body_overrides and job entries to the 2.1.50 changelog (#10576)		Bifrost documentation only; OGR documents its own supported interfaces.
+e0255aac82e5	2026-12-01	ported	contract,core,helm,mcp,ui	fix: send an audience on client_credentials token requests for Auth0 (#10643)		Optional client_credentials.audience in token form and cache identity, independent of resource; no UI or Helm changes.
+517583ac96fb	2026-12-01	na	anthropic,bedrock,core	fix: stop stripping thinking on prefix binding 400s and forward block_binding to Azure (#10638) --skip-ci		No thinking-stripping retry on binding failures in OGR; Azure uses the OpenAI chat adapter.
+59e944be1cdd	2026-11-30	na	release	core changelog (#10646) --skip-ci		auto: only release
+69b57f119923	2026-12-01	deferred	core,mcp	fix(mcp): mirror x-mcp-header params into Mcp-Param-* headers on 2026-07-28 calls (#10606)		MCP protocol negotiation, CIMD and code-mode descriptions need client compatibility work beyond header forwarding.
+093b91f34c2f	2026-11-30	na	anthropic,core,openai	fix(core): reuse upstream HTTP keep-alive connections across Anthropic and OpenAI SSE streams (#10504)		Rust provider instances already reuse reqwest clients for SSE.
+e06d9322ecab	2026-12-01	deferred	http,integrations	fix: record error type on the root span for requests refused on SDK routes (#10668)		Separate observability changes; review cardinality, payload retention and connector configuration.
+92120710fb9b	2026-12-01	deferred	ui	fix(ui): show every access profile's budget on a managed virtual key (main) (#10693)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+74cbaa846963	2026-12-01	deferred	http,logstore	feat(logstore): group model rankings and histogram by model across providers (#10657)		Coordinate log filters, rankings and app icons with the next dashboard sync.
+2d6bd88d0260	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+7c16aba7c1fd	2026-12-01	deferred	ui	feat(ui): group by model toggle on the Model Rankings tab (#10658)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+51177f25c205	2026-12-01	na	configstore	fix(configstore): drop the virtual key budget sort join and add id and relation-free list params (#10665)		OGR uses local governance snapshots, no SQL budget sort join.
+f62198f234af	2026-12-01	deferred	http	feat(governance): sort the virtual key list by budget and rate limit usage (#10666)		Keep existing management response and sort contracts pending joint API and dashboard changes.
+1f302b8e6f7d	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+9010ffcc599b	2026-12-01	deferred	ui	feat(ui): sort menus on the virtual key Budget and Rate Limits columns (#10667)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+3f0dc69560e7	2026-12-01	deferred	http	feat(governance): sort the team and customer lists by name, counts and usage (#10670)		Keep existing management response and sort contracts pending joint API and dashboard changes.
+922729e0b9df	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+c4ab09f9e1ff	2026-12-01	deferred	ui	feat(ui): sort headers on the customer and team tables (#10671)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+b560d995ab12	2026-12-01	deferred	http,ui	feat(governance): sort lists by budget limit (#10672)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+2b56c401db94	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+0c02fd3e82ed	2026-12-01	na	tests	test(e2e): cover the sort headers on the virtual key, team and customer tables (#10673)		auto: only tests
+6f5181ac3228	2026-12-01	deferred	contract,governance,ui,vectorstore	feat(vectorstore): add pgvector backend (#10304)		pgvector needs an additional database backend and deployment tests.
+5e377e5a859b	2026-12-01	deferred	helm	feat(helm): add pgvector vector store type (#10389)		pgvector needs an additional database backend and deployment tests.
+bab0d204a5c7	2026-12-01	na	docs	docs(vectorstore): document pgvector and complete the vector store lists (#10691)		auto: only docs
+0b9e82380b16	2026-12-01	deferred	http,ui	feat(governance): sort lists by token and request limit (#10674)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+51cb70eab912	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+acb878cc36f9	2026-12-01	deferred	ui	fix(ui): table cell tooltips let clicks through (#10688)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+7e95c43a364b	2026-12-01	na	tests	test(e2e): match sort_order as well as order in the sort helper (#10697)		auto: only tests
+437289152fcc	2026-12-02	deferred	http	feat(governance): redact_values param on virtual key list and get (#10699)		Keep existing management response and sort contracts pending joint API and dashboard changes.
+6c169e0a5050	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+59e047d18e63	2026-12-02	deferred	http,logging,ui	fix: reload custom user agent mappings on every node and serve their logos to dashboard viewers (#10701)		Coordinate log filters, rankings and app icons with the next dashboard sync.
+0fe19553a562	2026-12-01	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+5c5f40831026	2026-12-02	na	gemini	fix: gemini stream arguments delta (#10656)		Responses encoder generates short independent item IDs and emits function argument deltas from canonical chunks.
+e9361848af40	2026-12-02	na	core,openai	feat: responses api models on vertex provider (#10582)		No Vertex Responses adapter in OGR.
+e8d22b9cac8c	2026-12-02	na	contract,helm	docs: document attribute project rules API and minSessionDuration setting (#10559)		Bifrost documentation only; OGR documents its own supported interfaces.
+52bad65eb8ec	2026-12-02	deferred	helm	feat(helm): add scim minSessionDuration setting (#10560)		Separate SCIM and Warp identity features outside the current gateway fixes.
+d48c05c6430c	2026-12-02	deferred	anthropic,bedrock,core	fix: retry with drop_block on a preserved thinking error (#10708)		Keep thinking history intact unless caller requests drop_block; no automatic retry changing conversation history.
+b5bb7a78bc2b	2026-12-02	na	release,tests	chore: update mcp-go version to latest fork tag (#10707)		auto: only release, tests
+c70412326eac	2026-12-02	na	gemini	fix: trim trailing orphaned reasoning items when resuming interrupted vertex gemini responses (#10669)		No Vertex Responses adapter in OGR.
+5d0bb99b8b5f	2026-12-02	na	anthropic,openai	fix: bound anthropic responses item ids to 64 characters for openai replay (#10675)		Responses encoder generates short independent item IDs and emits function argument deltas from canonical chunks.
+f4a32c3d3ed5	2026-12-02	na	bedrock,core,gemini	fix: bound recursive tool schema maps for vertex gemini and share schema ref helpers (#10663)		No Vertex schema ref expansion; Gemini clean_schema traverses owned JSON without dereferencing refs.
+ea2b4756128e	2026-12-02	na	core	fix: withhold deferred tools on gemini generateContent until a client tool search loads them (#10712)		Gemini chat translation has no deferred tool search protocol.
+bf745cedcbe5	2026-12-02	na	tests	test: add e2e provider harness cases for vertex recursive tool schemas, reasoning retry, and long Claude history IDs (#10664)		auto: only tests
+ee2a55a0c1a2	2026-12-02	na	tests	chore: harness test fixes (#10737)		auto: only tests
+197193fe16ca	2026-12-02	deferred	a2a,ui	fix: refetch saved agent cards with their stored credentials (#10738)		New stored-card inspection route needs a separate credential reuse and scope review.
+8474c292e2bb	2026-12-02	ported	configstore	fix: apply data access control to agent registration reads (#10739)		Scope registration list/get and locked update/delete by creator, public access and visible virtual keys; OGR lacks agent profile grants.
+f4c3ae0bbfdf	2026-12-02	deferred	gemini	fix(gemini): trim trailing unsigned reasoning and flush pending function responses (main) (#10741)		Replay repair, video metadata and vLLM reasoning aliases need independent wire fixtures.
+fdf789add92d	2026-12-02	na	governance	docs: correct governance baseline comments for in-place propagation (#10740)		Bifrost documentation only; OGR documents its own supported interfaces.
+a3fc5cf8961c	2026-12-02	na	docs	edge changelog		auto: only docs
+1ed72b13c20d	2026-12-02	na	tests	chore: harness test fixes (#10746)		auto: only tests
+0393f279a0c4	2026-12-02	na	ci,tests	fix: apply --skip-core-test exclusions to tests_only runs in release pipeline (#10743)		auto: only ci, tests
+31fd410e9bff	2026-12-02	na	tests	test: stabilize flaky tests for model catalog blacklist, matview refresh cancellation, and model_group_by filter (#10744)		auto: only tests
+82368eecd174	2026-12-02	na	ci	test: add v2.7.0 migration fixtures for service tier, mcp client credentials, and related fields (#10753)		auto: only ci
+5a3b9c611534	2026-12-02	deferred	governance	fix(routing): classify Claude Code side requests without changing the agent's complexity tier state (#10750)		Evaluate Claude side-request classification against OGR signal session state before changing routing.
+7bc427801ddd	2026-12-02	na	docs	docs(routers): document Claude Code side request handling with `CLAUDE_CODE_GATEWAY_HINT_HEADERS` (#10751)		auto: only docs
+5d51d22edd41	2026-12-02	na	tests	chore: harness test fixes (#10767)		auto: only tests
+914caf87e1f9	2026-12-02	na	governance	fix(governance): declare policy_access_denied on the credential-required refusal (#10355) (#10780)		Upstream refusal declaration is for the Go governance error type; OGR uses OgrError.
+12ce7ee8c0d7	2026-12-02	deferred	configstore,contract,core,http,ui	feat(warp): virtual key for callers with no user identity (#10356) (#10781)		Separate SCIM and Warp identity features outside the current gateway fixes.
+0bc657dd7db7	2026-12-02	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+7e22fe10f8c7	2026-12-03	deferred	configstore,contract,helm,http,mcp,ui	feat: allow for editable client name, url and logo url in CIMD documents (#10777)		MCP protocol negotiation, CIMD and code-mode descriptions need client compatibility work beyond header forwarding.
+71719a2961bd	2026-12-02	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+c336fb10e185	2026-12-03	na	docs	docs: custom metadata field for cimd (#10779)		auto: only docs
+2b473f941ed0	2026-12-02	na	release,tests	dep updates		auto: only release, tests
+057fb6516106	2026-12-02	na	release	changelog for 2.8.0 (#10782) --skip-core-test		auto: only release
+522450263e0d	2026-12-02	na	release	framework: bump core to v1.18.0 --skip-ci		auto: version bump / generated file
+08edefb2a88c	2026-12-02	na	release	plugins/compat: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+95156ef0ca16	2026-12-02	na	release	plugins/governance: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+69ac0ada7c3c	2026-12-02	na	release	plugins/jsonparser: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+527bf22023d9	2026-12-02	na	release	plugins/logging: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+0c274dc80d00	2026-12-02	na	release	plugins/maxim: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+db6cda7cb05e	2026-12-02	na	release	plugins/mocker: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+c09d64b3ebc9	2026-12-02	na	release	plugins/modelcatalogresolver: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+1981b86a95a2	2026-12-02	na	release	plugins/otel: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+ce9fbe843a29	2026-12-02	na	release	plugins/prompts: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+d720dc005b5b	2026-12-02	na	release	plugins/routing: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+01f39d8ac083	2026-12-02	na	release	plugins/semanticcache: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+f3a73797df99	2026-12-02	na	release	plugins/telemetry: bump core to v1.18.0 and framework to v1.15.0 --skip-ci		auto: version bump / generated file
+310ffd6e4a27	2026-12-02	na	release	transports: update dependencies --skip-ci		auto: version bump / generated file
+13d7722d74a4	2026-12-02	na	docs,release	Adds changelog for v2.8.0 --skip-ci		auto: only docs, release
+31c359d59527	2026-12-02	na	docs	enterprise changelog		auto: only docs
+77b1e11586f9	2026-12-03	deferred	ui	chore(ui): add Dash Security guardrail logos for light and dark themes (#10512)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+40155dd4b186	2026-12-03	deferred	anthropic	feat(anthropic): send model descriptions and catalog display names on /anthropic/v1/models (#10795)		Model catalog enrichment and raw event logging are separate from thinking conversion.
+b412b1f1a638	2026-12-04	deferred	logstore	refactor(logstore): extract object bucket config and key helpers into an embedded objectTarget (#10724)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+0413d7e3baac	2026-12-04	deferred	contract,logstore	feat(logstore): object storage peers for reading and deleting payloads across regions (#10725)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+3607963069df	2026-12-04	deferred	logstore	feat(logstore): record object_store_id for offloaded log payloads (#10726)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+392b83d3f37b	2026-12-04	deferred	logstore	feat(logstore): read and delete offloaded log payloads from peer object stores by object_store_id (#10727)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+4a44b0e8917c	2026-12-04	na	docs	docs(logs): multi-region object storage peers for a shared logs database (#10728)		auto: only docs
+4c11c20a573e	2026-12-04	na	object store not ported	fix(objectstore): sanitize Azure metadata names to valid C# identifiers (#10731)		auto: object store not ported
+7a21ca834d56	2026-12-04	deferred	configstore,logstore	feat(logstore): configurable S3 object tags per log table (#10732)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+2beefef064f4	2026-12-04	deferred	configstore	feat(configstore): configurable object storage tags for log tables in client config (#10733)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+eb7d0250fa1e	2026-12-04	deferred	contract,http,logstore	feat(logstore): configurable object storage tags for log objects (#10734)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+1e843ac8b4f9	2026-12-04	deferred	ui	feat(ui): configure object storage tags in logging settings (#10735)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+539fe2fd8836	2026-12-04	deferred	helm	feat(logging): configurable object storage tags for log objects (#10736)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+004a71602637	2026-12-04	na	ci,tests	test(e2e): multi-region object storage cell in the log-store matrix (#10808)		auto: only ci, tests
+21aa28fd3b31	2026-12-03	ported	anthropic,bedrock,core	fix(core): bill partial stream usage only when Bifrost ended the stream (#10823)		Reject truncated Anthropic/Bedrock streams. Provider errors bypass usage recording; disconnect drains upstream. No new idle-timeout charge.
+505454f51d9b	2026-12-04	na	ci	chore(agents): require warp tool coverage for new searchfilters fields (#10778)		auto: only ci
+6fc501bdd3c8	2026-12-04	na	ci,tests	test(relays): harness and e2e cases for the relay fixes (#10500)		auto: only ci, tests
+a9c3fcacb699	2026-12-04	deferred	configstore,contract,core,http,relays,ui	feat(relay): give routes stable IDs stored in their own table so grants can name them (#10587)		Review relay route identity, grants and header policy together before changing relay authorization.
+5be73054fcdf	2026-12-04	deferred	configstore,contract,core,governance,http,logging,relays,ui	feat(relay): grant virtual keys access per relay route (#10588)		Review relay route identity, grants and header policy together before changing relay authorization.
+d042e529dd5b	2026-12-04	na	core,governance,http,relays	refactor(relay): look up a status check's start route in governance access only when needed (#10640)		No per-route relay grant lookups until the relay grant schema is adopted.
+d85d1812c748	2026-12-04	na	job accounting not ported	fix(jobaccounting): release job claims even when the settle context has ended (#10796)		auto: job accounting not ported
+2ac28004b09e	2026-12-04	na	configstore,logstore,relays	fix(relay): remove the job id length cap and widen job id columns to text (#10798)		No upstream relay job length check or bounded varchar migration in the Rust relay store.
+93c9ed6e7f27	2026-12-04	na	docs	docs(guardrails): add Dash Security guardrail provider documentation (#10830)		auto: only docs
+f5dc27585843	2026-12-04	deferred	bedrock	feat: list region prefixed models in bedrock list models call (#10210)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+2cea52cd6119	2026-12-04	deferred	core,openai	fix: databricks thought signature round trip (#10799)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+77d550a84b14	2026-12-04	na	core,gemini,integrations	fix: stream vertex gemini tool call outputs (#10801)		No Vertex Responses adapter in OGR.
+18efc23e88e1	2026-12-04	deferred	catalog,configstore,core,http,ui	fix: azure avatar pricing (#10809)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+2b62fd621632	2026-12-04	deferred	anthropic,configstore,contract,core,http,logging,openai,ui	feat: option to capture raw request/response only on failed provider requests (#10790)		Separate observability changes; review cardinality, payload retention and connector configuration.
+2db4d2fd2393	2026-12-04	na	helm	docs: add per-route relay access with `relay_configs` (#10641)		Bifrost documentation only; OGR documents its own supported interfaces.
+93c4c4642a06	2026-12-04	deferred	helm	feat(helm): sync helm chart with config schema for Warp virtual key and object storage peers (#10836)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+c73959b2a255	2026-12-04	na	gemini	fix: gate eager input streaming for vertex (#10837)		No Vertex Responses adapter in OGR.
+a92504e53cab	2026-12-05	deferred	core,http,openai,plugins,ui	feat(fireworks): add native Rune decision model support via `/v1/systemone` (#10846)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+e37ab5f4471f	2026-12-05	deferred	contract,core,logging,ui	feat: add support for custom_labels in OTEL metrics (#10848)		Separate observability changes; review cardinality, payload retention and connector configuration.
+a5e19e957e01	2026-12-04	deferred	logstore	feat(logstore): match logs for object storage routes (#9143)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+eb130861f602	2026-12-04	deferred	contract,logstore	feat(logstore): accept object_storage_routes in logs_store config (#9144)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+555520ee8dc4	2026-12-04	deferred	logstore	refactor(logstore): share the payload encoder across object stores (#9145)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+9cf175ffc48a	2026-12-04	deferred	logstore	feat(logstore): async writer that copies logs to route buckets (#9146)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+a67fb7ef3b71	2026-12-04	deferred	logstore	feat(logstore): copy matching logs to route buckets from the hybrid store (#9147)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+0b51f2bc40b5	2026-12-04	deferred	logstore	feat(logstore): copy logs of excluded request types to route buckets (#9148)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+25c1f7eead05	2026-12-04	deferred	logstore	feat(logstore): count copies written and dropped per route (#9149)		Object storage tags, peers and routes require a separate storage and retention design beyond the SQLite writer.
+0cefcbf7efde	2026-12-06	deferred	contract	feat(config): add audit_logs.connectors to the config schema (#10874)		Separate observability changes; review cardinality, payload retention and connector configuration.
+636e353672b5	2026-12-07	deferred	contract,core,helm,http,logstore,ui	chore(v2.9.0): cherry-pick guardrail fail_closed, exclude_system_prompt and logs filters (#10911)		Compare with OGR permissions and guardrail review flow before adding classifier settings, failure policy or log filters.
+f9c106735f1e	2026-12-07	deferred	core,gemini,openai	fix: gemini generateContent api videoMetadata (#10877)		Replay repair, video metadata and vLLM reasoning aliases need independent wire fixtures.
+5d5c4f3fe3e5	2026-12-07	deferred	configstore,contract,core,http	feat(config): configure and persist safeguard classifier models (#10812)		Compare with OGR permissions and guardrail review flow before adding classifier settings, failure policy or log filters.
+deebdc905954	2026-12-07	deferred	anthropic,core,governance,http,integrations,logging,logstore	feat(gateway): review tool calls with two-stage safeguard classifiers (#10813)		Compare with OGR permissions and guardrail review flow before adding classifier settings, failure policy or log filters.
+3fdda8a29e62	2026-12-07	deferred	http,ui	feat(ui): configure safeguard stages and inspect classifier verdicts (#10814)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+9c9e6f1520dd	2026-12-07	na	docs,tests	test(safeguards): cover live classifier requests and document gateway setup (#10815)		auto: only docs, tests
+e9ad78ceabac	2026-12-07	deferred	integrations,logstore,plugins	feat: add safeguard_classifier_only log filter and skip semantic cache for safeguard classifier calls (#10904)		Compare with OGR permissions and guardrail review flow before adding classifier settings, failure policy or log filters.
+eb9ee878cab8	2026-12-07	na	gemini	fix: strip thought signature from gemini genai functionCall ids (#10910)		Gemini tool_call_part splits the signature and both chat decoders already return tool_calls on STOP with tools.
+40dd6ccc2999	2026-12-07	deferred	openai	fix: move assistant reasoning to alias key for vllm and vllm-based custom providers (#10908)		Replay repair, video metadata and vLLM reasoning aliases need independent wire fixtures.
+e510f2292b06	2026-12-07	ported	anthropic,core,framework	fix: encrypted_function_args for codex subagents (#10925)		Translate namespace functions and replay in Responses, restore names and mark plaintext for Gemini, Anthropic and Bedrock Converse; unary and SSE.
+00a91c8b1fa3	2026-12-07	na	gemini	fix: gemini stop reason and harness test fixes (#10955)		Gemini tool_call_part splits the signature and both chat decoders already return tool_calls on STOP with tools.
+87bef632fa8e	2026-12-07	na	ci,tests	test: add v2.8.0 migration fixtures and sync schema for relay grants and safeguards classifier (#10958)		auto: only ci, tests
+d7268c7c4e7f	2026-12-07	na	helm	feat(helm): add license-check ClusterRole and binding for cluster-bound enterprise licenses (#10962)		Bifrost enterprise license role and chart version are not used in the OGR chart.
+d5de9f0f1b69	2026-12-07	na	helm	revert(helm): helm chart appVersion to 2.4.0 (#10963)		Bifrost enterprise license role and chart version are not used in the OGR chart.
+a5d21453f1a8	2026-12-08	na	docs	docs: add redirects for moved MCP, vault and benchmark pages (#10704)		auto: only docs
+d38e6a5d424e	2026-12-08	na	openai	fix: send encrypted_function_args to only openai provider (#11001)		OGR always converts Responses to Chat; replayed encrypted_function_args is never sent to a Chat provider.
+03ff2d16530b	2026-12-09	ported	governance	fix(routing): match team rules for every team a request belongs to (#10082)		Scope chain includes every stamped team and customer, primary first; tests::bifrost_secondary_memberships.
+9cacdb887006	2026-12-09	ported	governance	fix(routing): match customer-scoped routing rules for every customer on a request (#10142)		Scope chain includes every stamped team and customer, primary first; tests::bifrost_secondary_memberships.
+ec6ba9760ebd	2026-12-09	ported	configstore,http,mcp	fix: lowercase per-user header keys from config.json (#11036)		Compare per-user keys case insensitively for new and stored credentials; preserve original spelling for the API.
+d8e9298deae4	2026-12-08	na	release	changelogs		auto: only release
+7cefa7a26817	2026-12-08	na	release	migration warning		auto: only release
+c398735a9d22	2026-12-08	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+0a28d56076bf	2026-12-08	na	tests	test case failure fix (#11046) --skip-ci		auto: only tests
+ec1aeabbca79	2026-12-08	na	release	framework: bump core to v1.19.0 --skip-ci		auto: version bump / generated file
+6b5aaba54fe7	2026-12-08	na	release	plugins/compat: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+ba900d6fbd3f	2026-12-08	na	release	plugins/governance: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+83ba0b4386cf	2026-12-08	na	release	plugins/jsonparser: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+8678a44c0f3a	2026-12-08	na	release	plugins/logging: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+316c5a4d3db8	2026-12-08	na	release	plugins/maxim: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+40c33b31faa5	2026-12-08	na	release	plugins/mocker: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+f39af2be6364	2026-12-08	na	release	plugins/modelcatalogresolver: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+35b744532c75	2026-12-08	na	release	plugins/otel: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+8b85e100430e	2026-12-08	na	release	plugins/prompts: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+fcfe851ef396	2026-12-08	na	release	plugins/routing: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+96e7048bf879	2026-12-08	na	release	plugins/semanticcache: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+86a61c209b2b	2026-12-08	na	release	plugins/telemetry: bump core to v1.19.0 and framework to v1.16.0 --skip-ci		auto: version bump / generated file
+44e089a93242	2026-12-08	na	release	transports: update dependencies --skip-ci		auto: version bump / generated file
+cdf91d74c201	2026-12-08	na	docs,release	Adds changelog for v2.9.0 --skip-ci		auto: only docs, release
+0b3f2a6bef7a	2026-12-08	na	release	adds back changelog for transport		auto: only release
+9e8f5a547c51	2026-12-08	na	docs	adds enterprise changelog		auto: only docs
+4ef25d65953b	2026-12-09	ported	contract,logging,logstore	fix(logging): serialize queued log rows and cap the write queue by bytes (#11068)		Shared 64 MiB serialized LLM/MCP pending byte budget through commit, with row cap and drop accounting.
+12e8b4bdd256	2026-12-09	na	docs	fix: update users yaml for missing fields (#11086)		auto: only docs
+850126726c0b	2026-12-09	ported	http	fix: forward allowed_extra_headers to MCP servers when the global header allowlist matches them (#11059)		Per-call HTTP/SSE tools/call headers require both client and global allowlists; denylist and protected headers win.
+34aa4a6b04f9	2026-12-10	na	contract	docs(audit-logs): add pages for the Splunk, Sumo Logic and Security Lake connectors (#10948)		Bifrost documentation only; OGR documents its own supported interfaces.
+a33135ee0ee3	2026-12-10	deferred	bedrock	fix: include metrics.latencyMs in converse-stream metadata event for bedrock integration (#11090)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+9f74420ef1c1	2026-12-10	deferred	bedrock	[fix]: Warn on blocked Bedrock private endpoints (#10650) (#11095)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+dbaad24b1479	2026-12-10	deferred	relays	feat(relay): caller headers follow the global header filter (#10923) (#11098)		Review relay route identity, grants and header policy together before changing relay authorization.
+5b9fa366b1ef	2026-12-10	na	tests	test: relay restore the header filter (#11099)		auto: only tests
+94f4637c2576	2026-12-10	na	relays	perf: skip the baseline header lookup on relays when no header filter is configured (#11100)		No baseline relay header lookup to optimize in OGR.
+dd6d448a1b7d	2026-12-10	na	http	fix(config): keep required_headers when a config update leaves it out (#11103)		ConfigStore deep-merges patches; client_config_merge_and_cache now pins omitted required_headers.
+97d072ac7456	2026-12-10	deferred	configstore,contract,core,helm,http,mcp,ui	feat(codemode): tell the model which code mode servers it can use, and add an MCP client description (main) (#11101)		MCP protocol negotiation, CIMD and code-mode descriptions need client compatibility work beyond header forwarding.
+7fc30c40b4e7	2026-12-10	na	release	chore: regenerate openapi.json --skip-ci		auto: version bump / generated file
+bb26d18d8d6d	2026-12-10	deferred	anthropic,bedrock,core	fix: /bedrock safeguard results (#11057)		Provider-specific discovery, integration, pricing or decision features require separate provider fixtures.
+ebb44de026d6	2026-12-10	deferred	anthropic,bedrock,core	fix: raw message delta capture in anthropic stream (#11058)		Model catalog enrichment and raw event logging are separate from thinking conversion.
+f1c8cd2f098a	2026-12-10	na	anthropic,bedrock,core	fix: no retry for disabled thinking request on bound to conversation error (#11063)		No thinking-stripping retry on binding failures in OGR; Azure uses the OpenAI chat adapter.
+97335c09456c	2026-12-10	ported	anthropic,bedrock,core	fix: pass binding mode in reasoning via neutral schema (#11067)		Propagate reasoning.block_binding into enabled Anthropic thinking from Responses and chat; keep native thinking.
+73af88597988	2026-12-10	na	tests	chore: harness fixes (#11094)		auto: only tests
+2d0bd0c8a766	2026-12-10	na	docs	docs(guardrails): clarify cache-before-guardrail ordering, CEL identity variables, profile API shape, and embedding dimension troubleshooting (#11105)		auto: only docs
+87a9b0380e28	2026-12-10	na	provider not ported	fix: passthrough usage for vertex openai path (#11045)		auto: provider not ported
+0f2e16302059	2026-12-10	na	docs	docs(audit-logs): document Bifrost MCP rows, new event names and entity-based derived names (#11108)		auto: only docs
+562475509b27	2026-12-10	na	ci	docs(agents): name audit events for new state-changing routes (#11109)		auto: only ci
+a2cf41a3a3dc	2026-12-11	deferred	logstore	feat(logstore): match owner-less rows with an "unassigned" filter value (#11115)		Coordinate log filters, rankings and app icons with the next dashboard sync.
+0a15ff2ed484	2026-12-11	deferred	ui	feat(ui): add an Unassigned option to the MCP and relay log filters (#11116)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+7ea1b936504f	2026-12-11	deferred	ui	feat(ui): add an Unassigned option to the LLM logs filters (#11117)		UI snapshot postponed until OGR permissions and sandbox work is integrated; review backend coverage at merge.
+e0932c9e7db9	2026-12-11	na	docs	docs: use ?aadOptscim062020 in Tenant URL for Entra SCIM RFC compatibililty (#11126)		auto: only docs
+87a1e9776063	2026-12-10	na	release	changelogs (#11127) --skip-core-test		auto: only release
+4a8232af9c13	2026-12-10	na	ci,release,tests	test case fixes (#11128) --skip-core-test		auto: only ci, release, tests
+4f6e78687ffa	2026-12-10	na	tests	test fixes - round 3 (#11132) --skip-core-test		auto: only tests
+2ac075c1d5f5	2026-12-11	na	release	framework: bump core to v1.20.0 --skip-ci		auto: version bump / generated file
+04f2676d089d	2026-12-11	na	release	plugins/compat: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+52920ad729e1	2026-12-11	na	release	plugins/governance: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+b26c706d05a8	2026-12-11	na	release	plugins/jsonparser: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+2eca7cff1488	2026-12-11	na	release	plugins/logging: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+8c8b41383273	2026-12-11	na	release	plugins/maxim: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+fffe2eb6172a	2026-12-11	na	release	plugins/mocker: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+041919cf4e28	2026-12-11	na	release	plugins/modelcatalogresolver: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+0c20e8e5dcec	2026-12-11	na	release	plugins/otel: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+5084cc668226	2026-12-11	na	release	plugins/prompts: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+c51a4d0fc493	2026-12-11	na	release	plugins/routing: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+a84c37c454cc	2026-12-11	na	release	plugins/semanticcache: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+745e70288f77	2026-12-11	na	release	plugins/telemetry: bump core to v1.20.0 and framework to v1.17.0 --skip-ci		auto: version bump / generated file
+b87ffc62b8d4	2026-12-11	na	release	transports: update dependencies --skip-ci		auto: version bump / generated file

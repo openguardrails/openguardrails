@@ -3,7 +3,7 @@
 
 The spec describes exactly the routes ogr-http registers:
 * routes are scraped from transports/ogr-http/src/handlers/**/*.rs (`.route("path", get(..).post(..))`);
-* operations that exist in Bifrost's OpenAPI (references/bifrost, at the upstream/bifrost.lock base)
+* operations that exist in Bifrost's OpenAPI (references/bifrost, at the reviewed OpenAPI revision)
   are reused with branding replaced;
 * OpenGuardrails-only operations get the hand-written entries in EXTRA below;
 * anything else gets a minimal generated entry so `ogr api list` still finds it.
@@ -25,11 +25,24 @@ METHODS = ("get", "post", "put", "patch", "delete")
 
 
 def upstream_spec():
-    """Bifrost's OpenAPI at the base in upstream/bifrost.lock, whatever references/bifrost has checked out."""
+    """Reuse the reviewed API surface, independently of the commit triage cursor."""
     if not BIFROST.exists():
         return {"paths": {}, "components": {}}
-    base = json.loads((ROOT / "upstream/bifrost.lock").read_text())["base"]["commit"]
-    return json.loads(subprocess.check_output(["git", "-C", str(BIFROST), "show", f"{base}:docs/openapi/openapi.json"]))
+    lock = json.loads((ROOT / "upstream/bifrost.lock").read_text())
+
+    def read(revision):
+        path = f"{revision['commit']}:docs/openapi/openapi.json"
+        return json.loads(subprocess.check_output(["git", "-C", str(BIFROST), "show", path]))
+
+    spec = read(lock.get("openapi_base", lock["base"]))
+    if "openapi_base" in lock:
+        # Only MCP client credentials were extended. The other new operations and
+        # parameters (relay grants, log filters, etc.) remain in the backlog.
+        current = read(lock["base"])
+        spec["components"]["schemas"]["MCPClientConfig"] = current["components"]["schemas"]["MCPClientConfig"]
+        for path, method in [("/api/mcp/client", "post"), ("/api/mcp/client/{id}", "put")]:
+            spec["paths"][path][method] = current["paths"][path][method]
+    return spec
 
 
 def scrape_routes():

@@ -1048,6 +1048,16 @@ impl Governance {
                 .unwrap_or("")
                 .to_string()
         };
+        let memberships = |key: &str| {
+            ctx.values
+                .get(key)
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect()
+        };
         let team_id = ctx.team.clone().unwrap_or_default();
         let customer_id = ctx.customer.clone().unwrap_or_default();
         let params = ctx
@@ -1083,7 +1093,9 @@ impl Governance {
                 .map(|c| c.name.clone())
                 .unwrap_or_default(),
             team_id,
+            team_ids: memberships("team_ids"),
             customer_id,
+            customer_ids: memberships("customer_ids"),
             complexity_tier: ctx
                 .values
                 .get("complexity_tier")

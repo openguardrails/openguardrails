@@ -30,6 +30,9 @@ pub struct ClientCredentials {
     /// RFC 8707 resource: absent sends the server URL, empty sends none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub resource: Option<String>,
+    /// Optional OAuth audience (e.g. Auth0), independent of resource.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub audience: String,
 }
 
 fn is_set(s: &Option<SecretVar>) -> bool {
