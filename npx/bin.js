@@ -12,7 +12,7 @@
 // single JSON line {"event":"openguardrails.ready",...} is printed to stderr.
 //
 // Environment:
-//   OGR_VERSION            release tag (default: latest), e.g. v7.0.0
+//   OGR_VERSION            release tag (default: latest), e.g. v7.0.1
 //   OGR_DOWNLOAD_BASE_URL  where archives + SHA256SUMS live (http(s):// or file://);
 //                          default https://github.com/openguardrails/openguardrails/releases/latest/download
 //   OGR_HOME               install root (default ~/.openguardrails)

@@ -83,7 +83,7 @@ the $500 limit, but a reviewer must approve the call before it runs.
   at another model to swap it.
 - **Apache-2.0**, self-hosted.
 
-> [OpenGuardrails 7.0.0](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0) · Docs: https://openguardrails.com/docs (for agents: https://openguardrails.com/llms.txt).
+> [OpenGuardrails 7.0.1](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.1) · Docs: https://openguardrails.com/docs (for agents: https://openguardrails.com/llms.txt).
 
 ## A policy
 
@@ -156,15 +156,15 @@ Read the [migration guide](https://openguardrails.com/docs/migration/) before mo
 
 ```bash
 docker run -d --name openguardrails -p 127.0.0.1:8080:8080 \
-  -v ogr-data:/app/data openguardrails/openguardrails:7.0.0
+  -v ogr-data:/app/data openguardrails/openguardrails:7.0.1
 docker exec openguardrails ogr status
 ```
 
-For Linux and macOS (x64 and arm64), download a [release archive](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.0)
-or use the [npm launcher](https://www.npmjs.com/package/openguardrails/v/7.0.0). It verifies and installs the Rust gateway and CLI.
+For Linux and macOS (x64 and arm64), download a [release archive](https://github.com/openguardrails/openguardrails/releases/tag/v7.0.1)
+or use the [npm launcher](https://www.npmjs.com/package/openguardrails/v/7.0.1). It verifies and installs the Rust gateway and CLI.
 
 ```bash
-OGR_VERSION=v7.0.0 npx -y openguardrails@7.0.0 --host 127.0.0.1
+OGR_VERSION=v7.0.1 npx -y openguardrails@7.0.1 --host 127.0.0.1
 ```
 
 To build the Docker image yourself, run these commands from a source checkout.

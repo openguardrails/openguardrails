@@ -3,11 +3,11 @@
 Use the [OpenGuardrails npm launcher](https://www.npmjs.com/package/openguardrails) on Linux or macOS. Pin both the launcher and the gateway when testing an upgrade.
 
 ```bash
-export OGR_VERSION=v7.0.0
-npx -y openguardrails@7.0.0                       # gateway + Console on http://localhost:8080
-npx -y openguardrails@7.0.0 --port 9000           # flags go to ogr-http
-npx -y openguardrails@7.0.0 ogr init --guardrails recommended   # run the ogr CLI
-npx -y openguardrails@7.0.0 --install-only        # just install; prints JSON with the binary paths
+export OGR_VERSION=v7.0.1
+npx -y openguardrails@7.0.1                       # gateway + Console on http://localhost:8080
+npx -y openguardrails@7.0.1 --port 9000           # flags go to ogr-http
+npx -y openguardrails@7.0.1 ogr init --guardrails recommended   # run the ogr CLI
+npx -y openguardrails@7.0.1 --install-only        # just install; prints JSON with the binary paths
 ```
 
 The launcher downloads the release archive for your platform (Linux x86_64/arm64, macOS arm64/x86_64), verifies
@@ -21,7 +21,7 @@ progress goes to stderr, and once `/health` answers it prints one JSON line to s
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `OGR_VERSION` | `latest` | Release tag, e.g. `v7.0.0` |
+| `OGR_VERSION` | `latest` | Release tag, e.g. `v7.0.1` |
 | `OGR_DOWNLOAD_BASE_URL` | GitHub releases of `openguardrails/openguardrails` | Base URL (`https://` or `file://`) holding `openguardrails-<target>.tar.gz` and `SHA256SUMS` |
 | `OGR_HOME` | `~/.openguardrails` | Install root (`bin/`, `data/`) |
 | `OGR_OFFLINE` | unset | `1` = use installed binaries without checking for a newer release |
