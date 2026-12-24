@@ -324,7 +324,23 @@ impl OpenAiCompatProvider {
         body
     }
 
+    fn is_perplexity_base(&self, key: Option<&Key>) -> bool {
+        self.base(key)
+            .ok()
+            .and_then(|b| reqwest::Url::parse(&b).ok())
+            .and_then(|u| {
+                u.host_str()
+                    .map(|h| h.eq_ignore_ascii_case("api.perplexity.ai"))
+            })
+            .unwrap_or(false)
+    }
+
     fn auth(&self, rb: reqwest::RequestBuilder, key: Option<&Key>) -> reqwest::RequestBuilder {
+        let rb = if self.is_perplexity_base(key) {
+            rb.header("X-Pplx-Integration", "openguardrails")
+        } else {
+            rb
+        };
         match key.map(|k| k.value.as_str()).filter(|v| !v.is_empty()) {
             Some(v) if self.spec.azure => rb.header("api-key", v),
             Some(v) => rb.bearer_auth(v),
