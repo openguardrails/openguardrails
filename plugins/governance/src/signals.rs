@@ -1668,7 +1668,7 @@ pub fn interpret(sig: &Signal, a: Option<&DecisionAnswer>) -> Answer {
                     total += idx * p;
                     sum += p;
                 }
-                (sum > 0.0).then(|| total / sum)
+                (sum > 0.0).then_some(total / sum)
             };
             let Some(s) = finite(a.score).or_else(expected) else {
                 return Answer::unknown("the model gave no score");
