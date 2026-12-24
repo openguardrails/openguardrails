@@ -1,7 +1,7 @@
 {
   "name": "openguardrails",
   "version": "7.0.1",
-  "description": "Open-source guardrails for any AI agent",
+  "description": "Open-source guardrails that keep humans in control of AI agents",
   "keywords": ["ai", "gateway", "guardrails", "llm", "mcp", "security", "agents", "openai", "anthropic"],
   "homepage": "https://openguardrails.com",
   "repository": {

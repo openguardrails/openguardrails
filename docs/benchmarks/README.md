@@ -6,6 +6,56 @@ own overhead. Every gateway gets the same hardware slice, upstream, request
 and client. The upstream is a local mock that answers instantly or with a fixed
 delay, so model latency doesn't hide gateway cost.
 
+## Results
+
+Seven AI gateways ran on the same machine slice: 4 CPU cores and 4 GiB each,
+one at a time. They got the same upstream, request and load generator. Each
+number is the mean of 3 interleaved rounds.
+
+### Non-streaming: 64 concurrent clients, 30 s sustained
+
+![Non-streaming throughput ranking](gateway-throughput.png)
+
+| # | Gateway (version) | RPS | Latency P50 | Latency P99 | Gateway CPU / req | Errors |
+|---|---|---:|---:|---:|---:|---:|
+| **1** | **OpenGuardrails** 7.0.0 | **50,382** | **1.2 ms** | **2.2 ms** | **79 µs** | 0 |
+| 2 | agentgateway 1.7.0 | 38,669 | 1.6 ms | 2.7 ms | 103 µs | 0 |
+| 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 9,872 | 5.6 ms | 18.9 ms | 405 µs | 0 |
+| 4 | Bifrost 2.4.0 | 8,804 | 6.0 ms | 25.6 ms | 453 µs | 0 |
+| 5 | Portkey 1.15.2 | 1,212 | 50.5 ms | 65.5 ms | 1,030 µs | 0 |
+| 6 | Obot 0.28.1 | 905 | 67.7 ms | 143.1 ms | 4,124 µs | 0 |
+| 7 | LiteLLM 1.109.1 | 520 | 121.3 ms | 158.0 ms | 7,589 µs | 0 |
+
+OpenGuardrails serves 1.3× the throughput of the next gateway and 5.7× that of
+Bifrost, while using the least CPU per request.
+
+### SSE streaming: 1,024 concurrent streams, 15 s sustained
+
+![SSE streaming throughput ranking](gateway-sse.png)
+
+| # | Gateway (version) | RPS | TTFT P50 | TTFT P99 | End-to-end P99 | Gateway CPU / req | Errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **1** | **OpenGuardrails** 7.0.0 | **4,376** | **53.8 ms** | **67.3 ms** | 300.4 ms | **787 µs** | 0 |
+| 2 | agentgateway 1.7.0 | 4,311 | 54.5 ms | 67.6 ms | 297.9 ms | 815 µs | 0 |
+| 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 3,974 | 80.5 ms | 129.6 ms | 352.7 ms | 996 µs | 0 |
+| 4 | Bifrost 2.4.0 | 2,410 | 272.3 ms | 612.4 ms | 724.1 ms | 1,629 µs | 0 |
+| 5 | Portkey 1.15.2 | 719 | 360.5 ms | 520.0 ms | 3,886.1 ms | 1,867 µs | 2,018 (5.7%) |
+| 6 | Obot 0.28.1 | 587 | 1,281.3 ms | 2,677.3 ms | 3,120.8 ms | 6,656 µs | 0 |
+| 7 | LiteLLM 1.109.1 | 135 | 859.6 ms | 1,079.3 ms | 14,656.5 ms | 25,132 µs | 836 (11.6%) |
+
+Each stream waits 50 ms for the first token, then gets 33 chunks 5 ms apart.
+OpenGuardrails handles 99% of the streams per second that the upstream itself
+can serve, with the least CPU per stream.
+
+<sub>
+Reference, not ranked: the same client calling the mock upstream directly, with no gateway in between, gets
+101,550 RPS non-streaming (P50 0.5 ms, P99 2.2 ms) and 4,419 RPS streaming (TTFT P50 51.6 ms / P99 61.8 ms,
+end-to-end P99 271.1 ms). This is the ceiling for every gateway.
+TTFT is time to the first content token, measured in steady state. Errors are requests that did not return the full,
+byte-exact answer: Portkey's are client timeouts after 15 s with no response headers; LiteLLM's are streams with
+missing content or no <code>[DONE]</code>. Host: Intel Core i9-13900K; 2026-11-19.
+</sub>
+
 ## Hardware and isolation
 
 | | |
