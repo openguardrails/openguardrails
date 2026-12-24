@@ -826,7 +826,7 @@ pub fn expected_output_tokens(probabilities: &[(&str, f64)], capacity: u64) -> O
         total += p;
         expected += p * tokens as f64;
     }
-    (total > 0.0).then(|| expected / total)
+    (total > 0.0).then_some(expected / total)
 }
 
 #[cfg(test)]

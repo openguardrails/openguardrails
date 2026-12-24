@@ -332,7 +332,7 @@ impl AdaptiveRouting {
         let us = m
             .get(&(provider.to_string(), model.to_string()))?
             .load(Relaxed);
-        (us > 0).then(|| us as f64 / 1000.0)
+        (us > 0).then_some(us as f64 / 1000.0)
     }
 
     pub fn direction(&self, provider: &str, model: &str) -> Option<Arc<Direction>> {
