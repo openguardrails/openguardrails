@@ -5,6 +5,13 @@ guardrails, permissions, sandboxes and Edge agent work reliably together.
 
 ## Next up
 
+### Test your agent
+
+- Run your own agent on everyday tasks in an isolated environment and show where it
+  goes further than you asked.
+- Judge each run by what actually happened, and report how often it happened.
+- Turn on the matching protection, run the same task again and compare.
+
 ### Make tool approvals predictable
 
 - Show which rule matched, who can approve the request and when approval expires.

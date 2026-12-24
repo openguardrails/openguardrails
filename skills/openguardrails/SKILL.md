@@ -1,11 +1,11 @@
 ---
 name: openguardrails
-description: Open-source guardrails for any AI agent. Install, configure and operate OpenGuardrails and its LLM, MCP and agent gateways through the `ogr` CLI and HTTP API. Use when the user wants to route an app or coding agent through OpenGuardrails, add model providers, create virtual keys, configure guardrails (block secrets/PII, restrict agent tool calls, judge risky agent actions with Ngila, review findings), manage users, teams, business units, access profiles, roles and SSO/SCIM, inspect logs, or debug the gateway. Never drive the dashboard in a browser — it is for humans.
+description: Open-source guardrails that keep humans in control of AI agents. Install, configure and operate OpenGuardrails and its LLM, MCP and agent gateways through the `ogr` CLI and HTTP API. Use when the user wants to route an app or coding agent through OpenGuardrails, add model providers, create virtual keys, configure guardrails (block secrets/PII, restrict agent tool calls, judge risky agent actions with Ngila, review findings), manage users, teams, business units, access profiles, roles and SSO/SCIM, inspect logs, or debug the gateway. Never drive the dashboard in a browser — it is for humans.
 ---
 
 # OpenGuardrails (ogr)
 
-**Open-source guardrails for any AI agent**
+**Open-source guardrails that keep humans in control of AI agents**
 
 Write a **policy** once to specify what to detect, where to check and how to
 respond. OpenGuardrails applies it to model requests, responses, tool calls

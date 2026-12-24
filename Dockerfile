@@ -56,7 +56,7 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
 USER 10001:10001
 ENTRYPOINT ["/usr/bin/tini", "--", "ogr-http"]
 LABEL org.opencontainers.image.title="OpenGuardrails" \
-      org.opencontainers.image.description="Open-source guardrails for any AI agent" \
+      org.opencontainers.image.description="Open-source guardrails that keep humans in control of AI agents" \
       org.opencontainers.image.source="https://github.com/openguardrails/openguardrails" \
       org.opencontainers.image.licenses="Apache-2.0"
 

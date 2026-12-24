@@ -1,12 +1,20 @@
 # OpenGuardrails
 
-**Open-source guardrails for any AI agent.**
+**Open-source guardrails that keep humans in control of AI agents.**
 
 **Write a policy once. Enforce it across your agents, tools, and workflows.**
 
 [Documentation](https://openguardrails.com/docs/) · [Quickstart](https://openguardrails.com/docs/quickstart/) · [API reference](https://openguardrails.com/docs/api/) · [Roadmap](ROADMAP.md)
 
-## One console for agent security
+Agents rarely set out to do damage. They finish the task and go one step too far.
+
+| Step | What you get |
+| --- | --- |
+| **Test** · [Coming next](ROADMAP.md#test-your-agent) | See how your own agent goes too far, in an isolated environment, before it happens on real work. |
+| **Observe** | See what your agent does and which policies it trips. Start guardrails in `detect_only` to record without blocking. |
+| **Enforce** | Block the call and tell the agent why, redact the content, or hold a tool call until a person approves it once. |
+
+## One policy, every path
 
 A support agent can issue refunds through a built-in tool or an MCP server. Set a
 $500 limit in [one policy](#a-policy) and apply it to both paths. When a refund
@@ -18,11 +26,11 @@ exceeds the limit, the agent gets an explanation and can continue helping the cu
 
 | Control | What you can do |
 | --- | --- |
-| [Gateway](#performance) | Route model requests through the fastest of seven gateways in our non-streaming benchmark. OpenGuardrails handled **50,382 requests/s** on four cores with a local mock upstream. |
 | [Guardrails](https://openguardrails.com/docs/policies/) | Redact secrets before they reach a model and check prompts, responses and tool results for unsafe content. |
 | [Permissions](https://openguardrails.com/docs/permissions/) | Allow, deny or require one-time approval for tool calls from any connected agent. Set separate rules for agent proposals and MCP execution. |
-| [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Limit resources and execution time for commands in local microVMs or Kubernetes with Kata (Enterprise). |
+| [Sandboxes](https://openguardrails.com/docs/sandboxes/) · Experimental | Limit resources and execution time for commands in local microVMs or Kubernetes with Kata. |
 | [Edge](https://openguardrails.com/docs/edge/) | Control which AI apps and MCP servers can connect on enrolled devices and route selected traffic through the gateway. |
+| [Gateway](#the-gateways) | Put the same policies in front of model providers, MCP servers and other agents. |
 
 ### Explore the console
 
@@ -76,7 +84,7 @@ the $500 limit, but a reviewer must approve the call before it runs.
   original text, what the local detector said and what Ngila said, so a person can mark
   false positives and false negatives, in batches, and fix the lists.
 - **A model made for it, by default.** A policy is judged by the
-  [Ngila](https://ngila.ai) System One model unless you say otherwise: prompt injection,
+  [ngila-judge](https://ngila.ai/models) model unless you say otherwise: prompt injection,
   jailbreaks, harmful content, PII, hallucination, and your own rules in plain words.
   Regexes, 70+ secret formats, personal data and a catalog of destructive agent actions
   run in-process first; Ngila is asked only about what they flag. Point Ngila's base URL
@@ -174,11 +182,11 @@ docker build -t openguardrails .
 docker run -p 127.0.0.1:8080:8080 -v ogr-data:/app/data openguardrails
 ```
 
-### Set up the Ngila judge
+### Set up ngila-judge
 
 Open the [Ngila Console](https://console.ngila.ai/home) and sign in with Google to create an account.
 Go to [API Keys](https://console.ngila.ai/keys), select **Create key**, and copy the key when it is shown.
-Set `NGILA_API_KEY` in the gateway process environment. Follow the [Ngila judge setup guide](https://openguardrails.com/docs/decision-models/)
+Set `NGILA_API_KEY` in the gateway process environment. Follow the [ngila-judge setup guide](https://openguardrails.com/docs/decision-models/)
 to configure `ngila/ngila-judge` and try a typed question.
 
 Write a policy:
@@ -293,54 +301,9 @@ and SSE streaming throughput on identical hardware and workload.
 
 ### Performance
 
-Seven AI gateways ran on the same machine slice: 4 CPU cores and 4 GiB each,
-one at a time. They got the same upstream, request and load generator. Each
-number is the mean of 3 interleaved rounds. Full test conditions:
-**[docs/benchmarks](docs/benchmarks/README.md)**.
-
-#### Non-streaming: 64 concurrent clients, 30 s sustained
-
-![Non-streaming throughput ranking](docs/benchmarks/gateway-throughput.png)
-
-| # | Gateway (version) | RPS | Latency P50 | Latency P99 | Gateway CPU / req | Errors |
-|---|---|---:|---:|---:|---:|---:|
-| **1** | **OpenGuardrails** 7.0.0 | **50,382** | **1.2 ms** | **2.2 ms** | **79 µs** | 0 |
-| 2 | agentgateway 1.7.0 | 38,669 | 1.6 ms | 2.7 ms | 103 µs | 0 |
-| 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 9,872 | 5.6 ms | 18.9 ms | 405 µs | 0 |
-| 4 | Bifrost 2.4.0 | 8,804 | 6.0 ms | 25.6 ms | 453 µs | 0 |
-| 5 | Portkey 1.15.2 | 1,212 | 50.5 ms | 65.5 ms | 1,030 µs | 0 |
-| 6 | Obot 0.28.1 | 905 | 67.7 ms | 143.1 ms | 4,124 µs | 0 |
-| 7 | LiteLLM 1.109.1 | 520 | 121.3 ms | 158.0 ms | 7,589 µs | 0 |
-
-OpenGuardrails serves 1.3× the throughput of the next gateway and 5.7× that of
-Bifrost, while using the least CPU per request.
-
-#### SSE streaming: 1,024 concurrent streams, 15 s sustained
-
-![SSE streaming throughput ranking](docs/benchmarks/gateway-sse.png)
-
-| # | Gateway (version) | RPS | TTFT P50 | TTFT P99 | End-to-end P99 | Gateway CPU / req | Errors |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **1** | **OpenGuardrails** 7.0.0 | **4,376** | **53.8 ms** | **67.3 ms** | 300.4 ms | **787 µs** | 0 |
-| 2 | agentgateway 1.7.0 | 4,311 | 54.5 ms | 67.6 ms | 297.9 ms | 815 µs | 0 |
-| 3 | Higress 2.2.6 + AI Proxy 2.0.4 | 3,974 | 80.5 ms | 129.6 ms | 352.7 ms | 996 µs | 0 |
-| 4 | Bifrost 2.4.0 | 2,410 | 272.3 ms | 612.4 ms | 724.1 ms | 1,629 µs | 0 |
-| 5 | Portkey 1.15.2 | 719 | 360.5 ms | 520.0 ms | 3,886.1 ms | 1,867 µs | 2,018 (5.7%) |
-| 6 | Obot 0.28.1 | 587 | 1,281.3 ms | 2,677.3 ms | 3,120.8 ms | 6,656 µs | 0 |
-| 7 | LiteLLM 1.109.1 | 135 | 859.6 ms | 1,079.3 ms | 14,656.5 ms | 25,132 µs | 836 (11.6%) |
-
-Each stream waits 50 ms for the first token, then gets 33 chunks 5 ms apart.
-OpenGuardrails handles 99% of the streams per second that the upstream itself
-can serve, with the least CPU per stream.
-
-<sub>
-Reference, not ranked: the same client calling the mock upstream directly, with no gateway in between, gets
-101,550 RPS non-streaming (P50 0.5 ms, P99 2.2 ms) and 4,419 RPS streaming (TTFT P50 51.6 ms / P99 61.8 ms,
-end-to-end P99 271.1 ms). This is the ceiling for every gateway.
-TTFT is time to the first content token, measured in steady state. Errors are requests that did not return the full,
-byte-exact answer: Portkey's are client timeouts after 15 s with no response headers; LiteLLM's are streams with
-missing content or no <code>[DONE]</code>. Host: Intel Core i9-13900K; 2026-11-19.
-</sub>
+The gateway handled **50,382 requests/s** at 1.2 ms median latency in our non-streaming test, on four CPU
+cores with a local mock upstream. It ranked first of seven gateways for both non-streaming and SSE streaming
+throughput. See the [results and test conditions](docs/benchmarks/README.md).
 
 ## Develop
 
@@ -371,6 +334,17 @@ then `cd ui && OGR_PORT=8080 npm run dev`. See `ui/README.md`.
 Releases: `make dist` builds a local release archive in `target/dist/`. On `v*` tags, `.github/workflows/release.yml`
 publishes the archives, Docker Hub and GHCR images, and the npm launcher (`npx/`). Other install paths are `scripts/install.sh` and
 `helm-charts/openguardrails`.
+
+## Built by Ngila
+
+[Ngila](https://ngila.ai) is an AI alignment company. Our mission is to keep humans in control as AI becomes
+more autonomous.
+
+- **OpenGuardrails** enforces what humans decide.
+- **[ngila-judge](https://ngila.ai/models)** is the default model for decisions that need context. You can point a
+  policy at another model.
+- **[OpenAgentLaw](https://github.com/openguardrails/OpenAgentLaw)** is an open law for what AI agents may and may
+  not do. It is an early draft, shaped in public, and is not yet built in as a policy set.
 
 ## License
 

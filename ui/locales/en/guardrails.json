@@ -22,7 +22,7 @@
 		"invalidJson": "Config is not valid JSON"
 	},
 	"home": {
-		"tagline": "Open-source guardrails for any AI agent",
+		"tagline": "Open-source guardrails that keep humans in control of AI agents",
 		"intro": "Write a policy once. OpenGuardrails enforces it on every model request and answer, tool call and tool result: through this gateway, through agent hooks, or with one API call.",
 		"agentsTitle": "Quickstart for coding agents",
 		"agentsBody": "Paste the prompt into Claude Code, Cursor, or your coding agent to connect your project to this OpenGuardrails gateway.",
