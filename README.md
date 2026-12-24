@@ -345,8 +345,6 @@ more autonomous.
   policy at another model.
 - **[OpenAgentLaw](https://github.com/openguardrails/OpenAgentLaw)** is an open law for what AI agents may and may
   not do. It is an early draft, shaped in public, and is not yet built in as a policy set.
-- **[OpenGuardrailsBench](https://github.com/openguardrails/OpenGuardrailsBench)** compares judge models. We build
-  one of the models it ranks, so the cases, predictions and errors are published.
 
 ## License
 
